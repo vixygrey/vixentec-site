@@ -14,12 +14,12 @@ In build order. Each task names the requirements it satisfies. Check a box when 
 ## Phase 1 — Repo and content
 
 - [x] **T1.1** Create the `vixentec-site` repo with this README, OVERVIEW and specs. Description starts with 🌸.
-- [ ] **T1.2** Port the canvas design to `site/index.html` + `site/css/site.v1.css`: semantic HTML, no inline styles, no scripts. *(REQ-C1–C7, REQ-S2)*
-- [ ] **T1.3** Self-host fonts: Latin `woff2` subsets of Space Grotesk, Inter and JetBrains Mono, with OFL licences in `site/fonts/LICENSES`. *(REQ-P2)*
-- [ ] **T1.4** Draw the sakura mark as an SVG favicon; make a 1200×630 Open Graph image. *(REQ-Q3)*
-- [ ] **T1.5** Add head metadata: title, description, canonical, Open Graph, theme colour. *(REQ-Q3)*
-- [ ] **T1.6** Write `404.html` in the same style with a link home. *(REQ-H6)*
-- [ ] **T1.7** Add `robots.txt` and `.well-known/security.txt`. *(REQ-S5)*
+- [x] **T1.2** Port the canvas design to `site/index.html` + `site/css/site.v1.css`: semantic HTML, no inline styles, no scripts. *(REQ-C1–C7, REQ-S2)*
+- [x] **T1.3** Self-host fonts: Latin `woff2` subsets of Space Grotesk, Inter and JetBrains Mono, with OFL licences in `site/fonts/LICENSES`. *(REQ-P2)*
+- [x] **T1.4** Draw the sakura mark as an SVG favicon; make a 1200×630 Open Graph image. *(REQ-Q3)*
+- [x] **T1.5** Add head metadata: title, description, canonical, Open Graph, theme colour. *(REQ-Q3)*
+- [x] **T1.6** Write `404.html` in the same style with a link home. *(REQ-H6)*
+- [x] **T1.7** Add `robots.txt` and `.well-known/security.txt`. *(REQ-S5)*
 - [ ] **T1.8** Copy review against REQ-C6: no overstated AWS, no acronyms, no invented figures, Experience limited to roles, scope and dates. *(REQ-C6)*
 - [ ] **T1.9** Check contrast for every text/background pair, including `dim` on `panel`; check focus states and 44 px targets; check at 390 px. (`dim` on `panel` is 4.55:1; nothing lighter.) *(REQ-Q1)*
 - [x] **T1.10** Repo guards: `.gitignore`, `.editorconfig`, `AGENTS.md`, pre-commit hooks, gitleaks config, privacy denylist, and the privacy jobs in `check.yml`. *(REQ-H2, REQ-H4 AC1, AC7)*
@@ -78,3 +78,4 @@ In build order. Each task names the requirements it satisfies. Check a box when 
 - [ ] **T5.3** Consider DNSSEC and HSTS preload once the setup is stable. *(REQ-S1, REQ-S4)*
 - [ ] **T5.4** Review the Selected work cards whenever a featured repo changes direction.
 - [ ] **T5.5** Choose where VixenTec mail goes after Google (design §6.3, open question 6), then cut over in stages. Nothing touches the personal cloud. *(REQ-H2 AC3, REQ-S4)*
+- [ ] **T5.6** Renew `/.well-known/security.txt` before its `Expires` date (2027-11-30), keeping it under a year ahead. *(REQ-S5)*

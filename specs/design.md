@@ -36,10 +36,13 @@ vixentec-site/
 │   ├── index.html
 │   ├── 404.html
 │   ├── css/site.v1.css   (version in the name; see §5 Caching)
-│   ├── fonts/        woff2 subsets + LICENSES
+│   ├── fonts/        woff2 subsets + LICENSES/
+│   ├── favicon.svg
+│   ├── og.png        1200×630, rendered from scripts/og/og.html
 │   ├── resume.pdf
 │   ├── robots.txt
 │   └── .well-known/security.txt
+├── scripts/          hooks, denylist, build-fonts.py, build-og.sh
 └── infra/            CDK app (TypeScript)
     ├── bin/site.ts
     ├── lib/site-stack.ts
