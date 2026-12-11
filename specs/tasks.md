@@ -1,0 +1,76 @@
+# Tasks
+
+In build order. Each task names the requirements it satisfies. Check a box when its acceptance criteria pass, not when the code is written.
+
+## Phase 0 — Decisions
+
+- [x] **T0.1** Registrar: transfer vixentec.com from Namecheap to Route 53. *(REQ-H7)*
+- [x] **T0.2** Mail: stay on Google Workspace; nothing points at the self-hosted server. *(REQ-H2, REQ-S4)*
+- [x] **T0.3** CDK language: TypeScript.
+- [x] **T0.4** Deploy path: CI/CD from day one with GitHub Actions + OIDC. *(REQ-H4)*
+- [x] **T0.5** Access logs: on, 7-day retention. *(REQ-P3)*
+- [ ] **T0.6** Set up a VixenTec-only AWS account (AWS Organizations) with IAM Identity Center login for Grey. *(REQ-H2 AC3)*
+
+## Phase 1 — Repo and content
+
+- [ ] **T1.1** Create the `vixentec-site` repo with this README, OVERVIEW and specs. Description starts with 🌸.
+- [ ] **T1.2** Port the canvas design to `site/index.html` + `site/css/site.css`: semantic HTML, no inline styles, no scripts. *(REQ-C1–C7, REQ-S2)*
+- [ ] **T1.3** Self-host fonts: Latin `woff2` subsets of Space Grotesk, Inter and JetBrains Mono, with OFL licences in `site/fonts/LICENSES`. *(REQ-P2)*
+- [ ] **T1.4** Draw the sakura mark as an SVG favicon; make a 1200×630 Open Graph image. *(REQ-Q3)*
+- [ ] **T1.5** Add head metadata: title, description, canonical, Open Graph, theme colour. *(REQ-Q3)*
+- [ ] **T1.6** Write `404.html` in the same style with a link home. *(REQ-H6)*
+- [ ] **T1.7** Add `robots.txt` and `.well-known/security.txt`. *(REQ-S5)*
+- [ ] **T1.8** Copy review against REQ-C6: no overstated AWS, no acronyms, no invented figures, Experience limited to roles, scope and dates. *(REQ-C6)*
+- [ ] **T1.9** Check contrast for every text/background pair, including `dim` on `panel`; check focus states and 44 px targets; check at 390 px. *(REQ-Q1)*
+
+## Phase 2 — Résumé (separate conversation)
+
+- [ ] **T2.1** Write the web edition of the résumé from the newest version. *(REQ-C8)*
+- [ ] **T2.2** Remove phone and street address; align summary and VixenTec line with the site. *(REQ-C8, REQ-C6)*
+- [ ] **T2.3** Review how past ventures are named and confirm each is approved for publication. *(REQ-C8 AC3)*
+- [ ] **T2.4** Export to PDF with personal information removed; verify with `exiftool`. *(REQ-C8 AC2)*
+- [ ] **T2.5** Save as `site/resume.pdf`.
+
+## Phase 3 — Infrastructure
+
+- [ ] **T3.1** Scaffold `infra/` CDK app; stack `VixentecSite` in us-east-1; `cdk bootstrap` the VixenTec account. *(REQ-H1, REQ-H2)*
+- [ ] **T3.1a** `VixentecCiCd` stack: GitHub OIDC provider and deploy role limited to `main`; deploy it once by hand. *(REQ-H4 AC3–AC4)*
+- [ ] **T3.1b** `check.yml`: build, tests, synth, HTML validation, link check on every pull request; branch protection on `main`. *(REQ-H4 AC1)*
+- [ ] **T3.1c** `deploy.yml`: on merge to `main`, run checks, assume the role via OIDC, `cdk deploy`; `production` environment; actions pinned to SHAs; Dependabot on. *(REQ-H4 AC2, AC5, AC6)*
+- [ ] **T3.0** Snapshot every DNS record in Namecheap's Advanced DNS; lower TTLs to 300 s. *(REQ-H7)*
+- [ ] **T3.2** Hosted zone with CAA record and all existing Google Workspace records (design §6.1). *(REQ-S4, REQ-H7)*
+- [ ] **T3.2a** Verify the Route 53 zone with `dig` against its nameservers, then switch Namecheap's nameservers to Route 53; confirm mail still arrives. *(REQ-H7 AC2)*
+- [ ] **T3.3** ACM certificate for apex + www with DNS validation. *(REQ-S1)*
+- [ ] **T3.4** Private, versioned, encrypted S3 bucket with SSL enforced. *(REQ-S3)*
+- [ ] **T3.5** CloudFront distribution with OAC, HTTPS redirect, TLS 1.2 policy, default root object, error responses. *(REQ-S1, REQ-S3, REQ-H6)*
+- [ ] **T3.6** Response headers policy from design §4. *(REQ-S2)*
+- [ ] **T3.7** CloudFront Function for www → apex. *(REQ-H3)*
+- [ ] **T3.8** BucketDeployment with invalidation and PDF headers; cache TTLs per design §5. *(REQ-H4)*
+- [ ] **T3.9** Route 53 A/AAAA alias records for apex and www.
+- [ ] **T3.10** $5 monthly budget with email alerts. *(REQ-H5)*
+- [ ] **T3.10a** Log bucket with 7-day expiry; CloudFront logging on. *(REQ-P3)*
+- [ ] **T3.11** Tighten DMARC from `p=none` to `p=quarantine` once reports are clean. *(REQ-S4)*
+- [ ] **T3.13** Transfer the registration: disable DNSSEC at Namecheap, unlock, get the auth code, start the transfer in Route 53 Domains using the existing hosted zone, approve the email. *(REQ-H7)*
+- [ ] **T3.14** After transfer: privacy protection, auto-renew and transfer lock on. *(REQ-H7 AC3)*
+- [ ] **T3.12** CDK assertion tests for bucket privacy, OAC, TLS and headers policy. *(REQ-S1–S3)*
+
+## Phase 4 — Launch checks
+
+- [ ] **T4.1** First merge to `main` deploys through CI; site loads at https://vixentec.com. *(REQ-H4)*
+- [ ] **T4.2** www redirect returns 301 to apex. *(REQ-H3)*
+- [ ] **T4.3** Direct S3 object URL returns 403. *(REQ-S3)*
+- [ ] **T4.4** Network panel shows only vixentec.com requests; no cookies set. *(REQ-P1, REQ-P2)*
+- [ ] **T4.5** securityheaders.com grade A or better. *(REQ-S2)*
+- [ ] **T4.6** Lighthouse mobile ≥ 95 for performance and accessibility; page weight < 300 KB. *(REQ-Q1, REQ-Q2)*
+- [ ] **T4.7** Send a test email to hello@vixentec.com (Gmail); DMARC report clean. *(REQ-C7, REQ-S4)*
+- [ ] **T4.8** Swap a test `resume.pdf` through a pull request from the phone or iPad; confirm the new file is served within minutes of merging. *(REQ-H4)*
+- [ ] **T4.10** Confirm log objects appear and the oldest are gone after 7 days. *(REQ-P3)*
+- [ ] **T4.9** Link preview looks right in an email client. *(REQ-Q3)*
+
+## Phase 5 — After launch
+
+- [ ] **T5.1** Put vixentec.com on the résumé header, application "website" fields and email signature.
+- [ ] **T5.2** Revisit log retention after a few months: keep 7 days or turn off. *(REQ-P3)*
+- [ ] **T5.3** Consider DNSSEC and HSTS preload once the setup is stable. *(REQ-S1, REQ-S4)*
+- [ ] **T5.4** Review the Selected work cards whenever a featured repo changes direction.
+- [ ] **T5.5** Choose where VixenTec mail goes after Google (design §6.3, open question 6), then cut over in stages. Nothing touches the personal cloud. *(REQ-H2 AC3, REQ-S4)*
