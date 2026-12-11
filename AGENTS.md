@@ -1,0 +1,73 @@
+# Repository Instructions (`vixentec-site`)
+
+## 1. Core Mandate: Security, Privacy, and Engineering Integrity
+
+- **Privacy and security are the #1 priority at all times.** Every CDK construct, IAM policy, response header, DNS record, workflow and line of page markup defaults to least privilege, defense in depth and zero third-party exposure.
+- **Do it right the first time, regardless of effort.** Implement complete, root-cause, production-grade solutions.
+- **No hacks or workarounds.** Do not loosen the CSP, add `'unsafe-inline'`, widen the deploy role's trust or permissions, make the bucket public, skip or disable a CI check, or leave "fix later" shortcuts. If something needs extra engineering to work under the security constraints (for example a style that seems to need an inline attribute, or a deploy step that seems to need broader IAM), build the proper solution.
+- **The page stays static.** Plain HTML and CSS: no client-side JavaScript, no framework, no build step for `site/`, no third-party requests (fonts are self-hosted), no analytics, cookies or local storage (REQ-P1, REQ-P2, REQ-S2).
+
+## 2. Public Repository Hygiene and the Server Boundary
+
+This repository is **public**. Nothing committed to Git, written in a commit message or put in a pull request may compromise VixenTec's AWS account, Grey's privacy, or the separate self-hosted cloud:
+
+- **Zero secrets or keys.** Never commit AWS access keys, tokens, DKIM private material, auth/EPP codes or any credential. GitHub Actions authenticates through OIDC; no long-lived AWS keys exist anywhere, GitHub secrets included (REQ-H4 AC3).
+- **Zero account-identifying data.** Never commit real AWS account IDs, Route 53 hosted zone IDs, role ARNs, distribution IDs or bucket names. Account-specific values come from the deploy environment (the role ARN is a GitHub `production` environment variable) or are resolved at synth/deploy time. Examples, docs and tests use placeholders such as `123456789012`, `Z00000000000000000000` and `E0000000000000`.
+- **The server boundary is absolute (REQ-H2).** Never name, link or reference the self-hosted server's hostnames, IPs or domains anywhere in this repo: page copy, DNS records, docs, tests, commits or PRs. No record in the vixentec.com zone may point at the personal cloud. The two share no hosts, accounts or credentials.
+- **Personal data.** The only contact details that may appear are the public ones on the page (`hello@vixentec.com`, `github.com/vixygrey`). Never commit a phone number, street address or personal email address, including inside `resume.pdf` or its metadata (REQ-C8).
+- **The server denylist.** The server's hostnames live only in the local `.git/info/privacy-denylist` and the `PRIVACY_DENYLIST` repository secret. Never write them into a tracked file, a test fixture, a commit message or a log, not even to test the check.
+- **Public logs.** Workflow logs are public. Never echo secrets, environment variables or AWS identifiers in a workflow. Never use `pull_request_target`. The budget alert address comes from the `BUDGET_ALERT_EMAIL` environment variable, never the repo.
+- **Gitignore enforcement.** `cdk.out/`, `cdk.context.json`, `node_modules/`, `.env*`, local AWS profiles and OS cruft (`.DS_Store`) stay gitignored. Check `git status` before staging.
+- **Pre-commit and CI guards.** Run `scripts/install-hooks.sh` once per clone before committing. It installs the pre-commit hooks (`.pre-commit-config.yaml`: file hygiene, `gitleaks` with `.gitleaks.toml`, `editorconfig-checker`, the privacy denylist, and a Conventional Commits check) and creates the local denylist. Never bypass hooks with `--no-verify`. Every PR must pass the `check.yml` jobs: full-history `gitleaks`, the denylist, the pre-commit hooks, and the infra checks (section 6).
+
+## 3. Git Workflow: Trunk-Based Development and Pull Requests
+
+- **Trunk-based strategy.** `main` is the single long-lived trunk. A merge to `main` deploys to production, so `main` must always be green and deployable.
+- **Pull requests for every change.** Never push directly to `main`. Work on short-lived topic branches from `main` (for example `feat/site-hero`, `fix/csp-font-src`, `docs/domain-transfer`) and merge through a GitHub pull request that passes `check.yml`.
+- **Conventional atomic commits.**
+  - Every commit is atomic: one coherent, self-contained change that passes all applicable checks on its own.
+  - Every subject follows Conventional Commits: `<type>(<scope>): <imperative summary>`. Allowed types: `feat`, `fix`, `sec`, `docs`, `refactor`, `test`, `build`, `ci`, `chore`. Suggested scopes: `site`, `infra`, `ci`, `dns`, `specs`, `resume`.
+- **Conventional pull requests.**
+  - Every PR title follows Conventional Commits (`<type>(<scope>): <summary>`).
+  - Every PR description states what changed, how it was verified, and confirms that no secrets, account identifiers or server hostnames are included.
+
+## 4. Canonical Naming and Conventions
+
+- **Stacks.** `VixentecSite` (site, DNS, budget; us-east-1) and `VixentecCiCd` (GitHub OIDC provider and deploy role; deployed once by hand). Nothing else.
+- **Deploy role trust.** Only the subject `repo:vixygrey/vixentec-site:environment:production`, audience `sts.amazonaws.com`. The `production` environment allows deploys from `main` only (design §7).
+- **Stateful resources are retained.** The hosted zone and site bucket use `removalPolicy: RETAIN`.
+- **Theme.** Every colour comes from Dracula-Sakura (`theme/palette.json` in `vixygrey-linux-setup`). Hex values appear only once, as custom properties in the stylesheet's `:root` token block; everything else uses `var(--token)`. Text contrast is at least 4.5:1; `dim` sits on nothing lighter than `panel` (design §3.3).
+- **Stylesheet versioning.** The stylesheet name carries a hand-bumped version (`css/site.v1.css`). Any CSS change renames the file and updates every `<link>` (`index.html`, `404.html`) in the same commit (design §5).
+- **Markup.** No inline `style` attributes, no `<script>`, one `<h1>`, semantic landmarks, visible focus states, 44 px touch targets, no horizontal scroll at 390 px (REQ-Q1).
+- **Third-party actions** are pinned to full commit SHAs (REQ-H4 AC6).
+
+## 5. Copy Integrity
+
+Every word on the page is something Grey can defend in an interview (REQ-C6):
+
+- AWS is recent work, never long-standing expertise.
+- No unexplained acronyms, invented metrics, testimonials or client logos.
+- Every figure on the page also appears on the résumé (REQ-C5).
+- Experience copy sticks to roles, scope and dates.
+- Repo cards match each repo's current state (REQ-C3). Do not change copy without being asked; flag it instead.
+
+## 6. Required Checks
+
+Every pull request must pass `check.yml` (design §7):
+
+- **Privacy:** `gitleaks` over full history, the privacy denylist over tracked files and commit messages, and `pre-commit run --all-files`.
+- **Infra and site** (added with `infra/`, T3.3): `npm ci`, `tsc`, Jest CDK assertion tests, `cdk synth`, HTML validation and a link check.
+
+Before opening a PR, run `pre-commit run --all-files` and, from `infra/`, `npm ci && npm test && npx cdk synth`. Keep workflows clean under `actionlint` and scripts clean under `shellcheck`. Never deploy from a laptop except the one-time `VixentecCiCd` bootstrap.
+
+## 7. Specification Precedence and Reference Map
+
+When documents overlap, precedence is:
+
+1. **[`specs/design.md`](./specs/design.md)** is **normative for implementation**: architecture, CDK constructs, security headers, caching, DNS and domain-move steps, the deploy pipeline.
+2. **[`specs/requirements.md`](./specs/requirements.md)** is **normative for acceptance criteria** (`REQ-*`) and the decision log.
+3. **[`specs/tasks.md`](./specs/tasks.md)** tracks the phased build order. Check a box only when its acceptance criteria pass.
+4. **The approved canvas design** is the reference for layout, copy and visual detail, subject to sections 1, 2 and 5 above.
+5. **[`specs/OVERVIEW.md`](./specs/OVERVIEW.md)** is **high-level narrative context**. Do not copy low-level paths, construct settings or versions into it.
+
+If a change conflicts with the specs, update the spec in the same pull request or stop and ask. Never let code and spec drift apart silently.
