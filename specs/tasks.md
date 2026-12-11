@@ -21,7 +21,7 @@ In build order. Each task names the requirements it satisfies. Check a box when 
 - [x] **T1.6** Write `404.html` in the same style with a link home. *(REQ-H6)*
 - [x] **T1.7** Add `robots.txt` and `.well-known/security.txt`. *(REQ-S5)*
 - [x] **T1.8** Copy review against REQ-C6: no overstated AWS, no acronyms, no invented figures, Experience limited to roles, scope and dates. *(REQ-C6)*
-- [ ] **T1.9** Check contrast for every text/background pair, including `dim` on `panel`; check focus states and 44 px targets; check at 390 px. (`dim` on `panel` is 4.55:1; nothing lighter.) *(REQ-Q1)*
+- [x] **T1.9** Check contrast for every text/background pair, including `dim` on `panel`; check focus states and 44 px targets; check at 390 px. (`dim` on `panel` is 4.55:1; nothing lighter.) *(REQ-Q1)*
 - [x] **T1.10** Repo guards: `.gitignore`, `.editorconfig`, `AGENTS.md`, pre-commit hooks, gitleaks config, privacy denylist, and the privacy jobs in `check.yml`. *(REQ-H2, REQ-H4 AC1, AC7)*
 - [x] **T1.11** On GitHub: make the repo public, require approval for outside contributors' workflow runs, and protect `main` with the `check.yml` jobs. *(REQ-H4 AC1, AC7)*
 - [ ] **T1.12** Once the private server's domain is bought: add it (bare, with TLD) to `.git/info/privacy-denylist` and to the `PRIVACY_DENYLIST` repository secret; confirm the CI warning is gone. Until then the denylist job skips with a warning. *(REQ-H2)*
