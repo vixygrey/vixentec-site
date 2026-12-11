@@ -22,6 +22,8 @@ In build order. Each task names the requirements it satisfies. Check a box when 
 - [ ] **T1.7** Add `robots.txt` and `.well-known/security.txt`. *(REQ-S5)*
 - [ ] **T1.8** Copy review against REQ-C6: no overstated AWS, no acronyms, no invented figures, Experience limited to roles, scope and dates. *(REQ-C6)*
 - [ ] **T1.9** Check contrast for every text/background pair, including `dim` on `panel`; check focus states and 44 px targets; check at 390 px. (`dim` on `panel` is 4.55:1; nothing lighter.) *(REQ-Q1)*
+- [ ] **T1.10** Repo guards: `.gitignore`, `.editorconfig`, `AGENTS.md`, pre-commit hooks, gitleaks config, privacy denylist, and the privacy jobs in `check.yml`. *(REQ-H2, REQ-H4 AC1, AC7)*
+- [ ] **T1.11** On GitHub: make the repo public, add the `PRIVACY_DENYLIST` secret, require approval for outside contributors' workflow runs, and protect `main` with the `check.yml` jobs. *(REQ-H4 AC1, AC7)*
 
 ## Phase 2 — Résumé (separate conversation)
 

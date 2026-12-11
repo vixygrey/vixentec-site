@@ -124,7 +124,7 @@ One stack, `VixentecSite`, deployed to `us-east-1` so the ACM certificate and th
 | Error responses | 403 and 404 → `/404.html` with status 404 |
 | `s3deploy.BucketDeployment` | source `../site`, `distribution` + `distributionPaths: ['/*']` for invalidation; `resume.pdf` gets `Content-Type: application/pdf` and `Content-Disposition: inline; filename="Grey-Vixfen-Resume.pdf"` |
 | `route53.ARecord` / `AaaaRecord` | apex and www → distribution |
-| `budgets.CfnBudget` | $5/month, email alert at 80% and 100% (REQ-H5) |
+| `budgets.CfnBudget` | $5/month, email alert at 80% and 100% (REQ-H5). The address comes from the `BUDGET_ALERT_EMAIL` variable on the GitHub `production` environment, never from the repo; PR synth uses `alerts@example.com` |
 
 Caching: HTML and PDF use a short TTL (5 minutes) so updates show quickly even without invalidation; CSS and fonts use a long TTL (one year, `immutable`). Fonts never change in place. The stylesheet carries a hand-bumped version in its name (`site.v1.css`, then `site.v2.css`): any CSS change renames the file and updates the `<link>` in `index.html` and `404.html` in the same pull request. There is no build step, so the rename is manual, and the CI link check catches a missed reference. The `/*` invalidation refreshes CloudFront's edge caches but not visitors' browsers, which is why the name changes.
 
@@ -179,7 +179,8 @@ The ACM certificate validates by DNS against the Route 53 zone, so the site can 
 GitHub Actions, two workflows. (REQ-H4)
 
 ```
-pull request ──► check.yml:  npm ci → tsc → jest → cdk synth → HTML validate → link check
+pull request ──► check.yml:  gitleaks (full history) → privacy denylist → pre-commit hooks
+                             → npm ci → tsc → jest → cdk synth → HTML validate → link check
 merge to main ─► deploy.yml: same checks → assume role via OIDC → cdk deploy --require-approval never
                              └─ BucketDeployment uploads site/ and invalidates CloudFront
 ```
@@ -192,11 +193,20 @@ merge to main ─► deploy.yml: same checks → assume role via OIDC → cdk de
 
 **GitHub side:**
 - A `production` environment whose deployment branch rule allows only `main` (selected branches, not "all branches"), holding the role ARN as a variable (not a secret, and not a key).
-- Branch protection on `main`: pull request required, `check.yml` must pass.
+- Branch protection on `main`: pull request required, every `check.yml` job must pass.
+- A `PRIVACY_DENYLIST` repository secret holds the self-hosted server's hostnames, domains and IPs, one per line. The denylist job fails without it, except on pull requests from forks, which get no secrets; it runs again on merge.
 - All third-party actions pinned to commit SHAs; Dependabot keeps them and npm packages current.
 - `permissions: id-token: write, contents: read` on the deploy job only.
 
 **Day-to-day:** edit `site/` (or swap `resume.pdf`), open a pull request, merge. That works from GitHub on the iPad or phone too, with no AWS credentials needed on any device.
+
+**Public repository.** The repo is public, which works with this pipeline unchanged. GitHub OIDC, environments and deployment branch rules are all available to public repos at no cost. What follows from it:
+- Workflow logs are public. Never echo secrets, environment variables or AWS identifiers; the denylist check prints only file and line, never the matched term.
+- Pull requests from forks run `check.yml` with read-only tokens and no secrets. They cannot assume the deploy role: the role trusts only the `production` environment, which only `main` can use. `pull_request_target` is never used.
+- Repository setting: require approval before running workflows for all outside contributors.
+- `cdk synth` in `check.yml` needs no AWS credentials (no context lookups; `cdk.context.json` is gitignored).
+
+**Local guards.** `scripts/install-hooks.sh` installs the pre-commit framework hooks from `.pre-commit-config.yaml` (revisions pinned to SHAs) and creates the local denylist at `.git/info/privacy-denylist`, outside the tree. Hooks on commit: file hygiene, `gitleaks` with the repo's `.gitleaks.toml` (default rules plus AWS account, hosted zone and distribution IDs, with the placeholders allowed), `editorconfig-checker`, the denylist, and a Conventional Commits check on the message.
 
 **Rollback:** revert the commit and merge; the bucket is versioned as a backstop.
 
@@ -211,3 +221,4 @@ merge to main ─► deploy.yml: same checks → assume role via OIDC → cdk de
 | www redirect | `curl -I https://www.vixentec.com/` | REQ-H3 |
 | Accessibility and performance | Lighthouse mobile, axe | REQ-Q1, Q2 |
 | PDF metadata clean | `exiftool resume.pdf` | REQ-C8 |
+| No secrets, AWS identifiers or server hostnames in the repo | `gitleaks`, privacy denylist (hooks and CI) | REQ-H2, REQ-H4 |
