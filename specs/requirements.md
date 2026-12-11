@@ -95,12 +95,13 @@ Every response carries: a strict Content-Security-Policy (no scripts allowed), `
 - AC1: `https://www.vixentec.com/*` redirects (301) to `https://vixentec.com/*`.
 
 ### REQ-H4 — CI/CD (M)
-- AC1: Every pull request runs checks: TypeScript build, CDK tests, `cdk synth`, HTML validation and a link check. A failing check blocks the merge.
+- AC1: Every pull request runs checks: secret scanning (`gitleaks`), the privacy denylist, the pre-commit hooks, TypeScript build, CDK tests, `cdk synth`, HTML validation and a link check. A failing check blocks the merge.
 - AC2: A merge to `main` deploys infrastructure and content through GitHub Actions with no manual step.
 - AC3: GitHub Actions authenticates to AWS through OIDC; no long-lived AWS keys exist anywhere, including GitHub secrets.
 - AC4: The deploy role can be assumed only by this repo's `production` environment, which only `main` may deploy to, and allows only what the CDK deployment needs.
 - AC5: A content deploy invalidates the CloudFront cache so a new `resume.pdf` is served within minutes of merging.
 - AC6: Third-party actions are pinned to a full commit SHA.
+- AC7: The repository is public. No secret, AWS account identifier, personal contact detail beyond the page's own, or self-hosted server hostname is ever committed or printed in a workflow log.
 
 ### REQ-H5 — Cost (M)
 - AC1: Expected steady-state cost is under $5 a month.
