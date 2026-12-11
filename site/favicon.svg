@@ -1,0 +1,11 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="-12 -12 24 24">
+  <title>VixenTec sakura</title>
+  <g fill="#ff9fe3">
+    <path id="p" d="M0 0C-4.2-3-4.6-8.6-1.6-10.6L0-8.8 1.6-10.6C4.6-8.6 4.2-3 0 0Z"/>
+    <use href="#p" transform="rotate(72)"/>
+    <use href="#p" transform="rotate(144)"/>
+    <use href="#p" transform="rotate(216)"/>
+    <use href="#p" transform="rotate(288)"/>
+  </g>
+  <circle r="1.4" fill="#282a36"/>
+</svg>
