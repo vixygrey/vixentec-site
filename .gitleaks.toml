@@ -1,0 +1,46 @@
+# gitleaks configuration for vixentec-site.
+# Runs in the pre-commit hook (staged changes) and in CI (full history).
+# Default rules catch credentials; the rules below catch AWS identifiers
+# that are not secrets but must not appear in this public repo (AGENTS.md §2).
+# Placeholders from AGENTS.md are allowed.
+
+title = "vixentec-site"
+
+[extend]
+useDefault = true
+
+[[rules]]
+id = "aws-account-id-in-arn"
+description = "Real AWS account ID inside an ARN"
+regex = '''arn:aws[a-z-]*:[a-z0-9-]*:[a-z0-9-]*:(\d{12}):'''
+secretGroup = 1
+keywords = ["arn:aws"]
+  [[rules.allowlists]]
+  regexes = ['''^123456789012$''', '''^000000000000$''']
+
+[[rules]]
+id = "aws-account-id-assignment"
+description = "Real AWS account ID assigned to an account field"
+regex = '''(?i)(?:account[_-]?id|aws[_-]?account|cdk_default_account|accountId)["'`]?\s*[:=]\s*["'`]?(\d{12})\b'''
+secretGroup = 1
+keywords = ["account"]
+  [[rules.allowlists]]
+  regexes = ['''^123456789012$''', '''^000000000000$''']
+
+[[rules]]
+id = "route53-hosted-zone-id"
+description = "Real Route 53 hosted zone ID"
+regex = '''(?i)(?:hosted[_-]?zone[_-]?id|zone[_-]?id|hostedzone/)["'`]?\s*[:=]?\s*["'`]?(Z[0-9A-Z]{12,31})\b'''
+secretGroup = 1
+keywords = ["zone"]
+  [[rules.allowlists]]
+  regexes = ['''^Z0+$''']
+
+[[rules]]
+id = "cloudfront-distribution-id"
+description = "Real CloudFront distribution ID"
+regex = '''(?i)(?:distribution[_-]?id|distribution/)["'`]?\s*[:=]?\s*["'`]?(E[0-9A-Z]{12,13})\b'''
+secretGroup = 1
+keywords = ["distribution"]
+  [[rules.allowlists]]
+  regexes = ['''^E0+$''']
