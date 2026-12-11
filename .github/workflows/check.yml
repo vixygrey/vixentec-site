@@ -1,0 +1,96 @@
+# Pull request and main-branch checks (design §7, REQ-H4 AC1).
+# This file starts with the privacy checks; the infra jobs (tsc, jest,
+# cdk synth, HTML validation, link check) are added with infra/ (T3.3).
+#
+# Public repo rules: no AWS credentials here, no pull_request_target,
+# and never echo a secret or environment value; logs are public.
+name: check
+
+on:
+  pull_request:
+  push:
+    branches: [main]
+
+permissions:
+  contents: read
+
+concurrency:
+  group: check-${{ github.ref }}
+  cancel-in-progress: true
+
+env:
+  GITLEAKS_VERSION: 8.30.1
+  GITLEAKS_SHA256: 551f6fc83ea457d62a0d98237cbad105af8d557003051f41f3e7ca7b3f2470eb
+  PRE_COMMIT_VERSION: 4.7.0
+
+jobs:
+  secrets:
+    name: secret scan (gitleaks)
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          fetch-depth: 0
+          persist-credentials: false
+
+      - name: Install gitleaks (checksum verified)
+        run: |
+          set -euo pipefail
+          tarball="gitleaks_${GITLEAKS_VERSION}_linux_x64.tar.gz"
+          curl -fsSLo "$RUNNER_TEMP/$tarball" \
+            "https://github.com/gitleaks/gitleaks/releases/download/v${GITLEAKS_VERSION}/${tarball}"
+          echo "${GITLEAKS_SHA256}  $RUNNER_TEMP/$tarball" | sha256sum --check --strict
+          tar -xzf "$RUNNER_TEMP/$tarball" -C "$RUNNER_TEMP" gitleaks
+          echo "$RUNNER_TEMP" >> "$GITHUB_PATH"
+
+      - name: Scan full history
+        run: gitleaks git --config .gitleaks.toml --redact --verbose --no-banner .
+
+  denylist:
+    name: privacy denylist
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          fetch-depth: 0
+          persist-credentials: false
+
+      - name: Check tracked files and commit messages
+        env:
+          PRIVACY_DENYLIST: ${{ secrets.PRIVACY_DENYLIST }}
+          # Pull requests from forks get no secrets; the check runs again on
+          # merge to main, where the secret is required.
+          DENYLIST_OPTIONAL: ${{ github.event_name == 'pull_request' && github.event.pull_request.head.repo.full_name != github.repository }}
+          BASE_SHA: ${{ github.event.pull_request.base.sha || github.event.before }}
+        run: |
+          set -euo pipefail
+          scripts/check-denylist.sh --all
+          msgs="$RUNNER_TEMP/commit-messages.txt"
+          zero_sha=0000000000000000000000000000000000000000
+          if [[ -n "${BASE_SHA}" && "${BASE_SHA}" != "${zero_sha}" ]] &&
+            git cat-file -e "${BASE_SHA}^{commit}" 2>/dev/null; then
+            git log --format='%B' "${BASE_SHA}..HEAD" > "$msgs"
+          else
+            git log --format='%B' > "$msgs"
+          fi
+          scripts/check-denylist.sh --message "$msgs"
+
+  lint:
+    name: pre-commit hooks
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+
+      - name: Run file hooks
+        env:
+          # Covered by the dedicated jobs above, with full history and the secret.
+          SKIP: gitleaks,privacy-denylist
+        run: |
+          set -euo pipefail
+          pipx install "pre-commit==${PRE_COMMIT_VERSION}"
+          pre-commit run --all-files --show-diff-on-failure
