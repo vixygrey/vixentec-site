@@ -59,10 +59,9 @@ jobs:
 
       - name: Check tracked files and commit messages
         env:
+          # Without the secret (not yet created, or a pull request from a
+          # fork) the check skips with a warning annotation on the run.
           PRIVACY_DENYLIST: ${{ secrets.PRIVACY_DENYLIST }}
-          # Pull requests from forks get no secrets; the check runs again on
-          # merge to main, where the secret is required.
-          DENYLIST_OPTIONAL: ${{ github.event_name == 'pull_request' && github.event.pull_request.head.repo.full_name != github.repository }}
           BASE_SHA: ${{ github.event.pull_request.base.sha || github.event.before }}
         run: |
           set -euo pipefail
