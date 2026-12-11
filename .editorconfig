@@ -15,6 +15,17 @@ trim_trailing_whitespace = false
 # Diagrams and aligned code blocks need free indentation.
 indent_size = unset
 
+[*.py]
+indent_size = 4
+
+# Upstream licence texts are kept verbatim.
+[site/fonts/LICENSES/**]
+trim_trailing_whitespace = unset
+end_of_line = unset
+insert_final_newline = unset
+indent_style = unset
+indent_size = unset
+
 [Makefile]
 indent_style = tab
 

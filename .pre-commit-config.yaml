@@ -1,6 +1,8 @@
 # Install with scripts/install-hooks.sh. Revisions are pinned to commit SHAs.
 default_install_hook_types: [pre-commit, commit-msg]
 default_stages: [pre-commit]
+# Upstream licence texts are kept verbatim.
+exclude: ^site/fonts/LICENSES/
 
 repos:
   - repo: https://github.com/pre-commit/pre-commit-hooks
