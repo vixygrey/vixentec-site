@@ -1,0 +1,42 @@
+# --- OS and editor cruft ---
+.DS_Store
+._*
+Thumbs.db
+*.swp
+*~
+.idea/
+.vscode/*
+!.vscode/extensions.json
+
+# --- Node / TypeScript (infra/) ---
+node_modules/
+*.js.map
+*.tsbuildinfo
+coverage/
+npm-debug.log*
+
+# Compiled CDK output. Hand-written JS (the CloudFront Function) is kept.
+infra/**/*.js
+infra/**/*.d.ts
+!infra/functions/*.js
+!infra/jest.config.js
+
+# --- CDK ---
+cdk.out/
+# Context can cache account IDs and zone IDs from lookups; never commit it.
+cdk.context.json
+
+# --- Local environment and credentials ---
+.env
+.env.*
+!.env.example
+.aws/
+*.pem
+*.key
+
+# --- Local privacy denylist (also lives in .git/info, outside the tree) ---
+.privacy-denylist
+
+# --- Scratch ---
+tmp/
+*.log
