@@ -194,7 +194,7 @@ merge to main ─► deploy.yml: same checks → assume role via OIDC → cdk de
 **GitHub side:**
 - A `production` environment whose deployment branch rule allows only `main` (selected branches, not "all branches"), holding the role ARN as a variable (not a secret, and not a key).
 - Branch protection on `main`: pull request required, every `check.yml` job must pass.
-- A `PRIVACY_DENYLIST` repository secret holds the self-hosted server's hostnames, domains and IPs, one per line. The denylist job fails without it, except on pull requests from forks, which get no secrets; it runs again on merge.
+- A `PRIVACY_DENYLIST` repository secret holds the self-hosted server's hostnames, domains and IPs, one per line. Until the secret exists (the server's domain hasn't been bought yet) and on pull requests from forks, which get no secrets, the job skips with a warning annotation on every run. Once set, it enforces.
 - All third-party actions pinned to commit SHAs; Dependabot keeps them and npm packages current.
 - `permissions: id-token: write, contents: read` on the deploy job only.
 
