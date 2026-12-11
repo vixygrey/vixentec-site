@@ -31,12 +31,11 @@ No compute. The CloudFront Function is the only code that runs, and it runs at t
 ```
 vixentec-site/
 ├── README.md
-├── OVERVIEW.md
-├── specs/            requirements.md, design.md, tasks.md
+├── specs/            OVERVIEW.md, requirements.md, design.md, tasks.md
 ├── site/             deployable content (the bucket's contents)
 │   ├── index.html
 │   ├── 404.html
-│   ├── css/site.css
+│   ├── css/site.v1.css   (version in the name; see §5 Caching)
 │   ├── fonts/        woff2 subsets + LICENSES
 │   ├── resume.pdf
 │   ├── robots.txt
@@ -51,7 +50,7 @@ vixentec-site/
 ## 3. The page
 
 ### 3.1 From canvas to production
-The approved design lives on the design canvas. Production is a hand port to plain HTML and CSS: the canvas markup uses an editor runtime that must not ship. The port keeps the canvas's structure, copy and colours, and moves inline styles into `css/site.css`.
+The approved design lives on the design canvas. Production is a hand port to plain HTML and CSS: the canvas markup uses an editor runtime that must not ship. The port keeps the canvas's structure, copy and colours, and moves inline styles into the stylesheet (`css/site.v1.css`).
 
 ### 3.2 Structure
 One `index.html`, semantic landmarks, one `<h1>`:
@@ -80,7 +79,9 @@ Dracula-Sakura, from `vixygrey-linux-setup/theme/palette.json`:
 | blush | `#ffc2ec` | Link hover |
 | lilac, cyan, mint, peach | `#d4b2ff` `#9be7ff` `#8af7cf` `#ffcf93` | Card labels, service rules, tags |
 
-All text colours above pass 4.5:1 on `bg` and `panel`; verify `dim` on `panel` during build (REQ-Q1).
+The palette also defines `selection`, `comment`, `red` and `yellow`; the page doesn't use them.
+
+All text colours above pass 4.5:1 on `bg` and `panel`; `dim` on `panel` measures 4.55:1, just over the line, so don't put `dim` on anything lighter than `panel` (REQ-Q1).
 
 Type: Space Grotesk (headings), Inter (body), JetBrains Mono (labels, tags). Self-hosted as Latin-subset `woff2` with `font-display: swap`. All three are SIL OFL. (REQ-P2)
 
@@ -100,10 +101,12 @@ Strict-Transport-Security: max-age=31536000; includeSubDomains
 X-Content-Type-Options: nosniff
 X-Frame-Options: DENY
 Referrer-Policy: no-referrer
-Permissions-Policy: camera=(), microphone=(), geolocation=(), interest-cohort=()
+Permissions-Policy: camera=(), microphone=(), geolocation=(), payment=(), usb=()
 ```
 
-`script-src` is absent, so `default-src 'none'` blocks all scripts. Inline styles are not allowed; everything lives in `site.css`.
+`script-src` is absent, so `default-src 'none'` blocks all scripts. Inline styles are not allowed; everything lives in the stylesheet.
+
+**HSTS and subdomains.** `includeSubDomains` makes browsers use HTTPS on every `*.vixentec.com` name, so no subdomain may serve plain HTTP only. Google Workspace custom URLs (for example a `mail` CNAME to `ghs.googlehosted.com`) are HTTP-only and would break. The record snapshot (§6.2 step 1) must list every subdomain. Any HTTP-only one is dropped from the zone; they are shortcuts, not mail delivery. MX, SPF, DKIM and DMARC records are unaffected because HSTS applies only to browsers.
 
 ## 5. CDK stack
 
@@ -111,7 +114,7 @@ One stack, `VixentecSite`, deployed to `us-east-1` so the ACM certificate and th
 
 | Construct | Key settings |
 |---|---|
-| `route53.PublicHostedZone` | vixentec.com; CAA record `0 issue "amazon.com"`; Google Workspace MX, SPF, DKIM, DMARC and verification records (§6.1) |
+| `route53.PublicHostedZone` | vixentec.com; `removalPolicy: RETAIN` (a recreated zone gets new nameservers, which would break DNS and mail until the registrar is updated); CAA record `0 issue "amazon.com"`; Google Workspace MX, SPF, DKIM, DMARC and verification records (§6.1) |
 | `acm.Certificate` | apex + www, DNS validation |
 | `s3.Bucket` | `blockPublicAccess: BLOCK_ALL`, `enforceSSL`, `versioned`, `encryption: S3_MANAGED`, `removalPolicy: RETAIN` |
 | `cloudfront.Distribution` | S3 origin with OAC; `enableLogging: true` to the log bucket with prefix `cf/`; `viewerProtocolPolicy: REDIRECT_TO_HTTPS`; `minimumProtocolVersion: TLS_V1_2_2021`; `defaultRootObject: index.html`; `priceClass: PRICE_CLASS_100`; HTTP/2 and HTTP/3 |
@@ -123,7 +126,7 @@ One stack, `VixentecSite`, deployed to `us-east-1` so the ACM certificate and th
 | `route53.ARecord` / `AaaaRecord` | apex and www → distribution |
 | `budgets.CfnBudget` | $5/month, email alert at 80% and 100% (REQ-H5) |
 
-Caching: HTML and PDF use a short TTL (5 minutes) so updates show quickly even without invalidation; CSS and fonts use a long TTL (one year) with versioned file names (`site.v2.css`).
+Caching: HTML and PDF use a short TTL (5 minutes) so updates show quickly even without invalidation; CSS and fonts use a long TTL (one year, `immutable`). Fonts never change in place. The stylesheet carries a hand-bumped version in its name (`site.v1.css`, then `site.v2.css`): any CSS change renames the file and updates the `<link>` in `index.html` and `404.html` in the same pull request. There is no build step, so the rename is manual, and the CI link check catches a missed reference. The `/*` invalidation refreshes CloudFront's edge caches but not visitors' browsers, which is why the name changes.
 
 Expected cost: Route 53 hosted zone $0.50/month, .com registration about $15/year, plus pennies of S3 and CloudFront within the free tier. (REQ-H5)
 
@@ -148,13 +151,14 @@ The mail records live in the CDK stack alongside the site records, so the whole 
 ### 6.2 Moving the domain from Namecheap to Route 53
 Order matters: move DNS first, then the registration, so mail never stops.
 
-1. **Snapshot** every record in Namecheap's Advanced DNS (export or screenshot).
-2. **Create the hosted zone** with CDK and add all records from step 1 plus the site records. Lower TTLs on the Namecheap side to 300 s a day ahead.
-3. **Verify** the Route 53 zone answers correctly: `dig @<route53-ns> vixentec.com MX` and the TXT records.
-4. **Switch nameservers** at Namecheap to the four Route 53 nameservers. Wait 24–48 h; send test mail.
-5. **Prepare the transfer** at Namecheap: turn off DNSSEC if on, unlock the domain, make sure the registrant email is reachable, get the EPP/auth code. (A domain registered or transferred in the last 60 days can't move yet.)
-6. **Start the transfer** in Route 53 Domains, choosing "use the existing hosted zone". Approve the confirmation email. The transfer adds a year of registration (about $15 for .com).
-7. **After it completes:** enable privacy protection, auto-renew and transfer lock in Route 53; add DNSSEC later (T5.3).
+1. **Snapshot** every record in Namecheap's Advanced DNS (export or screenshot). List every subdomain and drop any HTTP-only one (§4, HSTS and subdomains).
+2. **Turn off DNSSEC** at Namecheap if it is on, so the DS record is removed from `.com`. Confirm with `dig vixentec.com DS +short` (empty), then wait at least a day for cached DS records to expire. If a DS record still points at Namecheap's keys when the nameservers change, validating resolvers reject the whole domain, mail included.
+3. **Create the hosted zone** with CDK and add all records from step 1 plus the site records. Lower TTLs on the Namecheap side to 300 s a day ahead.
+4. **Verify** the Route 53 zone answers correctly: `dig @<route53-ns> vixentec.com MX` and the TXT records.
+5. **Switch nameservers** at Namecheap to the four Route 53 nameservers. Wait 24–48 h; send test mail.
+6. **Prepare the transfer** at Namecheap: confirm DNSSEC is still off, unlock the domain, make sure the registrant email is reachable, get the EPP/auth code. (A domain registered or transferred in the last 60 days can't move yet.)
+7. **Start the transfer** in Route 53 Domains, choosing "use the existing hosted zone". Approve the confirmation email. The transfer adds a year of registration (about $15 for .com).
+8. **After it completes:** enable privacy protection, auto-renew and transfer lock in Route 53; add DNSSEC later (T5.3).
 
 ### 6.3 Later: leaving Google Workspace
 Grey plans to move off Google Workspace eventually. VixenTec stays separate from the personal cloud, so VixenTec mail will not run on the personal server. Two paths:
@@ -168,7 +172,7 @@ Recommendation: **A**. Business mail is where downtime and spam-folder problems 
 
 Either way, the cut-over is the same: set up mailboxes and import Gmail; add the new DKIM key alongside Google's; publish SPF covering both; lower the MX TTL; switch MX; watch DMARC reports for a week; then remove Google's records.
 
-The ACM certificate validates by DNS against the Route 53 zone, so the site can be deployed as soon as step 4 has propagated, before the registration transfer finishes.
+The ACM certificate validates by DNS against the Route 53 zone, so the site can be deployed as soon as §6.2 step 5 has propagated, before the registration transfer finishes.
 
 ## 7. Deployment (CI/CD)
 
@@ -182,12 +186,12 @@ merge to main ─► deploy.yml: same checks → assume role via OIDC → cdk de
 
 **AWS side (in the VixenTec account, defined in CDK):**
 - `iam.OpenIdConnectProvider` for `token.actions.githubusercontent.com`.
-- A `GitHubDeployRole` whose trust policy accepts only `repo:vixygrey/vixentec-site:ref:refs/heads/main` with audience `sts.amazonaws.com`.
+- A `GitHubDeployRole` whose trust policy accepts only the subject `repo:vixygrey/vixentec-site:environment:production` with audience `sts.amazonaws.com`. When a job runs in a GitHub environment, the token's `sub` names the environment, not the branch, so a `ref:refs/heads/main` condition would never match the deploy job. The branch limit comes from the environment's deployment rule, which allows only `main` (below). Together they mean only `main` can get credentials.
 - The role may only assume the CDK bootstrap roles (`cdk-hnb659fds-*`) in this account and region. CDK's own roles do the actual deployment, so the GitHub role itself holds almost no permissions.
 - The OIDC provider and deploy role live in a small separate stack, `VixentecCiCd`, deployed once by hand from Grey's terminal. Everything after that ships through CI.
 
 **GitHub side:**
-- A `production` environment that only `main` can deploy to, holding the role ARN as a variable (not a secret, and not a key).
+- A `production` environment whose deployment branch rule allows only `main` (selected branches, not "all branches"), holding the role ARN as a variable (not a secret, and not a key).
 - Branch protection on `main`: pull request required, `check.yml` must pass.
 - All third-party actions pinned to commit SHAs; Dependabot keeps them and npm packages current.
 - `permissions: id-token: write, contents: read` on the deploy job only.
@@ -200,7 +204,7 @@ merge to main ─► deploy.yml: same checks → assume role via OIDC → cdk de
 
 | Check | Tool | Requirement |
 |---|---|---|
-| CDK assertions: bucket private, OAC set, TLS policy, headers policy attached, log bucket expiry 7 days, deploy role trust limited to `main` | `infra/test` (Jest), run in CI | REQ-S1, S2, S3, P3, H4 |
+| CDK assertions: bucket private, OAC set, TLS policy, headers policy attached, log bucket expiry 7 days, deploy role trust limited to the `production` environment subject | `infra/test` (Jest), run in CI | REQ-S1, S2, S3, P3, H4 |
 | Only same-origin requests | Browser network panel | REQ-P2 |
 | Headers grade | securityheaders.com | REQ-S2 |
 | Direct S3 request is 403 | `curl` the bucket endpoint | REQ-S3 |

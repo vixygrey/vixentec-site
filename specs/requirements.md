@@ -62,6 +62,7 @@ A public web edition of the résumé is served at `/resume.pdf`.
 ### REQ-S1 — HTTPS only (M)
 - AC1: HTTP redirects to HTTPS. TLS 1.2 minimum.
 - AC2: HSTS with `max-age` of at least one year and `includeSubDomains`. Preload is a later decision.
+- AC3: Every name in the vixentec.com zone that a browser can visit serves HTTPS; HTTP-only subdomains are removed before launch (design §4).
 
 ### REQ-S2 — Security headers (M)
 Every response carries: a strict Content-Security-Policy (no scripts allowed), `X-Content-Type-Options: nosniff`, `Referrer-Policy: no-referrer`, `X-Frame-Options: DENY` / `frame-ancestors 'none'`, and a restrictive `Permissions-Policy`.
@@ -90,11 +91,6 @@ Every response carries: a strict Content-Security-Policy (no scripts allowed), `
 - AC2: Site content never mentions the server's hostnames.
 - AC3: No DNS record in the vixentec.com zone points at Grey's personal cloud, now or after mail leaves Google Workspace. VixenTec and the personal cloud share no hosts, IPs, AWS accounts or credentials.
 
-### REQ-H7 — Domain at Route 53 (M)
-- AC1: vixentec.com is registered with Route 53 Domains and its hosted zone is in Route 53.
-- AC2: Google Workspace mail keeps working throughout the move: no lost or bounced mail.
-- AC3: Domain privacy protection is on and auto-renew is on.
-
 ### REQ-H3 — Canonical host (M)
 - AC1: `https://www.vixentec.com/*` redirects (301) to `https://vixentec.com/*`.
 
@@ -102,7 +98,7 @@ Every response carries: a strict Content-Security-Policy (no scripts allowed), `
 - AC1: Every pull request runs checks: TypeScript build, CDK tests, `cdk synth`, HTML validation and a link check. A failing check blocks the merge.
 - AC2: A merge to `main` deploys infrastructure and content through GitHub Actions with no manual step.
 - AC3: GitHub Actions authenticates to AWS through OIDC; no long-lived AWS keys exist anywhere, including GitHub secrets.
-- AC4: The deploy role is limited to this repo's `main` branch and to what the CDK deployment needs.
+- AC4: The deploy role can be assumed only by this repo's `production` environment, which only `main` may deploy to, and allows only what the CDK deployment needs.
 - AC5: A content deploy invalidates the CloudFront cache so a new `resume.pdf` is served within minutes of merging.
 - AC6: Third-party actions are pinned to a full commit SHA.
 
@@ -112,6 +108,11 @@ Every response carries: a strict Content-Security-Policy (no scripts allowed), `
 
 ### REQ-H6 — Error page (S)
 - AC1: Unknown paths return a styled 404 page with a link home, not an S3 XML error.
+
+### REQ-H7 — Domain at Route 53 (M)
+- AC1: vixentec.com is registered with Route 53 Domains and its hosted zone is in Route 53.
+- AC2: Google Workspace mail keeps working throughout the move: no lost or bounced mail.
+- AC3: Domain privacy protection is on and auto-renew is on.
 
 ## 5. Quality
 

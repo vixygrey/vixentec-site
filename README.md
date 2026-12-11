@@ -11,11 +11,11 @@ The page does two jobs:
 
 | Path | What it is |
 |---|---|
-| `OVERVIEW.md` | Why the site exists, who it's for, and what it deliberately isn't |
+| `specs/OVERVIEW.md` | Why the site exists, who it's for, and what it deliberately isn't |
 | `specs/requirements.md` | What the site and its hosting must do, with acceptance criteria |
 | `specs/design.md` | How it's built: page structure, AWS architecture, security headers, deploy flow |
 | `specs/tasks.md` | The build plan, in order, traced to requirements |
-| `site/` | The page: `index.html`, CSS, self-hosted fonts, `resume.pdf` *(planned)* |
+| `site/` | The page: `index.html`, a versioned stylesheet, self-hosted fonts, `resume.pdf` *(planned)* |
 | `infra/` | AWS CDK app for S3, CloudFront, ACM and Route 53 *(planned)* |
 
 ## Principles

@@ -13,15 +13,15 @@ In build order. Each task names the requirements it satisfies. Check a box when 
 
 ## Phase 1 — Repo and content
 
-- [ ] **T1.1** Create the `vixentec-site` repo with this README, OVERVIEW and specs. Description starts with 🌸.
-- [ ] **T1.2** Port the canvas design to `site/index.html` + `site/css/site.css`: semantic HTML, no inline styles, no scripts. *(REQ-C1–C7, REQ-S2)*
+- [x] **T1.1** Create the `vixentec-site` repo with this README, OVERVIEW and specs. Description starts with 🌸.
+- [ ] **T1.2** Port the canvas design to `site/index.html` + `site/css/site.v1.css`: semantic HTML, no inline styles, no scripts. *(REQ-C1–C7, REQ-S2)*
 - [ ] **T1.3** Self-host fonts: Latin `woff2` subsets of Space Grotesk, Inter and JetBrains Mono, with OFL licences in `site/fonts/LICENSES`. *(REQ-P2)*
 - [ ] **T1.4** Draw the sakura mark as an SVG favicon; make a 1200×630 Open Graph image. *(REQ-Q3)*
 - [ ] **T1.5** Add head metadata: title, description, canonical, Open Graph, theme colour. *(REQ-Q3)*
 - [ ] **T1.6** Write `404.html` in the same style with a link home. *(REQ-H6)*
 - [ ] **T1.7** Add `robots.txt` and `.well-known/security.txt`. *(REQ-S5)*
 - [ ] **T1.8** Copy review against REQ-C6: no overstated AWS, no acronyms, no invented figures, Experience limited to roles, scope and dates. *(REQ-C6)*
-- [ ] **T1.9** Check contrast for every text/background pair, including `dim` on `panel`; check focus states and 44 px targets; check at 390 px. *(REQ-Q1)*
+- [ ] **T1.9** Check contrast for every text/background pair, including `dim` on `panel`; check focus states and 44 px targets; check at 390 px. (`dim` on `panel` is 4.55:1; nothing lighter.) *(REQ-Q1)*
 
 ## Phase 2 — Résumé (separate conversation)
 
@@ -34,25 +34,26 @@ In build order. Each task names the requirements it satisfies. Check a box when 
 ## Phase 3 — Infrastructure
 
 - [ ] **T3.1** Scaffold `infra/` CDK app; stack `VixentecSite` in us-east-1; `cdk bootstrap` the VixenTec account. *(REQ-H1, REQ-H2)*
-- [ ] **T3.1a** `VixentecCiCd` stack: GitHub OIDC provider and deploy role limited to `main`; deploy it once by hand. *(REQ-H4 AC3–AC4)*
-- [ ] **T3.1b** `check.yml`: build, tests, synth, HTML validation, link check on every pull request; branch protection on `main`. *(REQ-H4 AC1)*
-- [ ] **T3.1c** `deploy.yml`: on merge to `main`, run checks, assume the role via OIDC, `cdk deploy`; `production` environment; actions pinned to SHAs; Dependabot on. *(REQ-H4 AC2, AC5, AC6)*
-- [ ] **T3.0** Snapshot every DNS record in Namecheap's Advanced DNS; lower TTLs to 300 s. *(REQ-H7)*
-- [ ] **T3.2** Hosted zone with CAA record and all existing Google Workspace records (design §6.1). *(REQ-S4, REQ-H7)*
-- [ ] **T3.2a** Verify the Route 53 zone with `dig` against its nameservers, then switch Namecheap's nameservers to Route 53; confirm mail still arrives. *(REQ-H7 AC2)*
-- [ ] **T3.3** ACM certificate for apex + www with DNS validation. *(REQ-S1)*
-- [ ] **T3.4** Private, versioned, encrypted S3 bucket with SSL enforced. *(REQ-S3)*
-- [ ] **T3.5** CloudFront distribution with OAC, HTTPS redirect, TLS 1.2 policy, default root object, error responses. *(REQ-S1, REQ-S3, REQ-H6)*
-- [ ] **T3.6** Response headers policy from design §4. *(REQ-S2)*
-- [ ] **T3.7** CloudFront Function for www → apex. *(REQ-H3)*
-- [ ] **T3.8** BucketDeployment with invalidation and PDF headers; cache TTLs per design §5. *(REQ-H4)*
-- [ ] **T3.9** Route 53 A/AAAA alias records for apex and www.
-- [ ] **T3.10** $5 monthly budget with email alerts. *(REQ-H5)*
-- [ ] **T3.10a** Log bucket with 7-day expiry; CloudFront logging on. *(REQ-P3)*
-- [ ] **T3.11** Tighten DMARC from `p=none` to `p=quarantine` once reports are clean. *(REQ-S4)*
-- [ ] **T3.13** Transfer the registration: disable DNSSEC at Namecheap, unlock, get the auth code, start the transfer in Route 53 Domains using the existing hosted zone, approve the email. *(REQ-H7)*
-- [ ] **T3.14** After transfer: privacy protection, auto-renew and transfer lock on. *(REQ-H7 AC3)*
-- [ ] **T3.12** CDK assertion tests for bucket privacy, OAC, TLS and headers policy. *(REQ-S1–S3)*
+- [ ] **T3.2** `VixentecCiCd` stack: GitHub OIDC provider and deploy role trusting only `repo:vixygrey/vixentec-site:environment:production`; deploy it once by hand. *(REQ-H4 AC3–AC4)*
+- [ ] **T3.3** `check.yml`: build, tests, synth, HTML validation, link check on every pull request; branch protection on `main`. *(REQ-H4 AC1)*
+- [ ] **T3.4** `deploy.yml`: on merge to `main`, run checks, assume the role via OIDC, `cdk deploy`; `production` environment restricted to `main`; actions pinned to SHAs; Dependabot on. *(REQ-H4 AC2, AC4–AC6)*
+- [ ] **T3.5** Snapshot every DNS record in Namecheap's Advanced DNS; list every subdomain and drop any HTTP-only one (design §4); lower TTLs to 300 s. *(REQ-H7, REQ-S1 AC3)*
+- [ ] **T3.6** Turn off DNSSEC at Namecheap if on; confirm `dig vixentec.com DS +short` is empty and wait a day before any nameserver change (design §6.2). *(REQ-H7 AC2)*
+- [ ] **T3.7** Hosted zone (`RETAIN`) with CAA record and all existing Google Workspace records (design §6.1). *(REQ-S4, REQ-H7)*
+- [ ] **T3.8** Verify the Route 53 zone with `dig` against its nameservers, then switch Namecheap's nameservers to Route 53; confirm mail still arrives. *(REQ-H7 AC2)*
+- [ ] **T3.9** ACM certificate for apex + www with DNS validation. *(REQ-S1)*
+- [ ] **T3.10** Private, versioned, encrypted S3 bucket with SSL enforced. *(REQ-S3)*
+- [ ] **T3.11** Log bucket with 7-day expiry. *(REQ-P3)*
+- [ ] **T3.12** CloudFront distribution with OAC, HTTPS redirect, TLS 1.2 policy, default root object, error responses, logging to the log bucket. *(REQ-S1, REQ-S3, REQ-H6, REQ-P3)*
+- [ ] **T3.13** Response headers policy from design §4. *(REQ-S2)*
+- [ ] **T3.14** CloudFront Function for www → apex. *(REQ-H3)*
+- [ ] **T3.15** BucketDeployment with invalidation and PDF headers; cache TTLs per design §5. *(REQ-H4)*
+- [ ] **T3.16** Route 53 A/AAAA alias records for apex and www.
+- [ ] **T3.17** $5 monthly budget with email alerts. *(REQ-H5)*
+- [ ] **T3.18** CDK assertion tests for bucket privacy, OAC, TLS, headers policy, log expiry, zone retention and deploy-role trust. *(REQ-S1–S3, REQ-P3, REQ-H4)*
+- [ ] **T3.19** Tighten DMARC from `p=none` to `p=quarantine` once reports are clean. *(REQ-S4)*
+- [ ] **T3.20** Transfer the registration: confirm DNSSEC is still off, unlock, get the auth code, start the transfer in Route 53 Domains using the existing hosted zone, approve the email. *(REQ-H7)*
+- [ ] **T3.21** After transfer: privacy protection, auto-renew and transfer lock on. *(REQ-H7 AC3)*
 
 ## Phase 4 — Launch checks
 
@@ -64,8 +65,8 @@ In build order. Each task names the requirements it satisfies. Check a box when 
 - [ ] **T4.6** Lighthouse mobile ≥ 95 for performance and accessibility; page weight < 300 KB. *(REQ-Q1, REQ-Q2)*
 - [ ] **T4.7** Send a test email to hello@vixentec.com (Gmail); DMARC report clean. *(REQ-C7, REQ-S4)*
 - [ ] **T4.8** Swap a test `resume.pdf` through a pull request from the phone or iPad; confirm the new file is served within minutes of merging. *(REQ-H4)*
-- [ ] **T4.10** Confirm log objects appear and the oldest are gone after 7 days. *(REQ-P3)*
-- [ ] **T4.9** Link preview looks right in an email client. *(REQ-Q3)*
+- [ ] **T4.9** Confirm log objects appear and the oldest are gone after 7 days. *(REQ-P3)*
+- [ ] **T4.10** Link preview looks right in an email client. *(REQ-Q3)*
 
 ## Phase 5 — After launch
 
