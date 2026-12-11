@@ -29,7 +29,7 @@ The page summarizes VixenTec LLC (2026 – now) and US Monitoring (2015 – 2026
 ### REQ-C6 — Honest framing (M)
 Copy must not overstate experience.
 - AC1: AWS is described as recent work, never as long-standing expertise.
-- AC2: No unexplained acronyms (IONM, EEG) in page copy.
+- AC2: No unexplained acronyms (IONM, EEG) in page copy. MCP, ADR and HIPAA stay unexpanded: the readers they're aimed at know them.
 - AC3: No invented metrics, testimonials or client logos.
 - AC4: Experience copy sticks to roles, scope and dates.
 
