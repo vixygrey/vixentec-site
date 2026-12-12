@@ -25,7 +25,7 @@ In build order. Each task names the requirements it satisfies. Check a box when 
 - [x] **T1.10** Repo guards: `.gitignore`, `.editorconfig`, `AGENTS.md`, pre-commit hooks, gitleaks config, privacy denylist, and the privacy jobs in `check.yml`. *(REQ-H2, REQ-H4 AC1, AC7)*
 - [x] **T1.11** On GitHub: make the repo public, require approval for outside contributors' workflow runs, and protect `main` with the `check.yml` jobs. *(REQ-H4 AC1, AC7)*
 - [ ] **T1.12** Once the private server's domain is bought: add it (bare, with TLD) to `.git/info/privacy-denylist` and to the `PRIVACY_DENYLIST` repository secret; confirm the CI warning is gone. Until then the denylist job skips with a warning. *(REQ-H2)*
-- [ ] **T1.13** Move the page to the estate theme: Estate colours, Liberation Serif headings, the moon-and-branch hero art, favicon, `theme-color` and Open Graph image, plus the repository masthead, social preview and `.assets/BRAND.md`. Done when `liberation-serif-400.woff2` and `liberation-serif-400-italic.woff2` (from `scripts/build-fonts.py`) and the Liberation OFL licence are in `site/fonts/`, and `dim` on `panel` is checked again. *(REQ-P2, REQ-Q1, REQ-Q3)*
+- [x] **T1.13** Move the page to the estate theme: Estate colours, Liberation Serif headings, the moon-and-branch hero art, favicon, `theme-color` and Open Graph image, plus the repository masthead, social preview and `.assets/BRAND.md`. Done when `liberation-serif-400.woff2` and `liberation-serif-400-italic.woff2` (from `scripts/build-fonts.py`) and the Liberation OFL licence are in `site/fonts/`, and `dim` on `panel` is checked again. *(REQ-P2, REQ-Q1, REQ-Q3)*
 
 ## Phase 2 — Résumé (separate conversation)
 
