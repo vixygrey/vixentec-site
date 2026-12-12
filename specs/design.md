@@ -53,7 +53,7 @@ vixentec-site/
 ## 3. The page
 
 ### 3.1 From canvas to production
-The approved design lives on the design canvas. Production is a hand port to plain HTML and CSS: the canvas markup uses an editor runtime that must not ship. The port keeps the canvas's structure, copy and colours, and moves inline styles into the stylesheet (`css/site.v1.css`).
+The approved design lives on the design canvas. Production is a hand port to plain HTML and CSS: the canvas markup uses an editor runtime that must not ship. The port keeps the canvas's structure and copy, and moves inline styles into the stylesheet (`css/site.v2.css`). The colours, type and hero art have since moved to the estate theme (§3.3), which supersedes the canvas on those points.
 
 ### 3.2 Structure
 One `index.html`, semantic landmarks, one `<h1>`:
@@ -61,38 +61,41 @@ One `index.html`, semantic landmarks, one `<h1>`:
 | Section | Element | Content |
 |---|---|---|
 | Header | `<header>` + `<nav>` | Sakura mark (inline SVG), "Grey · VixenTec", anchors to Work / Services / Experience / Contact |
-| Hero | `<section id="top">` | Eyebrow line, h1, subtitle, two path cards |
+| Hero | `<section id="top">` | Eyebrow line, h1, subtitle, two path cards; moon-and-branch art (`img/hero.svg`) top right as a CSS background, hidden below 720 px |
 | Selected work | `<section id="work">` | Four repo cards (whole card is the link) |
 | Services | `<section id="services">` | Four services + "Outside healthcare, too" callout |
 | Experience | `<section id="experience">` | Two rows + résumé link |
 | Contact | `<footer id="contact">` | Email, GitHub, footer note |
 
 ### 3.3 Visual system
-Dracula-Sakura, from `vixygrey-linux-setup/theme/palette.json`:
+Estate, the theme shared across vixygrey's repositories, from `theme/palette.json` in `vixygrey/hallow` ([BRAND.md](../.assets/BRAND.md)):
 
 | Token | Hex | Use |
 |---|---|---|
-| bg | `#282a36` | Page background |
-| panel / panel_soft | `#323448` / `#2f3144` | Cards |
-| current | `#4b4963` | Borders, rules |
-| fg | `#f8f8f2` | Body text, headings |
-| muted | `#ddd2f7` | Secondary text |
-| dim | `#a297cb` | Tertiary text, dates |
-| rose | `#ff9fe3` | Accent: links, primary button, second headline line |
-| blush | `#ffc2ec` | Link hover |
-| lilac, cyan, mint, peach | `#d4b2ff` `#9be7ff` `#8af7cf` `#ffcf93` | Card labels, service rules, tags |
+| bg | `#14060b` | Page background |
+| panel / panel_soft | `#241018` / `#1d0a12` | Cards |
+| current | `#361420` | Borders, rules |
+| fg | `#f6ece4` | Body text, headings |
+| muted | `#d9c3c8` | Secondary text |
+| dim | `#ab8e97` | Tertiary text, dates |
+| rose | `#e85d8f` | Accent: links, primary button, second headline line |
+| blush | `#f4b6c2` | Link hover, eyebrow line |
+| lilac, cyan, mint, peach | `#a99bd8` `#7fc4c0` `#8fb573` `#e3b36a` | Card labels, service rules, tags |
+| crimson | `#c2185b` | The short rule under section titles. From the estate artwork, not the terminal palette; never used for text |
 
 The palette also defines `selection`, `comment`, `red` and `yellow`; the page doesn't use them.
 
-All text colours above pass 4.5:1 on `bg` and `panel`; `dim` on `panel` measures 4.55:1, just over the line, so don't put `dim` on anything lighter than `panel` (REQ-Q1).
+All text colours above pass 4.5:1 on `bg` and `panel`; the lowest is `dim` on `panel` at 6.06:1. Don't put `dim` on anything lighter than `panel` (REQ-Q1).
 
-Type: Space Grotesk (headings), Inter (body), JetBrains Mono (labels, tags). Self-hosted as Latin-subset `woff2` with `font-display: swap`. All three are SIL OFL. (REQ-P2)
+Type: Liberation Serif (headline, section titles, card titles, brand; regular and italic, weight 400 only), Inter (body and path-card titles), JetBrains Mono (labels, tags). Self-hosted as Latin-subset `woff2` with `font-display: swap`, built by `scripts/build-fonts.py`. All three are SIL OFL. (REQ-P2)
+
+Hero art: `img/hero.svg`, a full moon behind a blossoming branch, drawn in the estate colours. It is decorative, so it is a CSS background and carries no text.
 
 ### 3.4 Responsive behaviour
 Content max width 1120 px. Card rows use flex-wrap with sensible minimum widths so they stack at phone width. Headline uses `clamp(40px, 6vw, 68px)`. No `100vh` traps, no horizontal scroll at 390 px.
 
 ### 3.5 Head metadata
-`<title>`, meta description, canonical URL, Open Graph title/description/url/image (a static 1200×630 PNG in the palette), `theme-color #282a36`, and an SVG favicon of the sakura mark. (REQ-Q3)
+`<title>`, meta description, canonical URL, Open Graph title/description/url/image (a static 1200×630 PNG in the palette), `theme-color #14060b`, and an SVG favicon of the sakura mark. (REQ-Q3)
 
 ## 4. Security headers
 

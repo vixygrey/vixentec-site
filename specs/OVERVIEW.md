@@ -23,7 +23,7 @@ Eleven years at US Monitoring, from technical support to CIO, leading technology
 
 ## What it is
 
-- One static page in the Dracula-Sakura palette, with a downloadable résumé.
+- One static page in the estate theme shared across Grey's repositories, with a downloadable résumé.
 - Two paths of equal weight: a hiring path and a VixenTec path.
 - Four featured repos: TrueNorth-MCP, Ruskey, the self-hosted cloud repo, and Compass.
 - A small, working example of what VixenTec sells: a secure, cheap, well-documented AWS foundation, defined in code.
