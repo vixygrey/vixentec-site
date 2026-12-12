@@ -1,27 +1,28 @@
 /*
  * vixentec.com stylesheet (design §3).
- * Any change renames this file (site.v1.css → site.v2.css) and updates the
+ * Any change renames this file (site.v2.css → site.v3.css) and updates the
  * <link> in index.html and 404.html in the same commit (design §5).
- * Colours: Dracula-Sakura, theme/palette.json in vixygrey-linux-setup.
+ * Colours: Estate, theme/palette.json in vixygrey/hallow, plus crimson from the
+ * estate brand artwork.
  * Hex values live only in the :root token block below.
  */
 
 /* ---------- Fonts (self-hosted Latin subsets, SIL OFL; see fonts/LICENSES) ---------- */
 
 @font-face {
-  font-family: "Space Grotesk";
+  font-family: "Liberation Serif";
   font-style: normal;
-  font-weight: 500;
+  font-weight: 400;
   font-display: swap;
-  src: url("../fonts/space-grotesk-500.woff2") format("woff2");
+  src: url("../fonts/liberation-serif-400.woff2") format("woff2");
 }
 
 @font-face {
-  font-family: "Space Grotesk";
-  font-style: normal;
-  font-weight: 700;
+  font-family: "Liberation Serif";
+  font-style: italic;
+  font-weight: 400;
   font-display: swap;
-  src: url("../fonts/space-grotesk-700.woff2") format("woff2");
+  src: url("../fonts/liberation-serif-400-italic.woff2") format("woff2");
 }
 
 @font-face {
@@ -51,22 +52,23 @@
 /* ---------- Tokens ---------- */
 
 :root {
-  /* Dracula-Sakura */
-  --bg: #282a36;
-  --panel: #323448;
-  --panel-soft: #2f3144;
-  --current: #4b4963;
-  --fg: #f8f8f2;
-  --muted: #ddd2f7;
-  --dim: #a297cb; /* 4.55:1 on --panel: never on anything lighter */
-  --rose: #ff9fe3;
-  --blush: #ffc2ec;
-  --lilac: #d4b2ff;
-  --cyan: #9be7ff;
-  --mint: #8af7cf;
-  --peach: #ffcf93;
+  /* Estate */
+  --bg: #14060b;
+  --panel: #241018;
+  --panel-soft: #1d0a12;
+  --current: #361420;
+  --fg: #f6ece4;
+  --muted: #d9c3c8;
+  --dim: #ab8e97; /* 6.06:1 on --panel: never on anything lighter */
+  --rose: #e85d8f;
+  --blush: #f4b6c2;
+  --lilac: #a99bd8;
+  --cyan: #7fc4c0;
+  --mint: #8fb573;
+  --peach: #e3b36a;
+  --crimson: #c2185b; /* estate artwork accent: rules only, never text */
 
-  --font-head: "Space Grotesk", ui-sans-serif, system-ui, sans-serif;
+  --font-head: "Liberation Serif", Georgia, "Times New Roman", serif;
   --font-body: "Inter", ui-sans-serif, system-ui, -apple-system, "Segoe UI", sans-serif;
   --font-mono: "JetBrains Mono", ui-monospace, "SF Mono", Menlo, Consolas, monospace;
 
@@ -114,7 +116,7 @@ p {
 h1,
 h2 {
   font-family: var(--font-head);
-  letter-spacing: -0.015em;
+  letter-spacing: 0.005em;
 }
 
 a {
@@ -179,8 +181,9 @@ a:hover {
   color: var(--fg);
   text-decoration: none;
   font-family: var(--font-head);
-  font-weight: 700;
-  font-size: 1.125rem;
+  font-weight: 400;
+  font-size: 1.25rem;
+  letter-spacing: 0.02em;
 }
 
 .brand:hover {
@@ -189,7 +192,7 @@ a:hover {
 
 .brand-co {
   color: var(--dim);
-  font-weight: 500;
+  font-weight: 400;
 }
 
 .mark {
@@ -232,27 +235,50 @@ a:hover {
 /* ---------- Hero ---------- */
 
 .hero {
+  position: relative;
+  isolation: isolate;
   padding-block: clamp(56px, 9vw, 96px) clamp(56px, 7vw, 72px);
 }
 
+/* Moon and blossom branch (img/hero.svg), decorative, behind the hero text. */
+.hero::after {
+  content: "";
+  position: absolute;
+  top: 8px;
+  right: 0;
+  z-index: -1;
+  width: min(400px, 34vw);
+  aspect-ratio: 440 / 360;
+  background: url("../img/hero.svg") no-repeat right top / contain;
+  pointer-events: none;
+}
+
+@media (max-width: 720px) {
+  .hero::after {
+    display: none;
+  }
+}
+
 .eyebrow {
-  color: var(--mint);
+  color: var(--blush);
   font-size: 0.8125rem;
-  letter-spacing: 0.02em;
+  letter-spacing: 0.12em;
+  text-transform: lowercase;
 }
 
 .hero h1 {
-  max-width: 13em;
+  max-width: 11.5em;
   margin-top: 28px;
   font-size: clamp(40px, 6vw, 68px);
-  font-weight: 700;
-  line-height: 1.06;
-  letter-spacing: -0.025em;
+  font-weight: 400;
+  line-height: 1.08;
+  letter-spacing: 0.01em;
 }
 
 .hero h1 .bloom {
   display: block;
   color: var(--rose);
+  font-style: italic;
 }
 
 .lede {
@@ -291,6 +317,7 @@ a:hover {
 
 .path h2 {
   margin-top: 14px;
+  font-family: var(--font-body);
   font-size: 1.375rem;
   font-weight: 500;
   line-height: 1.4;
@@ -344,9 +371,18 @@ a:hover {
 }
 
 .section > h2 {
-  font-size: clamp(1.75rem, 3.2vw, 2.25rem);
-  font-weight: 500;
+  font-size: clamp(1.875rem, 4vw, 2.5rem);
+  font-weight: 400;
   line-height: 1.2;
+}
+
+.section > h2::after {
+  content: "";
+  display: block;
+  width: 56px;
+  height: 2px;
+  margin-top: 14px;
+  background: var(--crimson);
 }
 
 .intro {
@@ -370,8 +406,8 @@ a:hover {
 
 .repo h3 {
   font-family: var(--font-head);
-  font-size: 1.25rem;
-  font-weight: 500;
+  font-size: 1.3125rem;
+  font-weight: 400;
   letter-spacing: -0.01em;
 }
 
@@ -437,8 +473,8 @@ a:hover {
 
 .service h3 {
   font-family: var(--font-head);
-  font-size: 1.1875rem;
-  font-weight: 500;
+  font-size: 1.25rem;
+  font-weight: 400;
 }
 
 .service p {
@@ -580,7 +616,7 @@ a:hover {
 .not-found h1 {
   margin-top: 20px;
   font-size: clamp(2.25rem, 5vw, 3.5rem);
-  font-weight: 700;
+  font-weight: 400;
   line-height: 1.1;
 }
 

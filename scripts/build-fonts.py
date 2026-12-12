@@ -1,14 +1,22 @@
 #!/usr/bin/env python3
 """Build the self-hosted font subsets in site/fonts/ (tasks T1.3, REQ-P2).
 
-Sources: the variable TTFs and OFL.txt files from github.com/google/fonts at
-commit 97b86ff6f36da243cc5de16185f9e82eebec2970:
-    ofl/spacegrotesk/SpaceGrotesk[wght].ttf
-    ofl/inter/Inter[opsz,wght].ttf
-    ofl/jetbrainsmono/JetBrainsMono[wght].ttf
+Sources:
 
-Each font is pinned to static weights and subset to Latin plus the
-punctuation the page uses (dashes, quotes, arrows, middle dot).
+    The variable TTFs and OFL.txt files from github.com/google/fonts at
+    commit 97b86ff6f36da243cc5de16185f9e82eebec2970:
+        ofl/inter/Inter[opsz,wght].ttf
+        ofl/jetbrainsmono/JetBrainsMono[wght].ttf
+
+    The static TTFs and LICENSE (SIL OFL 1.1) from the Liberation Fonts
+    release at github.com/liberationfonts/liberation-fonts (the
+    liberation-fonts-ttf archive), pinned to the release named in the
+    commit that adds or updates them:
+        LiberationSerif-Regular.ttf
+        LiberationSerif-Italic.ttf
+
+Variable fonts are pinned to static weights. Every font is subset to Latin
+plus the punctuation the page uses (dashes, quotes, arrows, middle dot).
 
 Usage (fonttools 4.60.1, brotli 1.1.0, in a virtualenv):
     SOURCE_DATE_EPOCH=1765411200 python -I scripts/build-fonts.py <dir with the TTFs> site/fonts
@@ -30,14 +38,16 @@ UNICODES = (
     + [0x2190, 0x2191, 0x2192, 0x2193, 0x2122, 0x20AC]
 )
 JOBS = [
-    ("SpaceGrotesk[wght].ttf", "space-grotesk-500", {"wght": 500}),
-    ("SpaceGrotesk[wght].ttf", "space-grotesk-700", {"wght": 700}),
+    ("LiberationSerif-Regular.ttf", "liberation-serif-400",        None),
+    ("LiberationSerif-Italic.ttf",  "liberation-serif-400-italic", None),
     ("Inter[opsz,wght].ttf",   "inter-400",         {"wght": 400, "opsz": 14}),
     ("Inter[opsz,wght].ttf",   "inter-600",         {"wght": 600, "opsz": 14}),
     ("JetBrainsMono[wght].ttf","jetbrains-mono-400",{"wght": 400}),
 ]
 for file, name, loc in JOBS:
-    font = instancer.instantiateVariableFont(TTFont(src / file), loc)
+    font = TTFont(src / file)
+    if loc is not None:
+        font = instancer.instantiateVariableFont(font, loc)
     opts = subset.Options()
     opts.flavor = "woff2"
     opts.layout_features = ["kern", "liga", "calt", "ccmp", "locl", "mark", "mkmk", "tnum"]
