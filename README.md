@@ -1,4 +1,8 @@
+<img src=".assets/vixentec-masthead.png" alt="VixenTec, the study: a full moon behind a blossoming branch, on a night sky with drifting petals" width="100%">
+
 # 🌸 vixentec-site
+
+**Old blood in healthcare IT. Fresh blooms in Rust and AWS.**
 
 The source and infrastructure for [vixentec.com](https://vixentec.com): a single static page for Grey and VixenTec LLC.
 
@@ -46,3 +50,7 @@ Design approved on canvas; specs drafted. Nothing deployed yet. See `specs/tasks
 ## License
 
 Content © VixenTec LLC. Fonts are under the SIL Open Font License; see `site/fonts/LICENSES`.
+
+---
+
+🌸 VixenTec is part of [the estate](https://github.com/vixygrey), vixygrey's family of projects.
