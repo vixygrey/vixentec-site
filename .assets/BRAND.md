@@ -10,7 +10,7 @@ Each project has its own glyph, room, and motif, and all of them share one palet
 | **Name** | VixenTec |
 | **Room** | *the study* |
 | **Glyph** | 🌸 |
-| **Hook** | Old blood in healthcare IT. Fresh blooms in Rust and AWS. |
+| **Hook** | Blooded in healthcare IT. Fresh blooms in Rust and AWS. |
 
 **Motif.** A full moon behind a blossoming branch, the same art as the hero on vixentec.com (`site/img/hero.svg`).
 

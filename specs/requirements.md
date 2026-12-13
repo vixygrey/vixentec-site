@@ -5,7 +5,7 @@ Each requirement has an ID, a statement, and acceptance criteria (AC). Priority:
 ## 1. Content
 
 ### REQ-C1 — Identity and headline (M)
-The page opens with Grey's name, the VixenTec name, and the headline "Old blood in healthcare IT. Fresh blooms in Rust and AWS."
+The page opens with Grey's name, the VixenTec name, and the headline "Blooded in healthcare IT. Fresh blooms in Rust and AWS."
 - AC1: Name, VixenTec and headline are visible without scrolling at 1280×720 and 390×844.
 - AC2: The headline is the page's only `<h1>`.
 
@@ -141,6 +141,7 @@ Blog, contact form, newsletter, analytics, comments, multiple pages beyond the 4
 | 3 | CDK language | TypeScript. |
 | 4 | Deploy path | CI/CD from day one: GitHub Actions with OIDC; pull requests run checks, merges to `main` deploy. |
 | 5 | Access logs | On, with 7-day retention, to start. Revisit after a few months. |
+| 7 | Headline wording | "Blooded in healthcare IT", not "Old blood": it claims eleven years of tested experience rather than seniority, which Grey can defend (REQ-C6). |
 
 ## Open questions
 
