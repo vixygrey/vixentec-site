@@ -45,7 +45,7 @@ npx cdk diff
 
 ## Status
 
-Design approved on canvas; specs drafted. Nothing deployed yet. See `specs/tasks.md`.
+Phase 1 (repo and content) is done, apart from T1.12, which waits on a domain purchase: the page is built in `site/` and the repo guards and privacy checks run on every pull request. Nothing is deployed yet. Next come the web résumé (Phase 2) and the AWS infrastructure (Phase 3). See `specs/tasks.md`.
 
 ## License
 
