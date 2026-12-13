@@ -17,7 +17,7 @@ Grey has no LinkedIn and doesn't want one. So this page is the professional pres
 
 ## The story the page tells
 
-**Old blood in healthcare IT. Fresh blooms in Rust and AWS.**
+**Blooded in healthcare IT. Fresh blooms in Rust and AWS.**
 
 Eleven years at US Monitoring, from technical support to CIO, leading technology for a HIPAA-regulated platform used by about 200 healthcare organizations. That experience carries over to any regulated industry: security, privacy and compliance come first. The newer work (Rust, AWS, AI agents with verification and provenance) is shown honestly as new, and backed by public repos.
 

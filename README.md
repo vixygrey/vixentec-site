@@ -2,7 +2,7 @@
 
 # 🌸 vixentec-site
 
-**Old blood in healthcare IT. Fresh blooms in Rust and AWS.**
+**Blooded in healthcare IT. Fresh blooms in Rust and AWS.**
 
 The source and infrastructure for [vixentec.com](https://vixentec.com): a single static page for Grey and VixenTec LLC.
 
