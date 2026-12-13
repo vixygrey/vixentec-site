@@ -39,7 +39,7 @@ In build order. Each task names the requirements it satisfies. Check a box when 
 
 - [ ] **T3.1** Scaffold `infra/` CDK app; stack `VixentecSite` in us-east-1; `cdk bootstrap` the VixenTec account. *(REQ-H1, REQ-H2)*
 - [ ] **T3.2** `VixentecCiCd` stack: GitHub OIDC provider and deploy role trusting only `repo:vixygrey/vixentec-site:environment:production`; deploy it once by hand. *(REQ-H4 AC3–AC4)*
-- [ ] **T3.3** `check.yml`: build, tests, synth, HTML validation, link check on every pull request; branch protection on `main`. *(REQ-H4 AC1)*
+- [ ] **T3.3** Extend `check.yml` with the infra and site jobs: build, tests, synth, HTML validation and link check on every pull request; add them to the required checks protecting `main`. *(REQ-H4 AC1)*
 - [ ] **T3.4** `deploy.yml`: on merge to `main`, run checks, assume the role via OIDC, `cdk deploy`; `production` environment restricted to `main`; actions pinned to SHAs; Dependabot on. *(REQ-H4 AC2, AC4–AC6)*
 - [ ] **T3.5** Snapshot every DNS record in Namecheap's Advanced DNS; list every subdomain and drop any HTTP-only one (design §4); lower TTLs to 300 s. *(REQ-H7, REQ-S1 AC3)*
 - [ ] **T3.6** Turn off DNSSEC at Namecheap if on; confirm `dig vixentec.com DS +short` is empty and wait a day before any nameserver change (design §6.2). *(REQ-H7 AC2)*
@@ -71,6 +71,7 @@ In build order. Each task names the requirements it satisfies. Check a box when 
 - [ ] **T4.8** Swap a test `resume.pdf` through a pull request from the phone or iPad; confirm the new file is served within minutes of merging. *(REQ-H4)*
 - [ ] **T4.9** Confirm log objects appear and the oldest are gone after 7 days. *(REQ-P3)*
 - [ ] **T4.10** Link preview looks right in an email client. *(REQ-Q3)*
+- [ ] **T4.11** `curl -I https://vixentec.com/.well-known/security.txt` returns 200 with `Content-Type: text/plain`, confirming the dot-prefixed folder was uploaded. *(REQ-S5)*
 
 ## Phase 5 — After launch
 
