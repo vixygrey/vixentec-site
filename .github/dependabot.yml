@@ -1,10 +1,18 @@
-# Dependabot keeps the actions in .github/workflows/ and the hook revisions in
-# .pre-commit-config.yaml current.
+# Dependabot keeps the site's tools in package.json and pnpm-lock.yaml, the actions in
+# .github/workflows/, and the hook revisions in .pre-commit-config.yaml current.
 #
 # The cooldown means a version is not adopted the day it is published.
 # Security updates ignore the cooldown.
 version: 2
 updates:
+  - package-ecosystem: npm
+    directory: /
+    schedule:
+      interval: weekly
+    cooldown:
+      default-days: 7
+    commit-message:
+      prefix: "build(deps)"
   - package-ecosystem: github-actions
     directory: /
     schedule:

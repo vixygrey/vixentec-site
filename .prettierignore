@@ -1,0 +1,6 @@
+# Generated files, and files other tools own.
+pnpm-lock.yaml
+cdk.out/
+# Documents follow the estate's writing rules, such as one sentence per line,
+# not Prettier's.
+*.md

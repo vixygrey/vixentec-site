@@ -116,9 +116,10 @@ Every word on the page is something Grey can defend in an interview (REQ-C6):
 Every pull request must pass `check.yml` (design §7):
 
 - **Privacy:** `gitleaks` over full history, the privacy denylist over tracked files and commit messages, and `pre-commit run --all-files`.
-- **Infra and site** (added with `infra/`, T3.3): `npm ci`, `tsc`, Jest CDK assertion tests, `cdk synth`, HTML validation and a link check.
+- **Site:** `pnpm check` runs Prettier, html-validate (`html-validate:recommended` and `html-validate:prettier`), and stylelint (`stylelint-config-standard`) on `site/`, at the exact versions in `package.json`. Node and pnpm come from `mise.toml`; no JavaScript ships, they are tools only. `pnpm format` fixes the formatting.
+- **Infra** (added with `infra/`, T3.3): `npm ci`, `tsc`, Jest CDK assertion tests, `cdk synth`, HTML validation and a link check.
 
-Before opening a PR, run `pre-commit run --all-files` and, from `infra/`, `npm ci && npm test && npx cdk synth`. Keep workflows clean under `actionlint` and scripts clean under `shellcheck`. Never deploy from a laptop except the one-time `VixentecCiCd` bootstrap.
+Run `mise trust && mise install && pnpm install` once per clone. Before opening a PR, run `pre-commit run --all-files`, which runs `pnpm check` when the site changed, and, from `infra/`, `npm ci && npm test && npx cdk synth`. Keep workflows clean under `actionlint` and scripts clean under `shellcheck`. Never deploy from a laptop except the one-time `VixentecCiCd` bootstrap.
 
 ## 7. Specification Precedence and Reference Map
 
