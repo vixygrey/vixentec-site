@@ -18,18 +18,78 @@ This repository is **public**. Nothing committed to Git, written in a commit mes
 - **The server denylist.** The server's hostnames live only in the local `.git/info/privacy-denylist` and the `PRIVACY_DENYLIST` repository secret. Never write them into a tracked file, a test fixture, a commit message or a log, not even to test the check.
 - **Public logs.** Workflow logs are public. Never echo secrets, environment variables or AWS identifiers in a workflow. Never use `pull_request_target`. The budget alert address comes from the `BUDGET_ALERT_EMAIL` environment variable, never the repo.
 - **Gitignore enforcement.** `cdk.out/`, `cdk.context.json`, `node_modules/`, `.env*`, local AWS profiles and OS cruft (`.DS_Store`) stay gitignored. Check `git status` before staging.
-- **Pre-commit and CI guards.** Run `scripts/install-hooks.sh` once per clone before committing. It installs the pre-commit hooks (`.pre-commit-config.yaml`: file hygiene, `gitleaks` with `.gitleaks.toml`, `editorconfig-checker`, the privacy denylist, and a Conventional Commits check) and creates the local denylist. Never bypass hooks with `--no-verify`. Every PR must pass the `check.yml` jobs: full-history `gitleaks`, the denylist, the pre-commit hooks, and the infra checks (section 6).
+- **Pre-commit and CI guards.** Run `scripts/install-hooks.sh` once per clone before committing. It installs the hooks (`.pre-commit-config.yaml`: file hygiene, `gitleaks` with `.gitleaks.toml`, `editorconfig-checker`, the privacy denylist, and a Conventional Commits check) and creates the local denylist. They run before each git commit and again on every commit being pushed, where each commit's files and message are checked as that commit has them. jj never runs git hooks, so jj users push with `jj push` (section 3), never plain `jj git push`. Never bypass hooks with `--no-verify`. Every PR must pass the `check.yml` jobs: full-history `gitleaks`, the denylist, the pre-commit hooks, and the infra checks (section 6).
 
-## 3. Git Workflow: Trunk-Based Development and Pull Requests
+## 3. Version Control: Trunk-Based Development and Pull Requests
+
+Use [Jujutsu](https://jj-vcs.github.io/jj/) (`jj`) by default, and fall back to `git` only for what jj can't do.
+The repository is colocated: `.jj/` and `.git/` sit side by side, so GitHub and every git tool see an ordinary git repository, and jj picks up anything done with `git` on its next command.
+To colocate an existing clone, run `jj git init --colocate` in it once; it changes nothing on GitHub.
+The rules below hold whichever tool makes the commit.
+
+**Commands.**
+
+| Step | jj (default) | git (fallback) |
+| :--- | :--- | :--- |
+| Start work from the latest `main` | `jj git fetch`, then `jj new main@origin` | `git fetch`, then `git switch -c <branch> origin/main` |
+| Write the commit message | `jj describe -m "<message>"` | `git commit -m "<message>"` |
+| Start the next commit | `jj new` | Stage and commit again |
+| Name the branch | `jj bookmark create <branch> -r <commit>` | Named when created, above |
+| Stay current with `main` | `jj git fetch`, then `jj rebase -o main@origin` | `git fetch`, then `git rebase origin/main` |
+| Fold a fix into an earlier commit | `jj absorb`, or `jj squash --into <commit>` | `git commit --fixup <commit>`, then `git rebase --autosquash origin/main` |
+| Push the branch | `jj push --bookmark <branch>` | `git push -u origin <branch>` |
+| Find the commit that broke something | `jj bisect run --range <good>..<bad> -- <test command>` | `git bisect run <test command>` |
+
+jj doesn't read git's configuration, so it needs your identity and signing key in its own (`jj config edit --user`):
+
+```toml
+[user]
+name = "Your Name"
+email = "you@example.com"  # the email GitHub verifies your signatures against
+
+[signing]
+behavior = "drop"  # don't sign while working: jj rewrites commits on almost every command
+backend = "ssh"    # or "gpg"
+key = "/path/to/your-signing-key.pub"
+
+[revsets]
+git-sign-on-push = "~signed() & mine()"
+
+[working-copy]
+eol-conversion = "input"  # store text with LF line endings, as .gitattributes asks git to
+```
+
+With this, `jj git push` signs every unsigned commit of yours before it leaves the machine, so every commit that reaches GitHub is signed.
+Commits made with git are signed by git's own settings, as before.
+To check signatures locally, set `signing.backends.ssh.allowed-signers` to the same allowed-signers file as git's `gpg.ssh.allowedSignersFile`.
+Push with `jj push`, never plain `jj git push`.
+`jj push` is the estate's alias: it runs this repository's pre-push hooks from `.pre-commit-config.yaml`, which run gitleaks, the privacy denylist, and the commit-message check on the commits being pushed, and then runs `jj git push` with the same arguments.
+Hallow's jj configuration provides it; on a machine Hallow doesn't manage, copy it from Hallow's `dotfiles/.config/jj/conf.d/estate.toml`.
+With git, `scripts/install-hooks.sh` (section 2) installs the same hooks for commit and push.
+`eol-conversion` applies only to files jj reads after it is set, so set it before creating or cloning a repository.
+
+**The rules.**
 
 - **Trunk-based strategy.** `main` is the single long-lived trunk. A merge to `main` deploys to production, so `main` must always be green and deployable.
-- **Pull requests for every change.** Never push directly to `main`. Work on short-lived topic branches from `main` (for example `feat/site-hero`, `fix/csp-font-src`, `docs/domain-transfer`) and merge through a GitHub pull request that passes `check.yml`.
+- **Pull requests for every change.** Never push directly to `main`. Work on short-lived topic branches (bookmarks, in jj) from `main` (for example `feat/site-hero`, `fix/csp-font-src`, `docs/domain-transfer`) and merge through a GitHub pull request that passes `check.yml`.
 - **Conventional atomic commits.**
   - Every commit is atomic: one coherent, self-contained change that passes all applicable checks on its own.
   - Every subject follows Conventional Commits: `<type>(<scope>): <imperative summary>`. Allowed types: `feat`, `fix`, `sec`, `docs`, `refactor`, `test`, `build`, `ci`, `chore`. Suggested scopes: `site`, `infra`, `ci`, `dns`, `specs`, `resume`.
 - **Conventional pull requests.**
   - Every PR title follows Conventional Commits (`<type>(<scope>): <summary>`).
   - Every PR description states what changed, how it was verified, and confirms that no secrets, account identifiers or server hostnames are included.
+
+**GitHub CLI.**
+
+These `gh` commands run without asking first:
+
+- every `gh issue` command except `gh issue delete` and `gh issue transfer`;
+- `gh pr create`, `gh pr checkout`, `gh pr status`, `gh pr checks`, `gh pr view`, and `gh pr list`;
+- `gh run list`, `gh run watch`, and `gh run view`.
+
+Every other `gh` command needs the user's approval, each time, before it runs: for example `gh pr merge`, `gh pr edit`, `gh pr comment`, `gh issue delete`, `gh repo`, `gh release`, and `gh api`.
+Say what the command will do and wait for a yes; approval for one command never covers the next.
+
 
 ## 4. Canonical Naming and Conventions
 
