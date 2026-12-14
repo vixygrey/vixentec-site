@@ -1,5 +1,5 @@
 #!/usr/bin/env bash
-# Install this repo's git hooks (pre-commit and commit-msg) and create the
+# Install this repo's git hooks (pre-commit, commit-msg, and pre-push) and create the
 # local privacy denylist. Run once per clone before committing.
 set -euo pipefail
 
