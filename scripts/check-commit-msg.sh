@@ -10,12 +10,12 @@ subject="$(grep -v '^#' "$msg_file" | head -n 1)"
 if [[ "$subject" =~ ^(Merge|Revert|fixup!|squash!|amend!)\  ]]; then
   :
 else
-  pattern='^(feat|fix|sec|docs|refactor|test|build|ci|chore)(\([a-z0-9._-]+\))?!?: [^ ].{0,99}$'
+  pattern='^(feat|fix|sec|docs|refactor|test|build|ci|chore|perf|revert)(\([a-z0-9._-]+\))?!?: [^ ].{0,99}$'
   if ! [[ "$subject" =~ $pattern ]]; then
     cat >&2 <<EOF
 commit-msg: subject must follow Conventional Commits:
   <type>(<scope>): <imperative summary>
-  types: feat fix sec docs refactor test build ci chore; 100 characters max
+  types: feat fix sec docs refactor test build ci chore perf revert; 100 characters max
 got:
   $subject
 EOF
