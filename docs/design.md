@@ -35,7 +35,7 @@ vixentec-site/
 ├── site/             deployable content (the bucket's contents)
 │   ├── index.html
 │   ├── 404.html
-│   ├── css/site.v1.css   (version in the name; see §5 Caching)
+│   ├── css/site.v3.css   (version in the name; see §5 Caching)
 │   ├── fonts/        woff2 subsets + LICENSES/
 │   ├── favicon.svg
 │   ├── og.png        1200×630, rendered from scripts/og/og.html
@@ -53,7 +53,7 @@ vixentec-site/
 ## 3. The page
 
 ### 3.1 From canvas to production
-The approved design lives on the design canvas. Production is a hand port to plain HTML and CSS: the canvas markup uses an editor runtime that must not ship. The port keeps the canvas's structure and copy, and moves inline styles into the stylesheet (`css/site.v2.css`). The colours, type and hero art have since moved to the estate theme (§3.3), which supersedes the canvas on those points.
+The approved design lives on the design canvas. Production is a hand port to plain HTML and CSS: the canvas markup uses an editor runtime that must not ship. The port keeps the canvas's structure and copy, and moves inline styles into the stylesheet (`css/site.v3.css`). The colours, type and hero art have since moved to the estate theme (§3.3), which supersedes the canvas on those points.
 
 ### 3.2 Structure
 One `index.html`, semantic landmarks, one `<h1>`:
