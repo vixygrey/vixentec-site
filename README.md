@@ -11,16 +11,25 @@ The page does two jobs:
 - It is the professional link for full-time applications (director, principal and architect roles).
 - It is the front door for VixenTec's fractional CIO/CTO work in healthcare and other regulated industries, plus AI transformation and other work in Grey's wheelhouse.
 
+> **Status:** Phase 1 (repo and content) is done, apart from T1.12, which waits on a domain purchase: the page is built in `site/` and the repo guards and privacy checks run on every pull request. Nothing is deployed yet. Next come the web résumé (Phase 2) and the AWS infrastructure (Phase 3). See `docs/tasks.md`.
+
 ## What's here
 
 | Path | What it is |
 |---|---|
-| `docs/overview.md` | Why the site exists, who it's for, and what it deliberately isn't |
-| `docs/requirements.md` | What the site and its hosting must do, with acceptance criteria |
-| `docs/design.md` | How it's built: page structure, AWS architecture, security headers, deploy flow |
-| `docs/tasks.md` | The build plan, in order, traced to requirements |
 | `site/` | The page: `index.html`, a versioned stylesheet, self-hosted fonts, `resume.pdf` *(planned)* |
 | `infra/` | AWS CDK app for S3, CloudFront, ACM and Route 53 *(planned)* |
+
+## Documents
+
+- [AGENTS.md](AGENTS.md): how work is done in this repository, for agents and people, including the public-repository privacy rules.
+- [CONTRIBUTING.md](CONTRIBUTING.md): how to contribute, in short.
+- [docs/decisions/](docs/decisions/): the design decisions, each with its context and costs.
+- [docs/overview.md](docs/overview.md): why the site exists, who it's for, and what it deliberately isn't.
+- [docs/requirements.md](docs/requirements.md): what the site and its hosting must do, with acceptance criteria.
+- [docs/design.md](docs/design.md): how it's built: page structure, AWS architecture, security headers, and deploy flow.
+- [docs/tasks.md](docs/tasks.md): the build plan, in order, traced to requirements.
+- [.assets/BRAND.md](.assets/BRAND.md): VixenTec's room, palette tokens, and voice on the estate.
 
 ## Principles
 
@@ -32,7 +41,9 @@ The page does two jobs:
 
 ## Deploying
 
-Merges to `main` deploy automatically through GitHub Actions, which signs in to AWS with OIDC (no stored keys). Pull requests run the checks first. To change the page or swap the résumé: edit `site/`, open a pull request, merge.
+*Planned: this arrives with the AWS infrastructure in `infra/` (Phase 3). Nothing is deployed yet.*
+
+Merges to `main` will deploy automatically through GitHub Actions, which signs in to AWS with OIDC (no stored keys). Pull requests run the checks first. To change the page or swap the résumé: edit `site/`, open a pull request, merge.
 
 Local checks *(once `infra/` exists)*:
 
@@ -42,10 +53,6 @@ npm ci
 npm test
 npx cdk diff
 ```
-
-## Status
-
-Phase 1 (repo and content) is done, apart from T1.12, which waits on a domain purchase: the page is built in `site/` and the repo guards and privacy checks run on every pull request. Nothing is deployed yet. Next come the web résumé (Phase 2) and the AWS infrastructure (Phase 3). See `docs/tasks.md`.
 
 ## License
 
