@@ -1,7 +1,7 @@
 # gitleaks configuration for vixentec-site.
 # Runs in the pre-commit hook (staged changes) and in CI (full history).
 # Default rules catch credentials; the rules below catch AWS identifiers
-# that are not secrets but must not appear in this public repo (AGENTS.md §2).
+# that are not secrets but must not appear in this public repo (AGENTS.md, "Public repository privacy and the server boundary").
 # Placeholders from AGENTS.md are allowed.
 
 title = "vixentec-site"

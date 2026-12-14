@@ -6,7 +6,7 @@ This page is the short version for people; [AGENTS.md](AGENTS.md) has the full r
 ## This repository is public
 
 Nothing committed, written in a commit message, or written in a pull request may identify VixenTec's AWS account or the separate self-hosted server: no secrets, account or zone IDs, role ARNs, bucket names, server hostnames, or personal contact details.
-AGENTS.md, section 2, lists every rule.
+AGENTS.md's "Public repository privacy and the server boundary" lists every rule.
 
 Set up once per clone, before your first commit:
 
