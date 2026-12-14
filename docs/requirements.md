@@ -37,7 +37,7 @@ Copy must not overstate experience.
 Contact is by email at an address on vixentec.com (Google Workspace / Gmail), plus GitHub. No LinkedIn, no social links, no contact form.
 
 ### REQ-C8 — Résumé (M)
-A public web edition of the résumé is served at `/resume.pdf`.
+A public web edition of the résumé is served at `/resume.html`, and a PDF at `/resume.pdf`.
 - AC1: No phone number or street address in the PDF.
 - AC2: Document metadata (author, edit history, file paths) is stripped.
 - AC3: Content has been reviewed against REQ-C6, and past ventures are named only where approved for publication.

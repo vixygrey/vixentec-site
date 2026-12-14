@@ -21,7 +21,7 @@ CloudFront distribution
         │
         ▼
 S3 bucket (private, block all public access, SSE-S3, versioning on)
-  └─ index.html, 404.html, css/, fonts/, resume.pdf, robots.txt, .well-known/security.txt
+  └─ index.html, 404.html, resume.html, css/, fonts/, resume.pdf, robots.txt, .well-known/security.txt
 ```
 
 No compute. The CloudFront Function is the only code that runs, and it runs at the edge, not in the visitor's browser. (REQ-H1, REQ-S3, REQ-H3)
@@ -39,6 +39,7 @@ vixentec-site/
 │   ├── fonts/        woff2 subsets + LICENSES/
 │   ├── favicon.svg
 │   ├── og.png        1200×630, rendered from scripts/og/og.html
+│   ├── resume.html
 │   ├── resume.pdf
 │   ├── robots.txt
 │   └── .well-known/security.txt

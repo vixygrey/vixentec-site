@@ -29,11 +29,11 @@ In build order. Each task names the requirements it satisfies. Check a box when 
 
 ## Phase 2 — Résumé (separate conversation)
 
-- [ ] **T2.1** Write the web edition of the résumé from the newest version. *(REQ-C8)*
+- [x] **T2.1** Write the web edition of the résumé from the newest version. *(REQ-C8)*
 - [ ] **T2.2** Remove phone and street address; align summary and VixenTec line with the site. *(REQ-C8, REQ-C6)*
 - [ ] **T2.3** Review how past ventures are named and confirm each is approved for publication. *(REQ-C8 AC3)*
 - [ ] **T2.4** Export to PDF with personal information removed; verify with `exiftool`. *(REQ-C8 AC2)*
-- [ ] **T2.5** Save as `site/resume.pdf`.
+- [x] **T2.5** Save as `site/resume.pdf`.
 
 ## Phase 3 — Infrastructure
 
