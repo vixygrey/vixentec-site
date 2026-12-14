@@ -1,5 +1,5 @@
 #!/usr/bin/env bash
-# commit-msg hook: enforce Conventional Commits (AGENTS.md §3) and keep
+# commit-msg hook: enforce Conventional Commits (AGENTS.md, "Conventional Commits") and keep
 # private terms out of commit messages.
 set -euo pipefail
 

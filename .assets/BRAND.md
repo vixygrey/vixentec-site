@@ -36,7 +36,7 @@ Use the PNGs, not the SVGs, in READMEs, because SVG text depends on the viewer's
 - The theme never hides technical facts. Commands, APIs, errors, and machine-readable output stay plain.
 - VixenTec shares 🌸 with the GitHub profile, because the sakura is the VixenTec mark (`site/favicon.svg`).
 - The site follows the Estate colour palette. The theme lives in the colours, the type, the headline, the hero art, and the estate projects' own names. Everything else on the page is plain business copy ([ADR-0008](../docs/decisions/0008-theme-on-the-site.md)).
-- Copy follows the copy-integrity rules in [AGENTS.md](../AGENTS.md#5-copy-integrity): nothing Grey can't defend in an interview, AWS shown as recent work, no invented figures, testimonials or logos.
+- Copy follows the copy-integrity rules in [AGENTS.md](../AGENTS.md#copy-integrity): nothing Grey can't defend in an interview, AWS shown as recent work, no invented figures, testimonials or logos.
 
 ## The site
 
