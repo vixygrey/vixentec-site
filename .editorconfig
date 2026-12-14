@@ -1,19 +1,42 @@
-# https://editorconfig.org
+# EditorConfig: https://editorconfig.org
 root = true
 
+# Defaults for all files
 [*]
 charset = utf-8
 end_of_line = lf
 insert_final_newline = true
 trim_trailing_whitespace = true
 indent_style = space
+indent_size = 4
+
+# Markdown: keep trailing whitespace (two spaces = hard line break)
+[*.md]
+trim_trailing_whitespace = false
+# vixentec-site: diagrams and aligned code blocks need free indentation.
+indent_size = unset
+
+# Data and config formats
+[*.{json,jsonc,yaml,yml,toml,kdl}]
 indent_size = 2
 
-[*.md]
-# Two trailing spaces are a Markdown line break.
-trim_trailing_whitespace = false
-# Diagrams and aligned code blocks need free indentation.
-indent_size = unset
+# Shell scripts
+[*.sh]
+indent_size = 2
+
+# Makefiles require tabs
+[Makefile]
+indent_style = tab
+
+# TypeScript and JavaScript
+[*.{ts,tsx,mts,cts,js,mjs,cjs}]
+indent_size = 2
+
+# HTML and CSS, and SVG, which is markup too
+[*.{html,css,svg}]
+indent_size = 2
+
+# --- vixentec-site ---
 
 [*.py]
 indent_size = 4
@@ -25,9 +48,6 @@ end_of_line = unset
 insert_final_newline = unset
 indent_style = unset
 indent_size = unset
-
-[Makefile]
-indent_style = tab
 
 # Binary and generated assets: leave untouched.
 [*.{pdf,png,jpg,jpeg,ico,woff,woff2}]

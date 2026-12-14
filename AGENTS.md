@@ -74,7 +74,7 @@ With git, `scripts/install-hooks.sh` (section 2) installs the same hooks for com
 - **Pull requests for every change.** Never push directly to `main`. Work on short-lived topic branches (bookmarks, in jj) from `main` (for example `feat/site-hero`, `fix/csp-font-src`, `docs/domain-transfer`) and merge through a GitHub pull request that passes `check.yml`.
 - **Conventional atomic commits.**
   - Every commit is atomic: one coherent, self-contained change that passes all applicable checks on its own.
-  - Every subject follows Conventional Commits: `<type>(<scope>): <imperative summary>`. Allowed types: `feat`, `fix`, `sec`, `docs`, `refactor`, `test`, `build`, `ci`, `chore`. Suggested scopes: `site`, `infra`, `ci`, `dns`, `specs`, `resume`.
+  - Every subject follows Conventional Commits: `<type>(<scope>): <imperative summary>`. Allowed types: `feat`, `fix`, `sec`, `docs`, `refactor`, `test`, `build`, `ci`, `chore`, `perf`, `revert`. Suggested scopes: `site`, `infra`, `ci`, `dns`, `specs`, `resume`.
 - **Conventional pull requests.**
   - Every PR title follows Conventional Commits (`<type>(<scope>): <summary>`).
   - Every PR description states what changed, how it was verified, and confirms that no secrets, account identifiers or server hostnames are included.
