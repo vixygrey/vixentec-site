@@ -31,7 +31,7 @@ No compute. The CloudFront Function is the only code that runs, and it runs at t
 ```
 vixentec-site/
 ├── README.md
-├── docs/             overview.md, requirements.md, design.md, tasks.md
+├── docs/             overview.md, requirements.md, design.md, tasks.md, decisions/
 ├── site/             deployable content (the bucket's contents)
 │   ├── index.html
 │   ├── 404.html
