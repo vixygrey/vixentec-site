@@ -62,6 +62,14 @@ repos:
         language: script
         types: [text]
         stages: [pre-commit]
+      # Prettier, html-validate, and stylelint on the site, as `pnpm check` runs them in
+      # CI, whenever its HTML or CSS changes. Needs `mise install && pnpm install` once.
+      - id: site-checks
+        name: site checks (Prettier, html-validate, stylelint)
+        entry: pnpm check
+        language: system
+        files: ^site/.*\.(html|css)$
+        pass_filenames: false
       # At push time: each outgoing commit's files, as that commit has them, and its
       # message (the commit-msg hook never runs under jj).
       - id: check-commits

@@ -1,6 +1,7 @@
 # Pull request and main-branch checks (design §7, REQ-H4 AC1).
-# This file starts with the privacy checks; the infra jobs (tsc, jest,
-# cdk synth, HTML validation, link check) are added with infra/ (T3.3).
+# This file has the privacy checks and the site checks (Prettier, html-validate,
+# stylelint); the infra jobs (tsc, jest, cdk synth, link check) are added with
+# infra/ (T3.3).
 #
 # Public repo rules: no AWS credentials here, no pull_request_target,
 # and never echo a secret or environment value; logs are public.
@@ -87,9 +88,22 @@ jobs:
 
       - name: Run file hooks
         env:
-          # Covered by the dedicated jobs above, with full history and the secret.
-          SKIP: gitleaks,privacy-denylist
+          # Covered by the dedicated jobs, with full history, the secret, and the site's tools.
+          SKIP: gitleaks,privacy-denylist,site-checks
         run: |
           set -euo pipefail
           pipx install "pre-commit==${PRE_COMMIT_VERSION}"
           pre-commit run --all-files --show-diff-on-failure
+
+  site:
+    name: site checks (Prettier, html-validate, stylelint)
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+      - name: Install Node and pnpm at the versions mise.toml names
+        uses: jdx/mise-action@138657d3802327733c2c415677eb495ff96a46ca # v5.6.0
+      - run: pnpm install --frozen-lockfile
+      - run: pnpm check
