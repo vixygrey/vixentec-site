@@ -125,10 +125,10 @@ Run `mise trust && mise install && pnpm install` once per clone. Before opening 
 
 When documents overlap, precedence is:
 
-1. **[`specs/design.md`](./specs/design.md)** is **normative for implementation**: architecture, CDK constructs, security headers, caching, DNS and domain-move steps, the deploy pipeline.
-2. **[`specs/requirements.md`](./specs/requirements.md)** is **normative for acceptance criteria** (`REQ-*`) and the decision log.
-3. **[`specs/tasks.md`](./specs/tasks.md)** tracks the phased build order. Check a box only when its acceptance criteria pass.
+1. **[`docs/design.md`](./docs/design.md)** is **normative for implementation**: architecture, CDK constructs, security headers, caching, DNS and domain-move steps, the deploy pipeline.
+2. **[`docs/requirements.md`](./docs/requirements.md)** is **normative for acceptance criteria** (`REQ-*`) and the decision log.
+3. **[`docs/tasks.md`](./docs/tasks.md)** tracks the phased build order. Check a box only when its acceptance criteria pass.
 4. **The approved canvas design** is the reference for layout, copy and visual detail, subject to sections 1, 2 and 5 above.
-5. **[`specs/OVERVIEW.md`](./specs/OVERVIEW.md)** is **high-level narrative context**. Do not copy low-level paths, construct settings or versions into it.
+5. **[`docs/overview.md`](./docs/overview.md)** is **high-level narrative context**. Do not copy low-level paths, construct settings or versions into it.
 
 If a change conflicts with the specs, update the spec in the same pull request or stop and ask. Never let code and spec drift apart silently.

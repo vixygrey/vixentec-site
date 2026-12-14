@@ -15,10 +15,10 @@ The page does two jobs:
 
 | Path | What it is |
 |---|---|
-| `specs/OVERVIEW.md` | Why the site exists, who it's for, and what it deliberately isn't |
-| `specs/requirements.md` | What the site and its hosting must do, with acceptance criteria |
-| `specs/design.md` | How it's built: page structure, AWS architecture, security headers, deploy flow |
-| `specs/tasks.md` | The build plan, in order, traced to requirements |
+| `docs/overview.md` | Why the site exists, who it's for, and what it deliberately isn't |
+| `docs/requirements.md` | What the site and its hosting must do, with acceptance criteria |
+| `docs/design.md` | How it's built: page structure, AWS architecture, security headers, deploy flow |
+| `docs/tasks.md` | The build plan, in order, traced to requirements |
 | `site/` | The page: `index.html`, a versioned stylesheet, self-hosted fonts, `resume.pdf` *(planned)* |
 | `infra/` | AWS CDK app for S3, CloudFront, ACM and Route 53 *(planned)* |
 
@@ -45,7 +45,7 @@ npx cdk diff
 
 ## Status
 
-Phase 1 (repo and content) is done, apart from T1.12, which waits on a domain purchase: the page is built in `site/` and the repo guards and privacy checks run on every pull request. Nothing is deployed yet. Next come the web résumé (Phase 2) and the AWS infrastructure (Phase 3). See `specs/tasks.md`.
+Phase 1 (repo and content) is done, apart from T1.12, which waits on a domain purchase: the page is built in `site/` and the repo guards and privacy checks run on every pull request. Nothing is deployed yet. Next come the web résumé (Phase 2) and the AWS infrastructure (Phase 3). See `docs/tasks.md`.
 
 ## License
 

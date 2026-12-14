@@ -41,7 +41,7 @@ Use the PNGs, not the SVGs, in READMEs, because SVG text depends on the viewer's
 
 ## The site
 
-The page uses the full Estate terminal palette as CSS tokens; the table and contrast notes are in [design §3.3](../specs/design.md#33-visual-system).
+The page uses the full Estate terminal palette as CSS tokens; the table and contrast notes are in [design §3.3](../docs/design.md#33-visual-system).
 Its type differs from the artwork in one way: body text is Inter and labels are JetBrains Mono, with Liberation Serif for headings only.
 `crimson` is used for the rule under section titles and never for text.
 
