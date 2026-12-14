@@ -26,7 +26,7 @@
 }
 
 @font-face {
-  font-family: "Inter";
+  font-family: Inter;
   font-style: normal;
   font-weight: 400;
   font-display: swap;
@@ -34,7 +34,7 @@
 }
 
 @font-face {
-  font-family: "Inter";
+  font-family: Inter;
   font-style: normal;
   font-weight: 600;
   font-display: swap;
@@ -67,11 +67,11 @@
   --mint: #8fb573;
   --peach: #e3b36a;
   --crimson: #c2185b; /* estate artwork accent: rules only, never text */
-
-  --font-head: "Liberation Serif", Georgia, "Times New Roman", serif;
-  --font-body: "Inter", ui-sans-serif, system-ui, -apple-system, "Segoe UI", sans-serif;
-  --font-mono: "JetBrains Mono", ui-monospace, "SF Mono", Menlo, Consolas, monospace;
-
+  --font-head: "Liberation Serif", georgia, "Times New Roman", serif;
+  --font-body:
+    "Inter", ui-sans-serif, system-ui, -apple-system, "Segoe UI", sans-serif;
+  --font-mono:
+    "JetBrains Mono", ui-monospace, "SF Mono", menlo, consolas, monospace;
   --max: 1120px;
   --gutter: clamp(16px, 4vw, 32px);
   --radius: 12px;
@@ -91,6 +91,9 @@ html {
   background: var(--bg);
   color: var(--fg);
   font: 400 1rem/1.6 var(--font-body);
+
+  /* iOS Safari supports only the prefixed property; text-size-adjust below is for the rest. */
+  /* stylelint-disable-next-line property-no-vendor-prefix */
   -webkit-text-size-adjust: 100%;
   text-size-adjust: 100%;
   scroll-behavior: smooth;
@@ -439,15 +442,6 @@ a:hover {
   border-radius: var(--radius);
 }
 
-.repo:hover {
-  border-color: var(--dim);
-}
-
-.repo:hover .repo-link {
-  color: var(--blush);
-  text-decoration: underline;
-}
-
 .repo-link:focus-visible {
   outline: none;
 }
@@ -455,6 +449,15 @@ a:hover {
 .repo-link:focus-visible::after {
   outline: 2px solid var(--rose);
   outline-offset: 3px;
+}
+
+.repo:hover {
+  border-color: var(--dim);
+}
+
+.repo:hover .repo-link {
+  color: var(--blush);
+  text-decoration: underline;
 }
 
 /* Services */
@@ -591,6 +594,8 @@ a:hover {
   list-style: none;
 }
 
+/* No .site-nav link is in .contact-links, so this and .site-nav a:hover never meet. */
+/* stylelint-disable-next-line no-descending-specificity */
 .contact-links a {
   display: inline-flex;
   align-items: center;
