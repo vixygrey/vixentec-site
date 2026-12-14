@@ -67,7 +67,7 @@ In build order. Each task names the requirements it satisfies. Check a box when 
 - [ ] **T4.4** Network panel shows only vixentec.com requests; no cookies set. *(REQ-P1, REQ-P2)*
 - [ ] **T4.5** securityheaders.com grade A or better. *(REQ-S2)*
 - [ ] **T4.6** Lighthouse mobile ≥ 95 for performance and accessibility; page weight < 300 KB. *(REQ-Q1, REQ-Q2)*
-- [ ] **T4.7** Send a test email to hello@vixentec.com (Gmail); DMARC report clean. *(REQ-C7, REQ-S4)*
+- [ ] **T4.7** Send a test email to the contact address the page shows (Gmail); DMARC report clean. *(REQ-C7, REQ-S4)*
 - [ ] **T4.8** Swap a test `resume.pdf` through a pull request from the phone or iPad; confirm the new file is served within minutes of merging. *(REQ-H4)*
 - [ ] **T4.9** Confirm log objects appear and the oldest are gone after 7 days. *(REQ-P3)*
 - [ ] **T4.10** Link preview looks right in an email client. *(REQ-Q3)*
