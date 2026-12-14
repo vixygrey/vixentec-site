@@ -14,3 +14,4 @@ To add one, copy [0000-template.md](0000-template.md) to the next number and add
 | [0005](0005-ci-cd-with-oidc.md) | CI/CD from day one: GitHub Actions with OIDC checks every pull request and deploys every merge to main | Accepted |
 | [0006](0006-access-logs.md) | CloudFront access logs are on, kept for 7 days, and used only to investigate problems | Accepted |
 | [0007](0007-headline-wording.md) | The headline says "Blooded in healthcare IT", not "Old blood" | Accepted |
+| [0008](0008-theme-on-the-site.md) | The site's theme lives only in its colours, type, headline, hero art, and the estate projects' names | Accepted |
