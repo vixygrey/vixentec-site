@@ -83,6 +83,14 @@ repos:
         language: system
         files: ^site/.*\.(html|css)$
         pass_filenames: false
+      # Every local link and asset in site/ resolves. Any change under site/ can break one,
+      # including deleting a font or image, so it runs on all of site/ whenever any of it changes.
+      - id: check-links
+        name: local links and assets
+        entry: scripts/check-links.py
+        language: script
+        files: ^site/
+        pass_filenames: false
       # At push time: each outgoing commit's files, as that commit has them, and its
       # message (the commit-msg hook never runs under jj).
       - id: check-commits

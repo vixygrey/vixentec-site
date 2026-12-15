@@ -246,12 +246,14 @@ mise trust && mise install && pnpm install   # once per clone, for the site chec
 scripts/install-hooks.sh                     # once per clone: the hooks and the local denylist
 pre-commit run --all-files                   # every hook, including `pnpm check` when the site changed
 pnpm check                                   # Prettier, html-validate, and stylelint on site/
+scripts/check-links.py                       # every local link and asset in site/ resolves
 ```
 
 Run them before every pull request; `check.yml` runs the same checks on every pull request and every push to `main` (design §7):
 
 - **Privacy:** `gitleaks` over full history, the privacy denylist over tracked files and commit messages, and `pre-commit run --all-files`.
 - **Site:** `pnpm check` runs Prettier, html-validate (`html-validate:recommended` and `html-validate:prettier`), and stylelint (`stylelint-config-standard`) on `site/`, at the exact versions in `package.json`. Node and pnpm come from `mise.toml`; no JavaScript ships, they are tools only. `pnpm format` fixes the formatting.
+- **Links:** `scripts/check-links.py` checks that every local `href`, `src` and `srcset` in `site/`'s HTML, and every `url()` and `@import` in its CSS, names a file in `site/`, and that every `#fragment` names an `id` on its page. External links aren't checked on pull requests (#22).
 - **Infra** (added with `infra/`, T3.3): `npm ci`, `tsc`, Jest CDK assertion tests, `cdk synth`, HTML validation and a link check.
 
 Workflows stay clean under `actionlint` and shell scripts under `shellcheck`; both run as pre-commit hooks, so the `pre-commit hooks` job enforces them.

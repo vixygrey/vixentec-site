@@ -187,7 +187,8 @@ GitHub Actions, two workflows. (REQ-H4)
 
 ```
 pull request ──► check.yml:  gitleaks (full history) → privacy denylist → pre-commit hooks
-                             → npm ci → tsc → jest → cdk synth → HTML validate → link check
+                             → site checks (Prettier, html-validate, stylelint) → local links and assets
+                             → npm ci → tsc → jest → cdk synth   (with infra/)
 merge to main ─► deploy.yml: same checks → assume role via OIDC → cdk deploy --require-approval never
                              └─ BucketDeployment uploads site/ and invalidates CloudFront
 ```
@@ -228,4 +229,5 @@ merge to main ─► deploy.yml: same checks → assume role via OIDC → cdk de
 | www redirect | `curl -I https://www.vixentec.com/` | REQ-H3 |
 | Accessibility and performance | Lighthouse mobile, axe | REQ-Q1, Q2 |
 | PDF metadata clean | `exiftool resume.pdf` | REQ-C8 |
+| Every local link, asset and `#fragment` in `site/` resolves | `scripts/check-links.py` (hook and CI) | REQ-H4 |
 | No secrets, AWS identifiers or server hostnames in the repo | `gitleaks`, privacy denylist (hooks and CI) | REQ-H2, REQ-H4 |

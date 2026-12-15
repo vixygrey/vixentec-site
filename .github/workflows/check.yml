@@ -89,7 +89,7 @@ jobs:
       - name: Run file hooks
         env:
           # Covered by the dedicated jobs, with full history, the secret, and the site's tools.
-          SKIP: gitleaks,privacy-denylist,site-checks
+          SKIP: gitleaks,privacy-denylist,site-checks,check-links
         run: |
           set -euo pipefail
           pipx install "pre-commit==${PRE_COMMIT_VERSION}"
@@ -107,3 +107,14 @@ jobs:
         uses: jdx/mise-action@138657d3802327733c2c415677eb495ff96a46ca # v5.6.0
       - run: pnpm install --frozen-lockfile
       - run: pnpm check
+
+  links:
+    name: local links and assets
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+      # The runner's own Python 3, standard library only.
+      - run: scripts/check-links.py
