@@ -17,7 +17,7 @@ Set up once per clone, before your first commit:
 
 - Read the [README](README.md), then the decision records in [docs/decisions/](docs/decisions/): they say why the site works the way it does.
 - Every change starts with an issue. Use the form that fits: **Grievance** (bug report), **Petition** (feature request), or **Writ** (planned work).
-- Report security problems privately, through [private vulnerability reporting](https://github.com/vixygrey/vixentec-site/security/advisories/new), never in a public issue.
+- Report security problems privately, through [private vulnerability reporting](https://github.com/vixygrey/vixentec-site/security/advisories/new), never in a public issue; [SECURITY.md](SECURITY.md) says what to expect.
 
 ## Making a change
 

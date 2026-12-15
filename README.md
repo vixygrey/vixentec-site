@@ -24,6 +24,7 @@ The page does two jobs:
 
 - [AGENTS.md](AGENTS.md): how work is done in this repository, for agents and people, including the public-repository privacy rules.
 - [CONTRIBUTING.md](CONTRIBUTING.md): how to contribute, in short.
+- [SECURITY.md](SECURITY.md): how to report a vulnerability privately, and what to expect.
 - [docs/decisions/](docs/decisions/): the design decisions, each with its context and costs.
 - [docs/overview.md](docs/overview.md): why the site exists, who it's for, and what it deliberately isn't.
 - [docs/requirements.md](docs/requirements.md): what the site and its hosting must do, with acceptance criteria.
@@ -56,7 +57,9 @@ npx cdk diff
 
 ## License
 
-Content © VixenTec LLC. Fonts are under the SIL Open Font License; see `site/fonts/LICENSES`.
+The code, configuration, scripts, workflows and documents are under the [MIT License](LICENSE), © VixenTec LLC.
+The page copy, the résumé and the artwork, in `site/` and `.assets/`, are © VixenTec LLC, all rights reserved: the MIT License does not cover them.
+Fonts are under the SIL Open Font License; see `site/fonts/LICENSES`.
 
 ---
 
