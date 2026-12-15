@@ -1,0 +1,82 @@
+# The weekly check of the site's external links (#22). It never runs on pull requests,
+# because an outside site can fail for reasons no change caused; pull requests check
+# local links instead (the `local links and assets` job in check.yml).
+#
+# When a link fails or redirects, it opens an issue, or comments on the one already
+# open, and fails the run. Once every link resolves again, it closes that issue.
+name: external links
+
+on:
+  schedule:
+    - cron: "47 8 * * 1"
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: external-links
+  cancel-in-progress: false
+
+jobs:
+  external:
+    name: external links
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    permissions:
+      contents: read
+      issues: write
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+
+      # Exit status 1 means some links are broken, which the next step reports; anything
+      # else above 0 is the check itself failing, which fails the run here.
+      - name: Check every external link
+        id: check
+        run: |
+          set -uo pipefail
+          report="$RUNNER_TEMP/external-links.md"
+          status=0
+          scripts/check-links.py --external --report "$report" || status=$?
+          if [ "$status" -gt 1 ]; then
+            exit "$status"
+          fi
+          if [ "$status" -eq 1 ]; then broken=true; else broken=false; fi
+          {
+            echo "broken=$broken"
+            echo "report=$report"
+          } >>"$GITHUB_OUTPUT"
+
+      - name: Open, update or close the tracking issue
+        env:
+          GH_TOKEN: ${{ github.token }}
+          GH_REPO: ${{ github.repository }}
+          BROKEN: ${{ steps.check.outputs.broken }}
+          REPORT: ${{ steps.check.outputs.report }}
+          RUN_URL: ${{ github.server_url }}/${{ github.repository }}/actions/runs/${{ github.run_id }}
+        run: |
+          set -euo pipefail
+          title="External links are broken or redirected"
+          number="$(gh issue list --state open --search "in:title $title" --limit 100 \
+            --json number,title --jq ".[] | select(.title == \"$title\") | .number" | head -n 1)"
+          body="$RUNNER_TEMP/issue-body.md"
+          {
+            cat "$REPORT"
+            echo
+            echo "Found by the [weekly external link check]($RUN_URL)."
+          } >"$body"
+
+          if [ "$BROKEN" = true ]; then
+            if [ -n "$number" ]; then
+              gh issue comment "$number" --body-file "$body"
+            else
+              gh issue create --title "$title" --body-file "$body"
+            fi
+            echo "::error::Some external links are broken or redirected; see the issue titled \"$title\"."
+            exit 1
+          elif [ -n "$number" ]; then
+            gh issue comment "$number" --body-file "$body"
+            gh issue close "$number" --reason completed
+          fi

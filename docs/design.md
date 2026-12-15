@@ -183,7 +183,7 @@ The ACM certificate validates by DNS against the Route 53 zone, so the site can 
 
 ## 7. Deployment (CI/CD)
 
-GitHub Actions, two workflows. (REQ-H4)
+GitHub Actions, three workflows. (REQ-H4)
 
 ```
 pull request ──► check.yml:  gitleaks (full history) → privacy denylist → pre-commit hooks
@@ -191,6 +191,7 @@ pull request ──► check.yml:  gitleaks (full history) → privacy denylist 
                              → markup the CSP allows
                              → security.txt   (check.yml also runs every Monday)
                              → npm ci → tsc → jest → cdk synth   (with infra/)
+every Monday ──► external-links.yml: every external link, no redirects followed → open, update or close an issue
 merge to main ─► deploy.yml: same checks → assume role via OIDC → cdk deploy --require-approval never
                              └─ BucketDeployment uploads site/ and invalidates CloudFront
 ```
@@ -232,6 +233,7 @@ merge to main ─► deploy.yml: same checks → assume role via OIDC → cdk de
 | Accessibility and performance | Lighthouse mobile, axe | REQ-Q1, Q2 |
 | PDF metadata clean | `exiftool resume.pdf` | REQ-C8 |
 | No markup the CSP blocks, and one stylesheet version on every page | `scripts/check-markup.py` (hook and CI) | REQ-S2 |
+| Every external link answers 2xx without a redirect | `scripts/check-links.py --external` (weekly, `external-links.yml`) | REQ-H4 AC8 |
 | Every local link, asset and `#fragment` in `site/` resolves | `scripts/check-links.py` (hook and CI) | REQ-H4 |
 | `security.txt` follows RFC 9116 and expires between 30 days and a year from now | `scripts/check-security-txt.py` (hook, CI and weekly) | REQ-S5 |
 | No secrets, AWS identifiers or server hostnames in the repo | `gitleaks`, privacy denylist (hooks and CI) | REQ-H2, REQ-H4 |

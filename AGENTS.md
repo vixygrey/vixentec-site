@@ -248,6 +248,7 @@ pre-commit run --all-files                   # every hook, including `pnpm check
 pnpm check                                   # Prettier, html-validate, and stylelint on site/
 scripts/check-links.py                       # every local link and asset in site/ resolves
 scripts/check-markup.py                      # nothing the CSP blocks, and one stylesheet version
+scripts/check-links.py --external            # every external link answers without a redirect (needs the network)
 scripts/check-security-txt.py                # security.txt follows RFC 9116 and isn't about to expire
 ```
 
@@ -255,8 +256,9 @@ Run them before every pull request; `check.yml` runs the same checks on every pu
 
 - **Privacy:** `gitleaks` over full history, the privacy denylist over tracked files and commit messages, and `pre-commit run --all-files`.
 - **Site:** `pnpm check` runs Prettier, html-validate (`html-validate:recommended` and `html-validate:prettier`), and stylelint (`stylelint-config-standard`) on `site/`, at the exact versions in `package.json`. Node and pnpm come from `mise.toml`; no JavaScript ships, they are tools only. `pnpm format` fixes the formatting.
-- **Links:** `scripts/check-links.py` checks that every local `href`, `src` and `srcset` in `site/`'s HTML, and every `url()` and `@import` in its CSS, names a file in `site/`, and that every `#fragment` names an `id` on its page. A link to the site's own origin, `https://vixentec.com/…`, including `og:url` and `og:image`, names a file in `site/` and is checked the same way. Other external links aren't checked on pull requests (#22).
+- **Links:** `scripts/check-links.py` checks that every local `href`, `src` and `srcset` in `site/`'s HTML, and every `url()` and `@import` in its CSS, names a file in `site/`, and that every `#fragment` names an `id` on its page. A link to the site's own origin, `https://vixentec.com/…`, including `og:url` and `og:image`, names a file in `site/` and is checked the same way. Other external links aren't checked on pull requests, because an outside site can fail for reasons no change caused.
 - **Markup:** `scripts/check-markup.py` fails on anything in `site/`'s HTML or SVG that the CSP would block: a `<script>` or `<style>` element, an `on…=` event handler, a `style=` attribute, or a `javascript:` URL. It also fails unless every page links exactly one stylesheet, the same `/css/site.vN.css`.
+- **External links:** `external-links.yml` runs `scripts/check-links.py --external` every Monday and by hand. It requests every external link without following redirects, since a redirect usually means the page moved, and opens an issue titled "External links are broken or redirected" (or comments on the open one) when any fails, closing it once every link resolves. GitHub turns off a public repository's scheduled workflows after 60 days without activity; turn the schedule back on in the Actions tab if that happens.
 - **security.txt:** `scripts/check-security-txt.py` checks `site/.well-known/security.txt` against RFC 9116, and fails when `Expires` is less than 30 days or more than a year away. `check.yml` also runs every Monday, so it fails before the file expires even when nothing changes. GitHub turns off a public repository's scheduled workflows after 60 days without activity; turn the schedule back on in the Actions tab if that happens.
 - **Infra** (added with `infra/`, T3.3): `npm ci`, `tsc`, Jest CDK assertion tests, `cdk synth`, HTML validation and a link check.
 
