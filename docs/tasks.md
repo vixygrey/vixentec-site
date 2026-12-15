@@ -80,4 +80,4 @@ In build order. Each task names the requirements it satisfies. Check a box when 
 - [ ] **T5.3** Consider DNSSEC and HSTS preload once the setup is stable. *(REQ-S1, REQ-S4)*
 - [ ] **T5.4** Review the Selected work cards whenever a featured repo changes direction.
 - [ ] **T5.5** Choose where VixenTec mail goes after Google (design §6.3, open question 6), then cut over in stages. Nothing touches the personal cloud. *(REQ-H2 AC3, REQ-S4)*
-- [ ] **T5.6** Renew `/.well-known/security.txt` before its `Expires` date (2027-11-30), keeping it under a year ahead. *(REQ-S5)*
+- [ ] **T5.6** Renew `/.well-known/security.txt` before its `Expires` date (2027-11-30), keeping it under a year ahead. The `security.txt` check starts failing 30 days before. *(REQ-S5)*

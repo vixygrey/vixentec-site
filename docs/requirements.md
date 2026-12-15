@@ -79,6 +79,7 @@ Every response carries: a strict Content-Security-Policy (no scripts allowed), `
 
 ### REQ-S5 — security.txt (C)
 - AC1: `/.well-known/security.txt` lists a contact address and an expiry date.
+- AC2: CI fails when the file breaks RFC 9116, or when its expiry is less than 30 days or more than a year away, checked on every pull request and weekly.
 
 ## 4. Hosting and operations
 
