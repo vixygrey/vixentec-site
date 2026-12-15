@@ -1,12 +1,14 @@
 #!/usr/bin/env python3
 """Check that every local link and asset in site/ resolves.
 
-Reads every href, src and srcset in site/**/*.html, and every url() and @import in
-site/**/*.css. Each local reference must name a file inside site/, and each #fragment
-must name an id (or an <a name>) on the page it points at. A root-relative path starts
-at site/, and a path ending in / means that folder's index.html.
+Reads every href, src and srcset in site/**/*.html, every <meta content> that is a URL,
+and every url() and @import in site/**/*.css. Each local reference must name a file
+inside site/, and each #fragment must name an id (or an <a name>) on the page it points
+at. A root-relative path starts at site/, and a path ending in / means that folder's
+index.html. A link to the site's own origin (SITE_ORIGIN) names its own files too, so
+https://vixentec.com/og.png is checked as site/og.png.
 
-External links (http:, https:, mailto: and the like) are left to the scheduled
+Other external links (http:, https:, mailto: and the like) are left to the scheduled
 external check (#22). Python 3.11 or later, standard library only.
 
 Usage: scripts/check-links.py [SITE_DIR]   (SITE_DIR defaults to site)
@@ -20,7 +22,10 @@ from html.parser import HTMLParser
 from pathlib import Path
 from urllib.parse import unquote, urlsplit
 
+# The origin the site is served from. Links to it name files in site/.
+SITE_ORIGIN = ("https", "vixentec.com")
 URL_ATTRIBUTES = {"href", "src"}
+ABSOLUTE_URL = re.compile(r"^https?://", re.IGNORECASE)
 CSS_URL = re.compile(r"""url\(\s*(?P<q>["']?)(?P<url>.*?)(?P=q)\s*\)""")
 CSS_IMPORT = re.compile(r"""@import\s+(?P<q>["'])(?P<url>.*?)(?P=q)""")
 CSS_COMMENT = re.compile(r"/\*.*?\*/", re.DOTALL)
@@ -43,6 +48,8 @@ class Page(HTMLParser):
                 self.anchors.add(value)
             elif name in URL_ATTRIBUTES:
                 self.references.append((line, name, value.strip()))
+            elif tag == "meta" and name == "content" and ABSOLUTE_URL.match(value.strip()):
+                self.references.append((line, name, value.strip()))
             elif name == "srcset":
                 for candidate in value.split(","):
                     url = candidate.strip().split()[0] if candidate.strip() else ""
@@ -52,10 +59,17 @@ class Page(HTMLParser):
     handle_startendtag = handle_starttag
 
 
-def is_external(url: str) -> bool:
-    """True for a URL with a scheme (https:, mailto:, data:, ...) or a network host."""
+def is_own(url: str) -> bool:
+    """True for a URL on the site's own origin, which names a file in site/."""
     parts = urlsplit(url)
-    return bool(parts.scheme or parts.netloc)
+    return (parts.scheme.lower(), (parts.hostname or "")) == SITE_ORIGIN and parts.port is None
+
+
+def is_external(url: str) -> bool:
+    """True for a URL with a scheme (https:, mailto:, data:, ...) or a network host that
+    isn't the site's own origin."""
+    parts = urlsplit(url)
+    return bool(parts.scheme or parts.netloc) and not is_own(url)
 
 
 def resolve(site: Path, source: Path, path: str) -> Path:
@@ -89,7 +103,10 @@ def main() -> int:
         if not url or is_external(url):
             return
         parts = urlsplit(url)
-        target = resolve(site, source, parts.path)
+        # A link to the site's own origin is root-relative, and "https://vixentec.com" alone
+        # is its home page.
+        path = (parts.path or "/") if is_own(url) else parts.path
+        target = resolve(site, source, path)
         shown = target.relative_to(site.parent) if target.is_relative_to(site.parent) else target
         if not target.is_relative_to(site):
             problems.append(f"{where}: {url!r} points outside {site.name}/ ({shown})")
