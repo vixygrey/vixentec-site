@@ -1,6 +1,6 @@
 <img src=".assets/vixentec-masthead.png" alt="VixenTec, the study: a full moon behind a blossoming branch, on a night sky with drifting petals" width="100%">
 
-# 🌸 vixentec-site
+# 🦊 vixentec-site
 
 **Blooded in healthcare IT. Fresh blooms in Rust and AWS.**
 
@@ -63,4 +63,4 @@ Fonts are under the SIL Open Font License; see `site/fonts/LICENSES`.
 
 ---
 
-🌸 VixenTec is part of [the estate](https://github.com/vixygrey), vixygrey's family of projects.
+🦊 VixenTec is part of [the estate](https://github.com/vixygrey), vixygrey's family of projects.

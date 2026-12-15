@@ -9,7 +9,7 @@ Each project has its own glyph, room, and motif, and all of them share one palet
 | --- | --- |
 | **Name** | VixenTec |
 | **Room** | *the study* |
-| **Glyph** | 🌸 |
+| **Glyph** | 🦊 |
 | **Hook** | Blooded in healthcare IT. Fresh blooms in Rust and AWS. |
 
 **Motif.** A full moon behind a blossoming branch, the same art as the hero on vixentec.com (`site/img/hero.svg`).
@@ -34,7 +34,7 @@ Use the PNGs, not the SVGs, in READMEs, because SVG text depends on the viewer's
 - The GitHub description starts with the glyph, then the hook, then a plain sentence saying what the project is.
 - Keep it dry and witty rather than edgy: "unholy by night," not horror.
 - The theme never hides technical facts. Commands, APIs, errors, and machine-readable output stay plain.
-- VixenTec shares 🌸 with the GitHub profile, because the sakura is the VixenTec mark (`site/favicon.svg`).
+- The fox is VixenTec's glyph, for the vixen in its name, while the sakura stays its mark in the artwork and favicon (`site/favicon.svg`) and 🌸 marks the GitHub profile as a whole.
 - The site follows the Estate colour palette. The theme lives in the colours, the type, the headline, the hero art, and the estate projects' own names. Everything else on the page is plain business copy ([ADR-0008](../docs/decisions/0008-theme-on-the-site.md)).
 - Copy follows the copy-integrity rules in [AGENTS.md](../AGENTS.md#copy-integrity): nothing Grey can't defend in an interview, AWS shown as recent work, no invented figures, testimonials or logos.
 
