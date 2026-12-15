@@ -93,7 +93,7 @@ jobs:
       - name: Run file hooks
         env:
           # Covered by the dedicated jobs, with full history, the secret, and the site's tools.
-          SKIP: gitleaks,privacy-denylist,site-checks,check-links,check-security-txt
+          SKIP: gitleaks,privacy-denylist,site-checks,check-links,check-markup,check-security-txt
         run: |
           set -euo pipefail
           pipx install "pre-commit==${PRE_COMMIT_VERSION}"
@@ -122,6 +122,17 @@ jobs:
           persist-credentials: false
       # The runner's own Python 3, standard library only.
       - run: scripts/check-links.py
+
+  markup:
+    name: markup the CSP allows
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+      # The runner's own Python 3, standard library only.
+      - run: scripts/check-markup.py
 
   security-txt:
     name: security.txt

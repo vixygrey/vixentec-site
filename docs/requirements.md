@@ -67,6 +67,7 @@ A public web edition of the résumé is served at `/resume.html`, and a PDF at `
 ### REQ-S2 — Security headers (M)
 Every response carries: a strict Content-Security-Policy (no scripts allowed), `X-Content-Type-Options: nosniff`, `Referrer-Policy: no-referrer`, `X-Frame-Options: DENY` / `frame-ancestors 'none'`, and a restrictive `Permissions-Policy`.
 - AC1: securityheaders.com (or an equivalent check) grades A or better.
+- AC2: CI fails on any markup in `site/` the CSP would block: a `<script>` or `<style>` element, an event-handler attribute, a `style=` attribute, or a `javascript:` URL.
 
 ### REQ-S3 — Private origin (M)
 - AC1: The S3 bucket blocks all public access and is readable only by the CloudFront distribution through Origin Access Control.

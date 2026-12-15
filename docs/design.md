@@ -111,7 +111,7 @@ Referrer-Policy: no-referrer
 Permissions-Policy: camera=(), microphone=(), geolocation=(), payment=(), usb=()
 ```
 
-`script-src` is absent, so `default-src 'none'` blocks all scripts. Inline styles are not allowed; everything lives in the stylesheet.
+`script-src` is absent, so `default-src 'none'` blocks all scripts. Inline styles are not allowed; everything lives in the stylesheet. `scripts/check-markup.py` fails CI on any markup the policy would block, so a browser never drops it silently.
 
 **HSTS and subdomains.** `includeSubDomains` makes browsers use HTTPS on every `*.vixentec.com` name, so no subdomain may serve plain HTTP only. Google Workspace custom URLs (for example a `mail` CNAME to `ghs.googlehosted.com`) are HTTP-only and would break. The record snapshot (§6.2 step 1) must list every subdomain. Any HTTP-only one is dropped from the zone; they are shortcuts, not mail delivery. MX, SPF, DKIM and DMARC records are unaffected because HSTS applies only to browsers.
 
@@ -133,7 +133,7 @@ One stack, `VixentecSite`, deployed to `us-east-1` so the ACM certificate and th
 | `route53.ARecord` / `AaaaRecord` | apex and www → distribution |
 | `budgets.CfnBudget` | $5/month, email alert at 80% and 100% (REQ-H5). The address comes from the `BUDGET_ALERT_EMAIL` variable on the GitHub `production` environment, never from the repo; PR synth uses `alerts@example.com` |
 
-Caching: HTML and PDF use a short TTL (5 minutes) so updates show quickly even without invalidation; CSS and fonts use a long TTL (one year, `immutable`). Fonts never change in place. The stylesheet carries a hand-bumped version in its name (`site.v1.css`, then `site.v2.css`): any CSS change renames the file and updates the `<link>` in `index.html` and `404.html` in the same pull request. There is no build step, so the rename is manual, and the CI link check catches a missed reference. The `/*` invalidation refreshes CloudFront's edge caches but not visitors' browsers, which is why the name changes.
+Caching: HTML and PDF use a short TTL (5 minutes) so updates show quickly even without invalidation; CSS and fonts use a long TTL (one year, `immutable`). Fonts never change in place. The stylesheet carries a hand-bumped version in its name (`site.v1.css`, then `site.v2.css`): any CSS change renames the file and updates the `<link>` in `index.html` and `404.html` in the same pull request. There is no build step, so the rename is manual, and the CI link and markup checks catch a missed reference. The `/*` invalidation refreshes CloudFront's edge caches but not visitors' browsers, which is why the name changes.
 
 Expected cost: Route 53 hosted zone $0.50/month, .com registration about $15/year, plus pennies of S3 and CloudFront within the free tier. (REQ-H5)
 
@@ -188,6 +188,7 @@ GitHub Actions, two workflows. (REQ-H4)
 ```
 pull request ──► check.yml:  gitleaks (full history) → privacy denylist → pre-commit hooks
                              → site checks (Prettier, html-validate, stylelint) → local links and assets
+                             → markup the CSP allows
                              → security.txt   (check.yml also runs every Monday)
                              → npm ci → tsc → jest → cdk synth   (with infra/)
 merge to main ─► deploy.yml: same checks → assume role via OIDC → cdk deploy --require-approval never
@@ -230,6 +231,7 @@ merge to main ─► deploy.yml: same checks → assume role via OIDC → cdk de
 | www redirect | `curl -I https://www.vixentec.com/` | REQ-H3 |
 | Accessibility and performance | Lighthouse mobile, axe | REQ-Q1, Q2 |
 | PDF metadata clean | `exiftool resume.pdf` | REQ-C8 |
+| No markup the CSP blocks, and one stylesheet version on every page | `scripts/check-markup.py` (hook and CI) | REQ-S2 |
 | Every local link, asset and `#fragment` in `site/` resolves | `scripts/check-links.py` (hook and CI) | REQ-H4 |
 | `security.txt` follows RFC 9116 and expires between 30 days and a year from now | `scripts/check-security-txt.py` (hook, CI and weekly) | REQ-S5 |
 | No secrets, AWS identifiers or server hostnames in the repo | `gitleaks`, privacy denylist (hooks and CI) | REQ-H2, REQ-H4 |

@@ -91,6 +91,14 @@ repos:
         language: script
         files: ^site/
         pass_filenames: false
+      # Nothing in site/'s HTML or SVG that the CSP would block, and one stylesheet version
+      # linked from every page. Runs on all of site/ when any page or SVG changes.
+      - id: check-markup
+        name: markup the CSP allows
+        entry: scripts/check-markup.py
+        language: script
+        files: ^site/.*\.(html|svg)$
+        pass_filenames: false
       # site/.well-known/security.txt follows RFC 9116 and isn't within 30 days of expiring.
       # The weekly run of check.yml catches an expiry that comes between changes.
       - id: check-security-txt
