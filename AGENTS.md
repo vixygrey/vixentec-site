@@ -72,7 +72,7 @@ This repository is **public**. Nothing committed to Git, written in a commit mes
 - **The server denylist.** The server's hostnames live only in the local `.git/info/privacy-denylist` and the `PRIVACY_DENYLIST` repository secret. Never write them into a tracked file, a test fixture, a commit message or a log, not even to test the check.
 - **Public logs.** Workflow logs are public. Never echo secrets, environment variables or AWS identifiers in a workflow. Never use `pull_request_target`. The budget alert address comes from the `BUDGET_ALERT_EMAIL` environment variable, never the repo.
 - **Gitignore enforcement.** `cdk.out/`, `cdk.context.json`, `node_modules/`, `.env*`, local AWS profiles and OS cruft (`.DS_Store`) stay gitignored. Check `git status` before staging.
-- **Pre-commit and CI guards.** Run `scripts/install-hooks.sh` once per clone before committing. It installs the hooks (`.pre-commit-config.yaml`: file hygiene, `gitleaks` with `.gitleaks.toml`, `editorconfig-checker`, the privacy denylist, and a Conventional Commits check) and creates the local denylist. They run before each git commit and again on every commit being pushed, where each commit's files and message are checked as that commit has them. jj never runs git hooks, so jj users push with `jj push` (see [Version control](#version-control)), never plain `jj git push`. Never bypass hooks with `--no-verify`. Every PR must pass the `check.yml` jobs: full-history `gitleaks`, the denylist, the pre-commit hooks, and the infra checks (see [Checks](#checks)).
+- **Pre-commit and CI guards.** Run `scripts/install-hooks.sh` once per clone before committing. It installs the hooks (`.pre-commit-config.yaml`: file hygiene, `gitleaks` with `.gitleaks.toml`, `editorconfig-checker`, `shellcheck` on the shell scripts, `actionlint` on the workflows, the privacy denylist, and a Conventional Commits check) and creates the local denylist. They run before each git commit and again on every commit being pushed, where each commit's files and message are checked as that commit has them. jj never runs git hooks, so jj users push with `jj push` (see [Version control](#version-control)), never plain `jj git push`. Never bypass hooks with `--no-verify`. Every PR must pass the `check.yml` jobs: full-history `gitleaks`, the denylist, the pre-commit hooks, and the infra checks (see [Checks](#checks)).
 
 ## The page stays static
 
@@ -254,7 +254,7 @@ Run them before every pull request; `check.yml` runs the same checks on every pu
 - **Site:** `pnpm check` runs Prettier, html-validate (`html-validate:recommended` and `html-validate:prettier`), and stylelint (`stylelint-config-standard`) on `site/`, at the exact versions in `package.json`. Node and pnpm come from `mise.toml`; no JavaScript ships, they are tools only. `pnpm format` fixes the formatting.
 - **Infra** (added with `infra/`, T3.3): `npm ci`, `tsc`, Jest CDK assertion tests, `cdk synth`, HTML validation and a link check.
 
-Keep workflows clean under `actionlint` and scripts clean under `shellcheck`.
+Workflows stay clean under `actionlint` and shell scripts under `shellcheck`; both run as pre-commit hooks, so the `pre-commit hooks` job enforces them.
 Once `infra/` exists, also run `npm ci && npm test && npx cdk synth` from it.
 Never deploy from a laptop except the one-time `VixentecCiCd` bootstrap.
 

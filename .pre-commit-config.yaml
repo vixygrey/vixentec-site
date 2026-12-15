@@ -54,6 +54,19 @@ repos:
       - id: editorconfig-checker
         alias: ec
 
+  - repo: https://github.com/shellcheck-py/shellcheck-py
+    rev: a6564f5d57444e123433a5c9af733e3975c77229 # frozen: v0.11.0.1-1
+    hooks:
+      - id: shellcheck
+
+  # pre-commit builds actionlint with a Go toolchain it downloads, if Go isn't installed.
+  # actionlint also runs shellcheck on each `run:` block when shellcheck is on PATH, as it
+  # is in CI.
+  - repo: https://github.com/rhysd/actionlint
+    rev: 914e7df21a07ef503a81201c76d2b11c789d3fca # frozen: v1.7.12
+    hooks:
+      - id: actionlint
+
   - repo: local
     hooks:
       - id: privacy-denylist
