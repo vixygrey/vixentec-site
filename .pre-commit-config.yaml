@@ -1,9 +1,7 @@
 # Install with scripts/install-hooks.sh. Revisions are pinned to commit SHAs, with a
 # `# frozen:` comment naming the release, which Dependabot reads to keep them current.
 #
-# The hooks run before each git commit and again on the commits being pushed. jj
-# never runs git hooks, so jj users push with `jj push`, which runs the pre-push
-# stage over the outgoing commits before `jj git push`.
+# The hooks run before each commit and again on the commits being pushed.
 default_install_hook_types: [pre-commit, commit-msg, pre-push]
 default_stages: [pre-commit, pre-push]
 # Upstream licence texts are kept verbatim.
@@ -35,7 +33,7 @@ repos:
       - id: gitleaks
         name: gitleaks (staged changes)
         stages: [pre-commit]
-      # gitleaks' own hook scans only staged changes, which jj never makes, so the
+      # gitleaks' own hook scans only staged changes, and a push has none, so the
       # push-time scan runs it over the range of commits pre-commit is given.
       - id: gitleaks
         alias: gitleaks-push
@@ -108,7 +106,7 @@ repos:
         files: ^site/\.well-known/security\.txt$
         pass_filenames: false
       # At push time: each outgoing commit's files, as that commit has them, and its
-      # message (the commit-msg hook never runs under jj).
+      # message (a commit made with --no-verify skips the commit-msg hook).
       - id: check-commits
         name: privacy denylist and commit messages (commits being pushed)
         entry: bash -c 'scripts/check-commits.sh "$PRE_COMMIT_FROM_REF..$PRE_COMMIT_TO_REF"'

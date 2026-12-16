@@ -72,7 +72,7 @@ This repository is **public**. Nothing committed to Git, written in a commit mes
 - **The server denylist.** The server's hostnames live only in the local `.git/info/privacy-denylist` and the `PRIVACY_DENYLIST` repository secret. Never write them into a tracked file, a test fixture, a commit message or a log, not even to test the check.
 - **Public logs.** Workflow logs are public. Never echo secrets, environment variables or AWS identifiers in a workflow. Never use `pull_request_target`. The budget alert address comes from the `BUDGET_ALERT_EMAIL` environment variable, never the repo.
 - **Gitignore enforcement.** `cdk.out/`, `cdk.context.json`, `node_modules/`, `.env*`, local AWS profiles and OS cruft (`.DS_Store`) stay gitignored. Check `git status` before staging.
-- **Pre-commit and CI guards.** Run `scripts/install-hooks.sh` once per clone before committing. It installs the hooks (`.pre-commit-config.yaml`: file hygiene, `gitleaks` with `.gitleaks.toml`, `editorconfig-checker`, `shellcheck` on the shell scripts, `actionlint` on the workflows, the privacy denylist, and a Conventional Commits check) and creates the local denylist. They run before each git commit and again on every commit being pushed, where each commit's files and message are checked as that commit has them. jj never runs git hooks, so jj users push with `jj push` (see [Version control](#version-control)), never plain `jj git push`. Never bypass hooks with `--no-verify`. Every PR must pass the `check.yml` jobs: full-history `gitleaks`, the denylist, the pre-commit hooks, and the infra checks (see [Checks](#checks)).
+- **Pre-commit and CI guards.** Run `scripts/install-hooks.sh` once per clone before committing. It installs the hooks (`.pre-commit-config.yaml`: file hygiene, `gitleaks` with `.gitleaks.toml`, `editorconfig-checker`, `shellcheck` on the shell scripts, `actionlint` on the workflows, the privacy denylist, and a Conventional Commits check) and creates the local denylist. They run before each git commit and again on every commit being pushed, where each commit's files and message are checked as that commit has them. Never bypass hooks with `--no-verify`. Every PR must pass the `check.yml` jobs: full-history `gitleaks`, the denylist, the pre-commit hooks, and the infra checks (see [Checks](#checks)).
 
 ## The page stays static
 
@@ -117,61 +117,52 @@ The correct solution is the only acceptable solution, however much work it takes
 
 ## Version control
 
-Use [Jujutsu](https://jj-vcs.github.io/jj/) (`jj`) by default, and fall back to `git` only for what jj can't do.
-The repository is colocated: `.jj/` and `.git/` sit side by side, so GitHub and every git tool see an ordinary git repository, and jj picks up anything done with `git` on its next command.
-To colocate an existing clone, run `jj git init --colocate` in it once; it changes nothing on GitHub.
-The rules below hold whichever tool makes the commit.
+Use `git`, and no other version control tool.
 
 ### Commands
 
-| Step | jj (default) | git (fallback) |
-| :--- | :--- | :--- |
-| Start work from the latest `main` | `jj git fetch`, then `jj new main@origin` | `git fetch`, then `git switch -c <branch> origin/main` |
-| Write the commit message | `jj describe -m "<message>"` | `git commit -m "<message>"` |
-| Start the next commit | `jj new` | Stage and commit again |
-| Name the branch | `jj bookmark create <branch> -r <commit>` | Named when created, above |
-| Stay current with `main` | `jj git fetch`, then `jj rebase -o main@origin` | `git fetch`, then `git rebase origin/main` |
-| Fold a fix into an earlier commit | `jj absorb`, or `jj squash --into <commit>` | `git commit --fixup <commit>`, then `git rebase --autosquash origin/main` |
-| Push the branch | `jj push --bookmark <branch>` | `git push -u origin <branch>` |
-| Find the commit that broke something | `jj bisect run --range <good>..<bad> -- <test command>` | `git bisect run <test command>` |
+| Step | Command |
+| :--- | :--- |
+| Start work from the latest `main` | `git fetch`, then `git switch -c <branch> --no-track origin/main` |
+| Commit | Stage the change, then `git commit` |
+| Stay current with `main` | `git fetch`, then `git rebase origin/main` |
+| Fold a fix into an earlier commit | `git commit --fixup <commit>`, then `git rebase --autosquash origin/main` |
+| Push the branch | `git push -u origin <branch>` |
+| Push it again after a rebase | `git push --force-with-lease` |
+| Find the commit that broke something | `git bisect start <bad> <good>`, then `git bisect run <test command>` |
 
-jj doesn't read git's configuration, so it needs your identity and signing key in its own (`jj config edit --user`):
+Every commit must be signed, so set up signing once on each machine (`git config --global --edit`):
 
-```toml
+```gitconfig
 [user]
-name = "Your Name"
-email = "you@example.com"  # the email GitHub verifies your signatures against
+    name = Your Name
+    email = you@example.com  # the email GitHub verifies your signatures against
+    signingkey = /path/to/your-signing-key.pub
 
-[signing]
-behavior = "drop"  # don't sign while working: jj rewrites commits on almost every command
-backend = "ssh"    # or "gpg"
-key = "/path/to/your-signing-key.pub"
+[gpg]
+    format = ssh  # or "openpgp"
 
-[revsets]
-git-sign-on-push = "~signed() & mine()"
+[commit]
+    gpgsign = true
 
-[working-copy]
-eol-conversion = "input"  # store text with LF line endings, as .gitattributes asks git to
+[tag]
+    gpgsign = true
 ```
 
-With this, `jj git push` signs every unsigned commit of yours before it leaves the machine, so every commit that reaches GitHub is signed.
-Commits made with git are signed by git's own settings, as before.
-To check signatures locally, set `signing.backends.ssh.allowed-signers` to the same allowed-signers file as git's `gpg.ssh.allowedSignersFile`.
-Push with `jj push`, never plain `jj git push`.
-`jj push` is the estate's alias: it runs this repository's pre-push hooks from `.pre-commit-config.yaml`, which run gitleaks, the privacy denylist, and the commit-message check on the commits being pushed, and then runs `jj git push` with the same arguments.
-Hallow's jj configuration provides it; on a machine Hallow doesn't manage, copy it from Hallow's `dotfiles/.config/jj/conf.d/estate.toml`.
-With git, `scripts/install-hooks.sh` (see [Public repository privacy](#public-repository-privacy-and-the-server-boundary)) installs the same hooks for commit and push.
-`eol-conversion` applies only to files jj reads after it is set, so set it before creating or cloning a repository.
+Install the hooks once in each clone, before the first commit: `scripts/install-hooks.sh` (see [Public repository privacy](#public-repository-privacy-and-the-server-boundary)).
+They run gitleaks, the privacy denylist, and the commit-message check, among others, before each commit and on the commits being pushed before each push.
+Cloning doesn't install them, and without them nothing checks your commits before they leave your machine.
+Never skip them with `--no-verify`.
 
 ### Trunk-based development
 
 - `main` is the trunk. A merge to `main` deploys to production, so `main` must always be green and deployable: it builds, every check passes, and the docs are consistent.
-- All work happens on short-lived branches (bookmarks, in jj) cut from the latest `main`, merged back within a day or two.
+- All work happens on short-lived branches cut from the latest `main`, merged back within a day or two.
 - Name branches `<type>/<issue-number>-<short-slug>`, for example `feat/12-site-hero` or `docs/15-domain-transfer`.
 - Rebase on `main` to stay current; never merge `main` into a branch. Never push directly to `main`; every change lands through a pull request that passes `check.yml`.
 - Every change lands through a pull request, without squashing, so each atomic commit reaches `main` intact.
   The `Land` workflow lands it, never GitHub's merge button, as [Pull requests](#pull-requests) describes.
-- Every commit is signed with a key on its author's GitHub account, whichever tool makes it.
+- Every commit is signed with a key on its author's GitHub account.
 - Unfinished capabilities stay unwired from user-facing surfaces (not registered as commands, tools, or config keys) until they are done.
 
 ### Issue before code

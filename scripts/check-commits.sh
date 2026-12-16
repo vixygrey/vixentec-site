@@ -1,10 +1,10 @@
 #!/usr/bin/env bash
-# Push-time checks on the commits being pushed (the pre-push hook, which `jj push`
-# runs): each commit's message against Conventional Commits and the denylist, and
+# Push-time checks on the commits being pushed (the pre-push hook):
+# each commit's message against Conventional Commits and the denylist, and
 # each commit's changed files, as that commit has them, against the denylist. A
 # term added in one commit and removed in a later one is still refused, because
-# both commits are pushed. jj never runs the commit-msg hook, so this is where a
-# jj user's messages are checked.
+# both commits are pushed. A commit made with --no-verify skips the commit-msg
+# hook, so this is where its message is checked.
 #
 # Usage:
 #   check-commits.sh FROM..TO   the commits in the range
