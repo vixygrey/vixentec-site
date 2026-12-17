@@ -33,7 +33,7 @@ In scope is anything that breaks those promises:
 - missing or weakened HTTPS, security headers, or Content Security Policy (REQ-S1, REQ-S2);
 - reaching the S3 bucket directly, or changing what the site serves, without going through the deploy pipeline (REQ-S3);
 - the vixentec.com zone letting a certificate authority other than Amazon issue for the domain, or letting mail be spoofed as it (REQ-S4), or holding a name someone else can take over;
-- the deploy pipeline: a GitHub Actions workflow that a pull request can abuse, a deploy role that trusts more than the `production` environment, or a way to put a commit on `main` without the `Land` workflow (REQ-H4);
+- the deploy pipeline: a GitHub Actions workflow that a pull request can abuse, a deploy role that trusts more than the `production` environment, or a way to put a commit on `main` without a pull request that passes every required check (REQ-H4);
 - a secret, an AWS account identifier, or personal contact details in the repository, its history, or its public workflow logs (REQ-H4).
 
 Out of scope: vulnerabilities in AWS, GitHub, or browsers themselves, which go to their own vendors; denial of service by traffic volume; and anything that needs control of the maintainer's machine or accounts already.

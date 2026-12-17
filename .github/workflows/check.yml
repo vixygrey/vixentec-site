@@ -62,6 +62,23 @@ jobs:
           fetch-depth: 0
           persist-credentials: false
 
+      # Pull requests land as merge commits, so main's ruleset can't refuse merge commits,
+      # and this refuses them inside a pull request instead (ADR-0022 in Quickening). It is
+      # in this job because the job is required and already reads the branch's commits.
+      - name: No merge commits in the pull request
+        if: github.event_name == 'pull_request'
+        env:
+          BASE_REF: ${{ github.event.pull_request.base.ref }}
+          HEAD: ${{ github.event.pull_request.head.sha }}
+        run: |
+          merges=$(git rev-list --merges "refs/remotes/origin/$BASE_REF..$HEAD")
+          if [ -n "$merges" ]; then
+            echo "These commits in the pull request are merge commits:"
+            printf '%s\n' "$merges" | git log --no-walk --stdin --format='  %h %s'
+            echo "Rebase the branch on origin/$BASE_REF instead of merging it, then push again."
+            exit 1
+          fi
+
       - name: Check tracked files and commit messages
         env:
           # Without the secret (not yet created, or a pull request from a
