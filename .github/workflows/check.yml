@@ -63,7 +63,7 @@ jobs:
           persist-credentials: false
 
       # Pull requests land as merge commits, so main's ruleset can't refuse merge commits,
-      # and this refuses them inside a pull request instead (ADR-0022 in Quickening). It is
+      # and this refuses them inside a pull request instead (Muniment's landing.md). It is
       # in this job because the job is required and already reads the branch's commits.
       - name: No merge commits in the pull request
         if: github.event_name == 'pull_request'
