@@ -195,6 +195,7 @@ GitHub Actions, three workflows. (DELIVERY-1 to DELIVERY-8)
 
 ```text
 pull request ──► check.yml:  gitleaks (full history) → privacy denylist → pre-commit hooks
+                             → Markdown (rumdl)
                              → site checks (Prettier, html-validate, stylelint) → local links and assets
                              → markup the CSP allows
                              → security.txt   (check.yml also runs every Monday)

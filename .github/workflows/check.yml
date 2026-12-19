@@ -1,6 +1,6 @@
 # Pull request and main-branch checks (design §7, DELIVERY-1).
-# This file has the privacy checks and the site checks (Prettier, html-validate,
-# stylelint); the infra jobs (tsc, jest, cdk synth, link check) are added with
+# This file has the privacy checks, the Markdown lint, and the site checks (Prettier,
+# html-validate, stylelint); the infra jobs (tsc, jest, cdk synth, link check) are added with
 # infra/ (T3.3).
 #
 # Public repo rules: no AWS credentials here, no pull_request_target,
@@ -115,6 +115,25 @@ jobs:
           set -euo pipefail
           pipx install "pre-commit==${PRE_COMMIT_VERSION}"
           pre-commit run --all-files --show-diff-on-failure
+
+  markdown:
+    name: Markdown (rumdl)
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+      - name: Install rumdl
+        uses: rvben/rumdl@237760b9734bb27a55594226f9a5aa91eeb33d90 # v0.4.2
+        with:
+          # The release the action's tag names. Dependabot moves only the SHA, so
+          # move this with it in Dependabot's pull request.
+          version: "0.4.2"
+          install-only: "true"
+      # The estate's shared rules in .markdownlint.jsonc (Muniment's linting-and-formatting.md).
+      - name: Lint Markdown
+        run: rumdl check --no-cache .
 
   site:
     name: site checks (Prettier, html-validate, stylelint)
