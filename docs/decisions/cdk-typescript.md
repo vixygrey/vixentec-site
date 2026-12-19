@@ -13,7 +13,7 @@ No alternatives were recorded when this was decided.
 
 ## Decision
 
-The checks are the TypeScript build, Jest CDK assertion tests, and `cdk synth`, run on every pull request (REQ-H4 AC1).
+The checks are the TypeScript build, Jest CDK assertion tests, and `cdk synth`, run on every pull request (DELIVERY-1).
 
 ## Options considered
 

@@ -17,7 +17,7 @@ denylist="$(git rev-parse --git-path info/privacy-denylist)"
 if [[ ! -f "$denylist" ]]; then
   mkdir -p "$(dirname "$denylist")"
   cat >"$denylist" <<'EOF'
-# Private terms that must never appear in this repo (REQ-H2).
+# Private terms that must never appear in this repo (HOSTING-3 to HOSTING-5).
 # One per line, matched case-insensitively. This file lives in .git/info
 # and is never committed. Keep it in sync with the PRIVACY_DENYLIST
 # repository secret used by CI.

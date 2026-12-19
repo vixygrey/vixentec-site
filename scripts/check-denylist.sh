@@ -1,6 +1,6 @@
 #!/usr/bin/env bash
 # Fail if any file contains a term from the private denylist: the self-hosted
-# server's hostnames, IPs and domains, and any other private strings (REQ-H2).
+# server's hostnames, IPs and domains, and any other private strings (HOSTING-3 to HOSTING-5).
 #
 # The denylist is never committed. It comes from, in order:
 #   1. $PRIVACY_DENYLIST            newline-separated terms (CI: repo secret)
@@ -62,7 +62,7 @@ esac
 
 [[ ${#files[@]} -eq 0 ]] && exit 0
 
-# -I skips binary files; PDFs are checked separately with exiftool (REQ-C8).
+# -I skips binary files; PDFs are checked separately with exiftool (RESUME-1 to RESUME-4).
 # grep exits 0 on a match, 1 on none, 2 on error.
 status=0
 matches="$(grep -H -I -n -i -F -f "$terms_file" -- "${files[@]}")" || status=$?

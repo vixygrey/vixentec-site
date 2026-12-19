@@ -1,6 +1,6 @@
 # Design
 
-How vixentec.com is built. Requirement IDs refer to `requirements.md`.
+How vixentec.com is built. Requirement IDs, such as `CONTENT-1`, refer to the areas in [`requirements/`](requirements/README.md).
 
 ## 1. Architecture
 
@@ -24,14 +24,14 @@ S3 bucket (private, block all public access, SSE-S3, versioning on)
   └─ index.html, 404.html, resume.html, css/, fonts/, resume.pdf, robots.txt, .well-known/security.txt
 ```
 
-No compute. The CloudFront Function is the only code that runs, and it runs at the edge, not in the visitor's browser. (REQ-H1, REQ-S3, REQ-H3)
+No compute. The CloudFront Function is the only code that runs, and it runs at the edge, not in the visitor's browser. (HOSTING-1 to HOSTING-2, SECURITY-7 to SECURITY-8, HOSTING-6)
 
 ## 2. Repository layout
 
 ```
 vixentec-site/
 ├── README.md
-├── docs/             overview.md, requirements.md, design.md, tasks.md, decisions/
+├── docs/             overview.md, design.md, tasks.md, requirements/, decisions/
 ├── site/             deployable content (the bucket's contents)
 │   ├── index.html
 │   ├── 404.html
@@ -86,9 +86,9 @@ Estate, the theme shared across vixygrey's repositories, from `theme/palette.jso
 
 The palette also defines `selection`, `comment`, `red` and `yellow`; the page doesn't use them.
 
-All text colours above pass 4.5:1 on `bg` and `panel`; the lowest is `dim` on `panel` at 6.06:1. Don't put `dim` on anything lighter than `panel` (REQ-Q1).
+All text colours above pass 4.5:1 on `bg` and `panel`; the lowest is `dim` on `panel` at 6.06:1. Don't put `dim` on anything lighter than `panel` (QUALITY-1 to QUALITY-2).
 
-Type: Liberation Serif (headline, section titles, card titles, brand; regular and italic, weight 400 only), Inter (body and path-card titles), JetBrains Mono (labels, tags). Self-hosted as Latin-subset `woff2` with `font-display: swap`, built by `scripts/build-fonts.py`. All three are SIL OFL. (REQ-P2)
+Type: Liberation Serif (headline, section titles, card titles, brand; regular and italic, weight 400 only), Inter (body and path-card titles), JetBrains Mono (labels, tags). Self-hosted as Latin-subset `woff2` with `font-display: swap`, built by `scripts/build-fonts.py`. All three are SIL OFL. (PRIVACY-3 to PRIVACY-4)
 
 Hero art: `img/hero.svg`, a full moon behind a blossoming branch, drawn in the estate colours. It is decorative, so it is a CSS background and carries no text.
 
@@ -96,11 +96,11 @@ Hero art: `img/hero.svg`, a full moon behind a blossoming branch, drawn in the e
 Content max width 1120 px. Card rows use flex-wrap with sensible minimum widths so they stack at phone width. Headline uses `clamp(40px, 6vw, 68px)`. No `100vh` traps, no horizontal scroll at 390 px.
 
 ### 3.5 Head metadata
-`<title>`, meta description, canonical URL, Open Graph title/description/url/image (a static 1200×630 PNG in the palette), `theme-color #14060b`, and an SVG favicon of the sakura mark. (REQ-Q3)
+`<title>`, meta description, canonical URL, Open Graph title/description/url/image (a static 1200×630 PNG in the palette), `theme-color #14060b`, and an SVG favicon of the sakura mark. (QUALITY-5)
 
 ## 4. Security headers
 
-Attached by a CloudFront response headers policy, so they apply to every object including the PDF (REQ-S2):
+Attached by a CloudFront response headers policy, so they apply to every object including the PDF (SECURITY-4 to SECURITY-6):
 
 ```
 Content-Security-Policy: default-src 'none'; style-src 'self'; font-src 'self'; img-src 'self'; base-uri 'none'; form-action 'none'; frame-ancestors 'none'
@@ -125,22 +125,22 @@ One stack, `VixentecSite`, deployed to `us-east-1` so the ACM certificate and th
 | `acm.Certificate` | apex + www, DNS validation |
 | `s3.Bucket` | `blockPublicAccess: BLOCK_ALL`, `enforceSSL`, `versioned`, `encryption: S3_MANAGED`, `removalPolicy: RETAIN` |
 | `cloudfront.Distribution` | S3 origin with OAC; `enableLogging: true` to the log bucket with prefix `cf/`; `viewerProtocolPolicy: REDIRECT_TO_HTTPS`; `minimumProtocolVersion: TLS_V1_2_2021`; `defaultRootObject: index.html`; `priceClass: PRICE_CLASS_100`; HTTP/2 and HTTP/3 |
-| Log bucket | `blockPublicAccess: BLOCK_ALL`, `enforceSSL`, `encryption: S3_MANAGED`, ACLs enabled for CloudFront log delivery (`objectOwnership: OBJECT_WRITER`), lifecycle rule expiring objects after 7 days (REQ-P3) |
+| Log bucket | `blockPublicAccess: BLOCK_ALL`, `enforceSSL`, `encryption: S3_MANAGED`, ACLs enabled for CloudFront log delivery (`objectOwnership: OBJECT_WRITER`), lifecycle rule expiring objects after 7 days (PRIVACY-5 to PRIVACY-7) |
 | `cloudfront.Function` | viewer-request www → apex 301 |
 | `cloudfront.ResponseHeadersPolicy` | §4 |
 | Error responses | 403 and 404 → `/404.html` with status 404 |
 | `s3deploy.BucketDeployment` | source `../site`, `distribution` + `distributionPaths: ['/*']` for invalidation; `resume.pdf` gets `Content-Type: application/pdf` and `Content-Disposition: inline; filename="Grey-Vixfen-Resume.pdf"` |
 | `route53.ARecord` / `AaaaRecord` | apex and www → distribution |
-| `budgets.CfnBudget` | $5/month, email alert at 80% and 100% (REQ-H5). The address comes from the `BUDGET_ALERT_EMAIL` variable on the GitHub `production` environment, never from the repo; PR synth uses `alerts@example.com` |
+| `budgets.CfnBudget` | $5/month, email alert at 80% and 100% (HOSTING-7 to HOSTING-8). The address comes from the `BUDGET_ALERT_EMAIL` variable on the GitHub `production` environment, never from the repo; PR synth uses `alerts@example.com` |
 
 Caching: HTML and PDF use a short TTL (5 minutes) so updates show quickly even without invalidation; CSS and fonts use a long TTL (one year, `immutable`). Fonts never change in place. The stylesheet carries a hand-bumped version in its name (`site.v1.css`, then `site.v2.css`): any CSS change renames the file and updates the `<link>` in `index.html` and `404.html` in the same pull request. There is no build step, so the rename is manual, and the CI link and markup checks catch a missed reference. The `/*` invalidation refreshes CloudFront's edge caches but not visitors' browsers, which is why the name changes.
 
-Expected cost: Route 53 hosted zone $0.50/month, .com registration about $15/year, plus pennies of S3 and CloudFront within the free tier. (REQ-H5)
+Expected cost: Route 53 hosted zone $0.50/month, .com registration about $15/year, plus pennies of S3 and CloudFront within the free tier. (HOSTING-7 to HOSTING-8)
 
 ## 6. Domain, email and the server boundary
 
 ### 6.1 Email
-VixenTec mail stays on Google Workspace (Gmail). The vixentec.com zone holds only Google's mail records, so nothing in it points at the self-hosted server. (REQ-H2 AC3)
+VixenTec mail stays on Google Workspace (Gmail). The vixentec.com zone holds only Google's mail records, so nothing in it points at the self-hosted server. (HOSTING-5)
 
 Records to carry over from Namecheap exactly as they are today:
 
@@ -149,7 +149,7 @@ Records to carry over from Namecheap exactly as they are today:
 | MX | Google Workspace MX (`smtp.google.com`, or the older five `aspmx` hosts if that's what's set) |
 | TXT (apex) | SPF: `v=spf1 include:_spf.google.com ~all` |
 | TXT `google._domainkey` | DKIM public key from the Workspace admin console |
-| TXT `_dmarc` | DMARC, starting at `p=none` with reports, then `p=quarantine` (REQ-S4) |
+| TXT `_dmarc` | DMARC, starting at `p=none` with reports, then `p=quarantine` (SECURITY-9 to SECURITY-11) |
 | TXT (apex) | `google-site-verification=…` and any other verification strings |
 | Anything else | Every other record in Namecheap's Advanced DNS (CNAMEs for Workspace, etc.) |
 
@@ -183,7 +183,7 @@ The ACM certificate validates by DNS against the Route 53 zone, so the site can 
 
 ## 7. Deployment (CI/CD)
 
-GitHub Actions, three workflows. (REQ-H4)
+GitHub Actions, three workflows. (DELIVERY-1 to DELIVERY-8)
 
 ```
 pull request ──► check.yml:  gitleaks (full history) → privacy denylist → pre-commit hooks
@@ -225,15 +225,15 @@ merge to main ─► deploy.yml: same checks → assume role via OIDC → cdk de
 
 | Check | Tool | Requirement |
 |---|---|---|
-| CDK assertions: bucket private, OAC set, TLS policy, headers policy attached, log bucket expiry 7 days, deploy role trust limited to the `production` environment subject | `infra/test` (Jest), run in CI | REQ-S1, S2, S3, P3, H4 |
-| Only same-origin requests | Browser network panel | REQ-P2 |
-| Headers grade | securityheaders.com | REQ-S2 |
-| Direct S3 request is 403 | `curl` the bucket endpoint | REQ-S3 |
-| www redirect | `curl -I https://www.vixentec.com/` | REQ-H3 |
-| Accessibility and performance | Lighthouse mobile, axe | REQ-Q1, Q2 |
-| PDF metadata clean | `exiftool resume.pdf` | REQ-C8 |
-| No markup the CSP blocks, and one stylesheet version on every page | `scripts/check-markup.py` (hook and CI) | REQ-S2 |
-| Every external link answers 2xx without a redirect | `scripts/check-links.py --external` (weekly, `external-links.yml`) | REQ-H4 AC8 |
-| Every local link, asset and `#fragment` in `site/` resolves | `scripts/check-links.py` (hook and CI) | REQ-H4 |
-| `security.txt` follows RFC 9116 and expires between 30 days and a year from now | `scripts/check-security-txt.py` (hook, CI and weekly) | REQ-S5 |
-| No secrets, AWS identifiers or server hostnames in the repo | `gitleaks`, privacy denylist (hooks and CI) | REQ-H2, REQ-H4 |
+| CDK assertions: bucket private, OAC set, TLS policy, headers policy attached, log bucket expiry 7 days, deploy role trust limited to the `production` environment subject | `infra/test` (Jest), run in CI | SECURITY-1 to SECURITY-3, S2, S3, P3, H4 |
+| Only same-origin requests | Browser network panel | PRIVACY-3 to PRIVACY-4 |
+| Headers grade | securityheaders.com | SECURITY-4 to SECURITY-6 |
+| Direct S3 request is 403 | `curl` the bucket endpoint | SECURITY-7 to SECURITY-8 |
+| www redirect | `curl -I https://www.vixentec.com/` | HOSTING-6 |
+| Accessibility and performance | Lighthouse mobile, axe | QUALITY-1 to QUALITY-2, Q2 |
+| PDF metadata clean | `exiftool resume.pdf` | RESUME-1 to RESUME-4 |
+| No markup the CSP blocks, and one stylesheet version on every page | `scripts/check-markup.py` (hook and CI) | SECURITY-4 to SECURITY-6 |
+| Every external link answers 2xx without a redirect | `scripts/check-links.py --external` (weekly, `external-links.yml`) | DELIVERY-8 |
+| Every local link, asset and `#fragment` in `site/` resolves | `scripts/check-links.py` (hook and CI) | DELIVERY-1 to DELIVERY-8 |
+| `security.txt` follows RFC 9116 and expires between 30 days and a year from now | `scripts/check-security-txt.py` (hook, CI and weekly) | SECURITY-12 to SECURITY-13 |
+| No secrets, AWS identifiers or server hostnames in the repo | `gitleaks`, privacy denylist (hooks and CI) | HOSTING-3 to HOSTING-5, DELIVERY-1 to DELIVERY-8 |
