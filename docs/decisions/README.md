@@ -10,7 +10,7 @@ Write a record only for a decision above the threshold that record sets: copy [_
 | :--- | :--- | :--- | :--- |
 | [Access logs](access-logs.md) | privacy | repo | Accepted |
 | [Infrastructure as code](cdk-typescript.md) | hosting | repo | Accepted |
-| [CI/CD](ci-cd-with-oidc.md) | hosting | repo | Accepted |
+| [CI/CD](ci-cd-with-oidc.md) | delivery | repo | Accepted |
 | [Headline wording](headline-wording.md) | content | repo | Accepted |
 | [Mail](mail-on-google-workspace.md) | hosting | repo | Accepted |
 | [Domain registration and DNS](route53-domain.md) | hosting | repo | Accepted |

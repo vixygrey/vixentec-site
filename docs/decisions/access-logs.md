@@ -13,9 +13,9 @@ The cost is a small log bucket.
 
 ## Decision
 
-- The logs go to a private, encrypted log bucket in the same account (REQ-P3 AC1).
-- A lifecycle rule deletes them after 7 days (REQ-P3 AC2).
-- They are never used for visitor analytics (REQ-P3 AC3).
+- The logs go to a private, encrypted log bucket in the same account (PRIVACY-5).
+- A lifecycle rule deletes them after 7 days (PRIVACY-6).
+- They are never used for visitor analytics (PRIVACY-7).
 - The retention is revisited after a few months.
 
 ## Options considered

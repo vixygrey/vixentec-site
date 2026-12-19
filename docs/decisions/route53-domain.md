@@ -13,7 +13,7 @@ The cost is carrying every record over exactly without interrupting mail, and a 
 
 ## Decision
 
-- The hosted zone is managed by CDK with `removalPolicy: RETAIN` (REQ-H7).
+- The hosted zone is managed by CDK with `removalPolicy: RETAIN` (HOSTING-10 to HOSTING-12).
 - The move follows [design §6.2](../design.md): DNS first, then the registration, so mail never stops; DNSSEC is off for the move and added later (T5.3).
 
 ## Options considered
@@ -23,7 +23,7 @@ The cost is carrying every record over exactly without interrupting mail, and a 
 
 ## Consequences
 
-Every record from Namecheap's Advanced DNS has to be carried over exactly, and the move has to keep Google Workspace mail working throughout (REQ-H7 AC2).
+Every record from Namecheap's Advanced DNS has to be carried over exactly, and the move has to keep Google Workspace mail working throughout (HOSTING-11).
 A domain registered or transferred in the last 60 days can't move yet.
 
 ## History

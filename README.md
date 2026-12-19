@@ -27,7 +27,7 @@ The page does two jobs:
 - [SECURITY.md](SECURITY.md): how to report a vulnerability privately, and what to expect.
 - [docs/decisions/](docs/decisions/): the design decisions, each with its context and costs.
 - [docs/overview.md](docs/overview.md): why the site exists, who it's for, and what it deliberately isn't.
-- [docs/requirements.md](docs/requirements.md): what the site and its hosting must do, with acceptance criteria.
+- [docs/requirements/](docs/requirements/README.md): what the site and its hosting must do, one area per file, each requirement with the check that proves it.
 - [docs/design.md](docs/design.md): how it's built: page structure, AWS architecture, security headers, and deploy flow.
 - [docs/tasks.md](docs/tasks.md): the build plan, in order, traced to requirements.
 - [.assets/BRAND.md](.assets/BRAND.md): VixenTec's room, palette tokens, and voice on the estate.

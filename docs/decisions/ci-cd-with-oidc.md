@@ -1,7 +1,7 @@
 ---
 status: accepted
 date: 2026-12-14
-area: hosting
+area: delivery
 scope: repo
 ---
 
@@ -13,7 +13,7 @@ The cost is that `main` must always stay deployable, since a merge deploys.
 
 ## Decision
 
-- No long-lived AWS keys exist anywhere, GitHub secrets included (REQ-H4, REQ-H4 AC3).
+- No long-lived AWS keys exist anywhere, GitHub secrets included (DELIVERY-1 to DELIVERY-8, DELIVERY-3).
 - The OIDC provider and deploy role live in a small separate stack, `VixentecCiCd`, deployed once by hand; everything after that ships through CI ([design §7](../design.md)).
 
 ## Options considered

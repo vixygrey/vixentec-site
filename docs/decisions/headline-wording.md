@@ -13,12 +13,12 @@ The cost is a slightly longer headline.
 
 ## Decision
 
-The headline reads "Blooded in healthcare IT. Fresh blooms in Rust and AWS." It is the page's only `<h1>` (REQ-C1), and its wording follows the honest-framing requirement (REQ-C6).
+The headline reads "Blooded in healthcare IT. Fresh blooms in Rust and AWS." It is the page's only `<h1>` (CONTENT-1 to CONTENT-2), and its wording follows the honest-framing requirement (CONTENT-11 to CONTENT-14).
 
 ## Options considered
 
 - **"Blooded in healthcare IT" (chosen):** claims tested experience the page can back up.
-- **"Old blood":** shorter, but it claims seniority rather than tested experience (REQ-C6).
+- **"Old blood":** shorter, but it claims seniority rather than tested experience (CONTENT-11 to CONTENT-14).
 
 ## Consequences
 

@@ -1,0 +1,112 @@
+# Requirements
+
+The site's requirements, one file per area, in the format Muniment's [requirement-areas](https://github.com/vixygrey/muniment/blob/main/docs/decisions/requirement-areas.md) sets out.
+Each requirement has an ID such as `CONTENT-1`, says MUST, SHOULD, or MAY, and names the `Check:` that proves it.
+The site has no test runner, so every requirement is proved by a check script, a CI job, a CDK assertion test once `infra/` exists, or a manual review, and no area is anchored.
+
+## Areas
+
+| Area | Prefix | Requirements | Decisions |
+| :--- | :--- | ---: | :--- |
+| [Page content](content.md) | `CONTENT` | 15 | [headline-wording](../decisions/headline-wording.md), [theme-on-the-site](../decisions/theme-on-the-site.md) |
+| [Résumé](resume.md) | `RESUME` | 4 | [theme-on-the-site](../decisions/theme-on-the-site.md) |
+| [Privacy](privacy.md) | `PRIVACY` | 7 | [access-logs](../decisions/access-logs.md) |
+| [Security](security.md) | `SECURITY` | 13 | [route53-domain](../decisions/route53-domain.md) |
+| [Hosting](hosting.md) | `HOSTING` | 12 | [route53-domain](../decisions/route53-domain.md), [mail-on-google-workspace](../decisions/mail-on-google-workspace.md), [cdk-typescript](../decisions/cdk-typescript.md) |
+| [Delivery](delivery.md) | `DELIVERY` | 8 | [ci-cd-with-oidc](../decisions/ci-cd-with-oidc.md) |
+| [Quality](quality.md) | `QUALITY` | 5 | [theme-on-the-site](../decisions/theme-on-the-site.md) |
+
+The site serves no blog, contact form, newsletter, analytics, comments, CMS, client-side framework, or server-side code, and no pages beyond the home page, the résumé, and the 404; each area's Non-goals say which of these it rules out.
+
+## Former IDs
+
+`docs/requirements.md` numbered requirements as `REQ-C1` with acceptance criteria `AC1`, and its priorities M, S, and C are now MUST, SHOULD, and MAY.
+Its [last text](https://github.com/vixygrey/vixentec-site/blob/31ba50ac8f677a7028cda173ac13ac74a2f0ef3d/docs/requirements.md) is kept in the history.
+A requirement's own statement joined its first criterion where they said the same thing.
+
+| Former ID | Now |
+| :--- | :--- |
+| REQ-C1 | CONTENT-1 to CONTENT-2 |
+| REQ-C1 AC1 | CONTENT-1 |
+| REQ-C1 AC2 | CONTENT-2 |
+| REQ-C2 | CONTENT-3 to CONTENT-4 |
+| REQ-C2 AC1 | CONTENT-3 |
+| REQ-C2 AC2 | CONTENT-4 |
+| REQ-C3 | CONTENT-5 to CONTENT-7 |
+| REQ-C3 AC1 | CONTENT-6 |
+| REQ-C3 AC2 | CONTENT-7 |
+| REQ-C4 | CONTENT-8 |
+| REQ-C5 | CONTENT-9 to CONTENT-10 |
+| REQ-C5 AC1 | CONTENT-10 |
+| REQ-C6 | CONTENT-11 to CONTENT-14 |
+| REQ-C6 AC1 | CONTENT-11 |
+| REQ-C6 AC2 | CONTENT-12 |
+| REQ-C6 AC3 | CONTENT-13 |
+| REQ-C6 AC4 | CONTENT-14 |
+| REQ-C7 | CONTENT-15 |
+| REQ-C8 | RESUME-1 to RESUME-4 |
+| REQ-C8 AC1 | RESUME-2 |
+| REQ-C8 AC2 | RESUME-3 |
+| REQ-C8 AC3 | RESUME-4 |
+| REQ-P1 | PRIVACY-1 to PRIVACY-2 |
+| REQ-P1 AC1 | PRIVACY-1 |
+| REQ-P1 AC2 | PRIVACY-2 |
+| REQ-P2 | PRIVACY-3 to PRIVACY-4 |
+| REQ-P2 AC1 | PRIVACY-3 |
+| REQ-P2 AC2 | PRIVACY-4 |
+| REQ-P3 | PRIVACY-5 to PRIVACY-7 |
+| REQ-P3 AC1 | PRIVACY-5 |
+| REQ-P3 AC2 | PRIVACY-6 |
+| REQ-P3 AC3 | PRIVACY-7 |
+| REQ-S1 | SECURITY-1 to SECURITY-3 |
+| REQ-S1 AC1 | SECURITY-1 |
+| REQ-S1 AC2 | SECURITY-2 |
+| REQ-S1 AC3 | SECURITY-3 |
+| REQ-S2 | SECURITY-4 to SECURITY-6 |
+| REQ-S2 AC1 | SECURITY-5 |
+| REQ-S2 AC2 | SECURITY-6 |
+| REQ-S3 | SECURITY-7 to SECURITY-8 |
+| REQ-S3 AC1 | SECURITY-7 |
+| REQ-S3 AC2 | SECURITY-8 |
+| REQ-S4 | SECURITY-9 to SECURITY-11 |
+| REQ-S4 AC1 | SECURITY-9 |
+| REQ-S4 AC2 | SECURITY-10 |
+| REQ-S4 C | SECURITY-11 |
+| REQ-S5 | SECURITY-12 to SECURITY-13 |
+| REQ-S5 AC1 | SECURITY-12 |
+| REQ-S5 AC2 | SECURITY-13 |
+| REQ-H1 | HOSTING-1 to HOSTING-2 |
+| REQ-H1 AC1 | HOSTING-1 |
+| REQ-H1 AC2 | HOSTING-2 |
+| REQ-H2 | HOSTING-3 to HOSTING-5 |
+| REQ-H2 AC1 | HOSTING-3 |
+| REQ-H2 AC2 | HOSTING-4 |
+| REQ-H2 AC3 | HOSTING-5 |
+| REQ-H3 | HOSTING-6 |
+| REQ-H3 AC1 | HOSTING-6 |
+| REQ-H4 | DELIVERY-1 to DELIVERY-8 |
+| REQ-H4 AC1 | DELIVERY-1 |
+| REQ-H4 AC2 | DELIVERY-2 |
+| REQ-H4 AC3 | DELIVERY-3 |
+| REQ-H4 AC4 | DELIVERY-4 |
+| REQ-H4 AC5 | DELIVERY-5 |
+| REQ-H4 AC6 | DELIVERY-6 |
+| REQ-H4 AC7 | DELIVERY-7 |
+| REQ-H4 AC8 | DELIVERY-8 |
+| REQ-H5 | HOSTING-7 to HOSTING-8 |
+| REQ-H5 AC1 | HOSTING-7 |
+| REQ-H5 AC2 | HOSTING-8 |
+| REQ-H6 | HOSTING-9 |
+| REQ-H6 AC1 | HOSTING-9 |
+| REQ-H7 | HOSTING-10 to HOSTING-12 |
+| REQ-H7 AC1 | HOSTING-10 |
+| REQ-H7 AC2 | HOSTING-11 |
+| REQ-H7 AC3 | HOSTING-12 |
+| REQ-Q1 | QUALITY-1 to QUALITY-2 |
+| REQ-Q1 AC1 | QUALITY-1 |
+| REQ-Q1 AC2 | QUALITY-2 |
+| REQ-Q2 | QUALITY-3 to QUALITY-4 |
+| REQ-Q2 AC1 | QUALITY-3 |
+| REQ-Q2 AC2 | QUALITY-4 |
+| REQ-Q3 | QUALITY-5 |
+| REQ-Q3 AC1 | QUALITY-5 |

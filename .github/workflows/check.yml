@@ -1,4 +1,4 @@
-# Pull request and main-branch checks (design §7, REQ-H4 AC1).
+# Pull request and main-branch checks (design §7, DELIVERY-1).
 # This file has the privacy checks and the site checks (Prettier, html-validate,
 # stylelint); the infra jobs (tsc, jest, cdk synth, link check) are added with
 # infra/ (T3.3).

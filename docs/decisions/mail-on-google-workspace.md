@@ -14,12 +14,12 @@ The cost is that leaving Google later is its own project.
 ## Decision
 
 - A later move off Google never runs on the personal cloud. [Design §6.3](../design.md) weighs a privacy-focused hosted provider against self-hosted mail in a VixenTec-only AWS account, and recommends the hosted provider.
-- No record in the vixentec.com zone points at the personal cloud, now or after the move (REQ-H2 AC3).
+- No record in the vixentec.com zone points at the personal cloud, now or after the move (HOSTING-5).
 
 ## Options considered
 
 - **Workspace at launch, a move later outside the personal cloud (chosen):** no mail work before the site exists, and the server boundary holds.
-- **Self-hosted mail on the personal cloud:** ruled out by the server boundary (REQ-H2).
+- **Self-hosted mail on the personal cloud:** ruled out by the server boundary (HOSTING-3 to HOSTING-5).
 - **Moving off Google before launch:** more work before the site exists, for no gain at launch.
 
 ## Consequences

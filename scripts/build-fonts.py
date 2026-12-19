@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Build the self-hosted font subsets in site/fonts/ (tasks T1.3, REQ-P2).
+"""Build the self-hosted font subsets in site/fonts/ (tasks T1.3, PRIVACY-3 to PRIVACY-4).
 
 Sources:
 

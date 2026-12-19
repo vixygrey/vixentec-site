@@ -17,7 +17,7 @@ The page and the résumé are in `site/`; the AWS infrastructure in `infra/` com
 | Anything | The index in [docs/decisions/](docs/decisions/), and the estate-wide rules in [Muniment's decision records](https://github.com/vixygrey/muniment/tree/main/docs/decisions) |
 | A design choice | The relevant record in [docs/decisions/](docs/decisions/) |
 | Implementation: architecture, CDK constructs, security headers, caching, DNS and domain-move steps, the deploy pipeline | [docs/design.md](docs/design.md), which is normative for it |
-| What the site and its hosting must do | [docs/requirements.md](docs/requirements.md), normative for acceptance criteria (`REQ-*`) |
+| What the site and its hosting must do | The area in [docs/requirements/](docs/requirements/README.md) (IDs such as `CONTENT-1`), normative, in the format Muniment's [requirement-areas](https://github.com/vixygrey/muniment/blob/main/docs/decisions/requirement-areas.md) sets out |
 | Any page copy, user-facing text, or wording a model reads | [Copy integrity](#copy-integrity), the [Theme rules](#theme-rules), and [.assets/BRAND.md](.assets/BRAND.md) |
 | Layout, copy, or visual detail | The approved canvas design, subject to the security, privacy, and copy rules here |
 | Anything that could reveal the account or the server | [Public repository privacy](#public-repository-privacy-and-the-server-boundary) |
@@ -30,7 +30,7 @@ Documents are layered; derived documents must never contradict their sources.
 
 1. `docs/decisions/<topic>.md`, and the estate-wide records in Muniment: design decisions, recorded only above the threshold in Muniment's [decision-records](https://github.com/vixygrey/muniment/blob/main/docs/decisions/decision-records.md).
    **A changed decision is rewritten in place**, after the maintainer approves its decision paragraph in the issue, with a dated History line that links the last commit holding the old text.
-2. [docs/requirements.md](docs/requirements.md) (acceptance criteria) and [docs/design.md](docs/design.md) (implementation), both normative.
+2. [docs/requirements/](docs/requirements/README.md) (the requirement areas, each requirement with its `Check:`) and [docs/design.md](docs/design.md) (implementation), both normative.
 3. [docs/tasks.md](docs/tasks.md): the phased build order. Check a box only when its acceptance criteria pass.
 4. [docs/overview.md](docs/overview.md): high-level narrative context. Do not copy low-level paths, construct settings, or versions into it.
 
@@ -66,10 +66,10 @@ The palette, the tokens, and the voice are in [.assets/BRAND.md](.assets/BRAND.m
 
 This repository is **public**. Nothing committed to Git, written in a commit message or put in a pull request may compromise VixenTec's AWS account, Grey's privacy, or the separate self-hosted cloud:
 
-- **Zero secrets or keys.** Never commit AWS access keys, tokens, DKIM private material, auth/EPP codes or any credential. GitHub Actions authenticates through OIDC; no long-lived AWS keys exist anywhere, GitHub secrets included (REQ-H4 AC3).
+- **Zero secrets or keys.** Never commit AWS access keys, tokens, DKIM private material, auth/EPP codes or any credential. GitHub Actions authenticates through OIDC; no long-lived AWS keys exist anywhere, GitHub secrets included (DELIVERY-3).
 - **Zero account-identifying data.** Never commit real AWS account IDs, Route 53 hosted zone IDs, role ARNs, distribution IDs or bucket names. Account-specific values come from the deploy environment (the role ARN is a GitHub `production` environment variable) or are resolved at synth/deploy time. Examples, docs and tests use placeholders such as `123456789012`, `Z00000000000000000000` and `E0000000000000`.
-- **The server boundary is absolute (REQ-H2).** Never name, link or reference the self-hosted server's hostnames, IPs or domains anywhere in this repo: page copy, DNS records, docs, tests, commits or PRs. No record in the vixentec.com zone may point at the personal cloud. The two share no hosts, accounts or credentials.
-- **Personal data.** The only contact details that may appear are the public ones on the page: the vixentec.com address in its contact section, and `github.com/vixygrey`. The page writes that address as HTML character references, so it is never written in plain text anywhere else in the repository, other than inside `resume.pdf` and in `site/.well-known/security.txt`, which must give a real address. Never commit a phone number, street address or personal email address, including inside `resume.pdf` or its metadata (REQ-C8).
+- **The server boundary is absolute (HOSTING-3 to HOSTING-5).** Never name, link or reference the self-hosted server's hostnames, IPs or domains anywhere in this repo: page copy, DNS records, docs, tests, commits or PRs. No record in the vixentec.com zone may point at the personal cloud. The two share no hosts, accounts or credentials.
+- **Personal data.** The only contact details that may appear are the public ones on the page: the vixentec.com address in its contact section, and `github.com/vixygrey`. The page writes that address as HTML character references, so it is never written in plain text anywhere else in the repository, other than inside `resume.pdf` and in `site/.well-known/security.txt`, which must give a real address. Never commit a phone number, street address or personal email address, including inside `resume.pdf` or its metadata (RESUME-1 to RESUME-4).
 - **The server denylist.** The server's hostnames live only in the local `.git/info/privacy-denylist` and the `PRIVACY_DENYLIST` repository secret. Never write them into a tracked file, a test fixture, a commit message or a log, not even to test the check.
 - **Public logs.** Workflow logs are public. Never echo secrets, environment variables or AWS identifiers in a workflow. Never use `pull_request_target`. The budget alert address comes from the `BUDGET_ALERT_EMAIL` environment variable, never the repo.
 - **Gitignore enforcement.** `cdk.out/`, `cdk.context.json`, `node_modules/`, `.env*`, local AWS profiles and OS cruft (`.DS_Store`) stay gitignored. Check `git status` before staging.
@@ -77,30 +77,30 @@ This repository is **public**. Nothing committed to Git, written in a commit mes
 
 ## The page stays static
 
-Plain HTML and CSS: no client-side JavaScript, no framework, no build step for `site/`, no third-party requests (fonts are self-hosted), no analytics, cookies or local storage (REQ-P1, REQ-P2, REQ-S2).
+Plain HTML and CSS: no client-side JavaScript, no framework, no build step for `site/`, no third-party requests (fonts are self-hosted), no analytics, cookies or local storage (PRIVACY-1 to PRIVACY-2, PRIVACY-3 to PRIVACY-4, SECURITY-4 to SECURITY-6).
 
 ## Infrastructure: stacks and deploy trust
 
 - **Stacks.** `VixentecSite` (site, DNS, budget; us-east-1) and `VixentecCiCd` (GitHub OIDC provider and deploy role; deployed once by hand). Nothing else.
 - **Deploy role trust.** Only the subject `repo:vixygrey/vixentec-site:environment:production`, audience `sts.amazonaws.com`. The `production` environment allows deploys from `main` only (design §7).
 - **Stateful resources are retained.** The hosted zone and site bucket use `removalPolicy: RETAIN`.
-- **Third-party actions** are pinned to full commit SHAs (REQ-H4 AC6).
+- **Third-party actions** are pinned to full commit SHAs (DELIVERY-6).
 
 ## Site conventions
 
 - **Palette tokens.** Every colour comes from Estate (`theme/palette.json` in `vixygrey/hallow`), plus `crimson` from the estate artwork; see [`.assets/BRAND.md`](./.assets/BRAND.md). Where the theme may appear follows the estate's [Theme rules](https://github.com/vixygrey/muniment/blob/main/.assets/BRAND.md#theme-rules). Hex values appear only once, as custom properties in the stylesheet's `:root` token block; everything else uses `var(--token)`. The only exceptions are places that can't read the stylesheet: the `theme-color` meta tag, the standalone `favicon.svg`, the hero art `img/hero.svg`, and the repository artwork in `.assets/`. `og.png` is rendered from `scripts/og/og.html`, which uses the stylesheet's tokens. Text contrast is at least 4.5:1; `dim` sits on nothing lighter than `panel` (design §3.3).
 - **Stylesheet versioning.** The stylesheet name carries a hand-bumped version (`css/site.v3.css`). Any CSS change renames the file and updates every `<link>` (`index.html`, `404.html`) in the same commit (design §5).
-- **Markup.** No inline `style` attributes, no `<script>` or `<style>`, no event handlers or `javascript:` URLs (`scripts/check-markup.py` enforces these), one `<h1>`, semantic landmarks, visible focus states, 44 px touch targets, no horizontal scroll at 390 px (REQ-Q1).
+- **Markup.** No inline `style` attributes, no `<script>` or `<style>`, no event handlers or `javascript:` URLs (`scripts/check-markup.py` enforces these), one `<h1>`, semantic landmarks, visible focus states, 44 px touch targets, no horizontal scroll at 390 px (QUALITY-1 to QUALITY-2).
 
 ## Copy integrity
 
-Every word on the page is something Grey can defend in an interview (REQ-C6):
+Every word on the page is something Grey can defend in an interview (CONTENT-11 to CONTENT-14):
 
 - AWS is recent work, never long-standing expertise.
 - No unexplained acronyms, invented metrics, testimonials or client logos.
-- Every figure on the page also appears on the résumé (REQ-C5).
+- Every figure on the page also appears on the résumé (CONTENT-9 to CONTENT-10).
 - Experience copy sticks to roles, scope and dates.
-- Repo cards match each repo's current state (REQ-C3). Do not change copy without being asked; flag it instead.
+- Repo cards match each repo's current state (CONTENT-5 to CONTENT-7). Do not change copy without being asked; flag it instead.
 
 ## Do it right the first time
 
