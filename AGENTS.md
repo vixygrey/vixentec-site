@@ -14,7 +14,7 @@ The page and the résumé are in `site/`; the AWS infrastructure in `infra/` com
 
 | If you are changing... | Read first |
 | :--- | :--- |
-| Anything | The index in [docs/decisions/](docs/decisions/) |
+| Anything | The index in [docs/decisions/](docs/decisions/), and the estate-wide rules in [Muniment's decision records](https://github.com/vixygrey/muniment/tree/main/docs/decisions) |
 | A design choice | The relevant record in [docs/decisions/](docs/decisions/) |
 | Implementation: architecture, CDK constructs, security headers, caching, DNS and domain-move steps, the deploy pipeline | [docs/design.md](docs/design.md), which is normative for it |
 | What the site and its hosting must do | [docs/requirements.md](docs/requirements.md), normative for acceptance criteria (`REQ-*`) |
@@ -28,7 +28,8 @@ Add a row whenever a decision record governs a specific area of the code.
 
 Documents are layered; derived documents must never contradict their sources.
 
-1. `docs/decisions/NNNN-*.md`: design decisions. **Never edit an accepted decision's substance.** Write a new record that supersedes it, and mark the old one `Superseded by ADR-NNNN`.
+1. `docs/decisions/<topic>.md`, and the estate-wide records in Muniment: design decisions, recorded only above the threshold in Muniment's [decision-records](https://github.com/vixygrey/muniment/blob/main/docs/decisions/decision-records.md).
+   **A changed decision is rewritten in place**, after the maintainer approves its decision paragraph in the issue, with a dated History line that links the last commit holding the old text.
 2. [docs/requirements.md](docs/requirements.md) (acceptance criteria) and [docs/design.md](docs/design.md) (implementation), both normative.
 3. [docs/tasks.md](docs/tasks.md): the phased build order. Check a box only when its acceptance criteria pass.
 4. [docs/overview.md](docs/overview.md): high-level narrative context. Do not copy low-level paths, construct settings, or versions into it.
@@ -48,9 +49,9 @@ If a change conflicts with the specs, update the spec in the same pull request o
 ## Theme rules
 
 VixenTec is a room in the estate, the shared theme across [vixygrey](https://github.com/vixygrey)'s repositories; each repository is a room in it.
-Where the theme may and may not appear is set once for every room, in the [Theme rules](https://github.com/vixygrey/vixygrey/blob/main/.assets/BRAND.md#theme-rules) of the estate's master guide.
+Where the theme may and may not appear is set once for every room, in the [Theme rules](https://github.com/vixygrey/muniment/blob/main/.assets/BRAND.md#theme-rules) of the estate's master guide, which Muniment keeps (Muniment's [brand-guide](https://github.com/vixygrey/muniment/blob/main/docs/decisions/brand-guide.md)).
 Follow them, and change them in the master guide, never with a copy here.
-VixenTec adds one stricter rule of its own ([ADR-0008](docs/decisions/0008-theme-on-the-site.md)):
+VixenTec adds one stricter rule of its own ([theme-on-the-site](docs/decisions/theme-on-the-site.md)):
 
 - The site follows the Estate colour palette. The theme lives in the colours, the type, the headline, the hero art, and the estate projects' own names. Everything else on the page is plain business copy.
 
@@ -87,7 +88,7 @@ Plain HTML and CSS: no client-side JavaScript, no framework, no build step for `
 
 ## Site conventions
 
-- **Palette tokens.** Every colour comes from Estate (`theme/palette.json` in `vixygrey/hallow`), plus `crimson` from the estate artwork; see [`.assets/BRAND.md`](./.assets/BRAND.md). Where the theme may appear follows the estate's [Theme rules](https://github.com/vixygrey/vixygrey/blob/main/.assets/BRAND.md#theme-rules). Hex values appear only once, as custom properties in the stylesheet's `:root` token block; everything else uses `var(--token)`. The only exceptions are places that can't read the stylesheet: the `theme-color` meta tag, the standalone `favicon.svg`, the hero art `img/hero.svg`, and the repository artwork in `.assets/`. `og.png` is rendered from `scripts/og/og.html`, which uses the stylesheet's tokens. Text contrast is at least 4.5:1; `dim` sits on nothing lighter than `panel` (design §3.3).
+- **Palette tokens.** Every colour comes from Estate (`theme/palette.json` in `vixygrey/hallow`), plus `crimson` from the estate artwork; see [`.assets/BRAND.md`](./.assets/BRAND.md). Where the theme may appear follows the estate's [Theme rules](https://github.com/vixygrey/muniment/blob/main/.assets/BRAND.md#theme-rules). Hex values appear only once, as custom properties in the stylesheet's `:root` token block; everything else uses `var(--token)`. The only exceptions are places that can't read the stylesheet: the `theme-color` meta tag, the standalone `favicon.svg`, the hero art `img/hero.svg`, and the repository artwork in `.assets/`. `og.png` is rendered from `scripts/og/og.html`, which uses the stylesheet's tokens. Text contrast is at least 4.5:1; `dim` sits on nothing lighter than `panel` (design §3.3).
 - **Stylesheet versioning.** The stylesheet name carries a hand-bumped version (`css/site.v3.css`). Any CSS change renames the file and updates every `<link>` (`index.html`, `404.html`) in the same commit (design §5).
 - **Markup.** No inline `style` attributes, no `<script>` or `<style>`, no event handlers or `javascript:` URLs (`scripts/check-markup.py` enforces these), one `<h1>`, semantic landmarks, visible focus states, 44 px touch targets, no horizontal scroll at 390 px (REQ-Q1).
 

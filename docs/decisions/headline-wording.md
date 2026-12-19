@@ -1,0 +1,30 @@
+---
+status: accepted
+date: 2026-12-14
+area: content
+scope: repo
+---
+
+# Headline wording
+
+The headline opens "Blooded in healthcare IT", over "Old blood".
+"Blooded in healthcare IT" claims eleven years of tested experience, which Grey can defend; "Old blood" would claim seniority.
+The cost is a slightly longer headline.
+
+## Decision
+
+The headline reads "Blooded in healthcare IT. Fresh blooms in Rust and AWS." It is the page's only `<h1>` (REQ-C1), and its wording follows the honest-framing requirement (REQ-C6).
+
+## Options considered
+
+- **"Blooded in healthcare IT" (chosen):** claims tested experience the page can back up.
+- **"Old blood":** shorter, but it claims seniority rather than tested experience (REQ-C6).
+
+## Consequences
+
+The headline keeps the estate's theme while making a claim the page can back up.
+
+## History
+
+- 2026-12-14: decided as ADR-0007; [its last text](https://github.com/vixygrey/vixentec-site/blob/652ca2443520d02c9c971563a8c406d3a1ff34b0/docs/decisions/0007-headline-wording.md).
+- 2026-12-19: moved from ADR-0007 to this topic file.

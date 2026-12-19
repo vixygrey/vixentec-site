@@ -1,17 +1,35 @@
 # Decision records
 
-Each record captures one design decision: its context, the decision, and its consequences.
-Documents cite records by their id, for example "ADR-0001".
-An accepted record changes only through a new one that supersedes it.
-To add one, copy [0000-template.md](0000-template.md) to the next number and add a row below.
+Each file records VixenTec's current decision on one topic, in the format Muniment's [decision-records](https://github.com/vixygrey/muniment/blob/main/docs/decisions/decision-records.md) sets out.
+The rules every repository on the estate follows are estate-wide and live in [Muniment's decision records](https://github.com/vixygrey/muniment/tree/main/docs/decisions); VixenTec keeps no copy.
+Write a record only for a decision above the threshold that record sets: copy [_template.md](_template.md) to `<topic>.md`, then run `hedgewitch tend --index` to write its row in the table below, which Hedgewitch generates.
 
-| ADR | Decision | Status |
-| :--- | :--- | :--- |
-| [0001](0001-record-decisions.md) | VixenTec records its design decisions as numbered ADRs | Accepted |
-| [0002](0002-route53-domain.md) | vixentec.com moves from Namecheap to Route 53 Domains, with its hosted zone in Route 53 | Accepted |
-| [0003](0003-mail-on-google-workspace.md) | Mail stays on Google Workspace at launch, and a later move off Google stays outside the personal cloud | Accepted |
-| [0004](0004-cdk-typescript.md) | The infrastructure is a CDK app written in TypeScript | Accepted |
-| [0005](0005-ci-cd-with-oidc.md) | CI/CD from day one: GitHub Actions with OIDC checks every pull request and deploys every merge to main | Accepted |
-| [0006](0006-access-logs.md) | CloudFront access logs are on, kept for 7 days, and used only to investigate problems | Accepted |
-| [0007](0007-headline-wording.md) | The headline says "Blooded in healthcare IT", not "Old blood" | Accepted |
-| [0008](0008-theme-on-the-site.md) | The site's theme lives only in its colours, type, headline, hero art, and the estate projects' names | Accepted |
+<!-- tend:topics -->
+
+| Topic | Area | Scope | Status |
+| :--- | :--- | :--- | :--- |
+| [Access logs](access-logs.md) | privacy | repo | Accepted |
+| [Infrastructure as code](cdk-typescript.md) | hosting | repo | Accepted |
+| [CI/CD](ci-cd-with-oidc.md) | hosting | repo | Accepted |
+| [Headline wording](headline-wording.md) | content | repo | Accepted |
+| [Mail](mail-on-google-workspace.md) | hosting | repo | Accepted |
+| [Domain registration and DNS](route53-domain.md) | hosting | repo | Accepted |
+| [Theme on the site](theme-on-the-site.md) | content | repo | Accepted |
+
+<!-- /tend:topics -->
+
+## Former numbers
+
+VixenTec's numbered records, and the topic each now lives in.
+Each link in the first column is the record's last text.
+
+| Former record | Topic |
+| :--- | :--- |
+| [ADR-0001](https://github.com/vixygrey/vixentec-site/blob/652ca2443520d02c9c971563a8c406d3a1ff34b0/docs/decisions/0001-record-decisions.md) | Muniment's [decision-records](https://github.com/vixygrey/muniment/blob/main/docs/decisions/decision-records.md), estate-wide |
+| [ADR-0002](https://github.com/vixygrey/vixentec-site/blob/652ca2443520d02c9c971563a8c406d3a1ff34b0/docs/decisions/0002-route53-domain.md) | [Domain registration and DNS](route53-domain.md) |
+| [ADR-0003](https://github.com/vixygrey/vixentec-site/blob/652ca2443520d02c9c971563a8c406d3a1ff34b0/docs/decisions/0003-mail-on-google-workspace.md) | [Mail](mail-on-google-workspace.md) |
+| [ADR-0004](https://github.com/vixygrey/vixentec-site/blob/652ca2443520d02c9c971563a8c406d3a1ff34b0/docs/decisions/0004-cdk-typescript.md) | [Infrastructure as code](cdk-typescript.md) |
+| [ADR-0005](https://github.com/vixygrey/vixentec-site/blob/652ca2443520d02c9c971563a8c406d3a1ff34b0/docs/decisions/0005-ci-cd-with-oidc.md) | [CI/CD](ci-cd-with-oidc.md) |
+| [ADR-0006](https://github.com/vixygrey/vixentec-site/blob/652ca2443520d02c9c971563a8c406d3a1ff34b0/docs/decisions/0006-access-logs.md) | [Access logs](access-logs.md) |
+| [ADR-0007](https://github.com/vixygrey/vixentec-site/blob/652ca2443520d02c9c971563a8c406d3a1ff34b0/docs/decisions/0007-headline-wording.md) | [Headline wording](headline-wording.md) |
+| [ADR-0008](https://github.com/vixygrey/vixentec-site/blob/652ca2443520d02c9c971563a8c406d3a1ff34b0/docs/decisions/0008-theme-on-the-site.md) | [Theme on the site](theme-on-the-site.md) |

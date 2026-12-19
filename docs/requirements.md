@@ -139,12 +139,12 @@ Blog, contact form, newsletter, analytics, comments, multiple pages beyond the 4
 
 Each decision is a record in [docs/decisions/](decisions/):
 
-- [ADR-0002](decisions/0002-route53-domain.md): vixentec.com moves from Namecheap to Route 53 Domains, with its hosted zone in Route 53
-- [ADR-0003](decisions/0003-mail-on-google-workspace.md): Mail stays on Google Workspace at launch, and a later move off Google stays outside the personal cloud
-- [ADR-0004](decisions/0004-cdk-typescript.md): The infrastructure is a CDK app written in TypeScript
-- [ADR-0005](decisions/0005-ci-cd-with-oidc.md): CI/CD from day one: GitHub Actions with OIDC checks every pull request and deploys every merge to main
-- [ADR-0006](decisions/0006-access-logs.md): CloudFront access logs are on, kept for 7 days, and used only to investigate problems
-- [ADR-0007](decisions/0007-headline-wording.md): The headline says "Blooded in healthcare IT", not "Old blood"
+- [Domain registration and DNS](decisions/route53-domain.md)
+- [Mail](decisions/mail-on-google-workspace.md)
+- [Infrastructure as code](decisions/cdk-typescript.md)
+- [CI/CD](decisions/ci-cd-with-oidc.md)
+- [Access logs](decisions/access-logs.md)
+- [Headline wording](decisions/headline-wording.md)
 
 ## Open questions
 
