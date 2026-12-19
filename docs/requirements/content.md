@@ -23,9 +23,9 @@ It says who Grey is, offers a hiring path and a VixenTec path, and shows selecte
   Check: manual review at 1280 and 390 px wide.
 - **CONTENT-4:** The hiring card MUST link to `/resume.pdf`, and the VixenTec card MUST link to the contact section.
   Check: `scripts/check-links.py` resolves both links, and review shows their targets.
-- **CONTENT-5:** The page MUST feature TrueNorth-MCP, Ruskey, the self-hosted cloud repository, and Compass, each with one sentence on what it shows and a link to GitHub.
+- **CONTENT-5:** The page MUST feature Malefica, Briarcrypt, Wychhollow, and Hexward, each with one sentence on what it shows and a link to GitHub.
   Check: review of the Selected work section, and the weekly external link check resolves each link.
-- **CONTENT-6:** Each project card's description MUST match the repository's current state, for example labelling Compass as design stage.
+- **CONTENT-6:** Each project card's description MUST match the repository's current state, for example labelling a project still in design as design stage.
   Check: review against each repository when the card or the repository changes.
 - **CONTENT-7:** No project card MAY name or link a hostname of the self-hosted server.
   Check: the privacy denylist job (`scripts/check-denylist.sh --all`).
