@@ -61,7 +61,7 @@ In build order. Each task names the requirements it satisfies. Check a box when 
 
 ## Phase 4 — Launch checks
 
-- [ ] **T4.1** First merge to `main` deploys through CI; site loads at https://vixentec.com. *(DELIVERY-1 to DELIVERY-8)*
+- [ ] **T4.1** First merge to `main` deploys through CI; site loads at <https://vixentec.com>. *(DELIVERY-1 to DELIVERY-8)*
 - [ ] **T4.2** www redirect returns 301 to apex. *(HOSTING-6)*
 - [ ] **T4.3** Direct S3 object URL returns 403. *(SECURITY-7 to SECURITY-8)*
 - [ ] **T4.4** Network panel shows only vixentec.com requests; no cookies set. *(PRIVACY-1 to PRIVACY-2, PRIVACY-3 to PRIVACY-4)*

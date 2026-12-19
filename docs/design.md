@@ -4,7 +4,7 @@ How vixentec.com is built. Requirement IDs, such as `CONTENT-1`, refer to the ar
 
 ## 1. Architecture
 
-```
+```text
 Browser
   │  HTTPS (TLS 1.2+, HSTS)
   ▼
@@ -28,7 +28,7 @@ No compute. The CloudFront Function is the only code that runs, and it runs at t
 
 ## 2. Repository layout
 
-```
+```text
 vixentec-site/
 ├── README.md
 ├── docs/             overview.md, design.md, tasks.md, requirements/, decisions/
@@ -54,9 +54,11 @@ vixentec-site/
 ## 3. The page
 
 ### 3.1 From canvas to production
+
 The approved design lives on the design canvas. Production is a hand port to plain HTML and CSS: the canvas markup uses an editor runtime that must not ship. The port keeps the canvas's structure and copy, and moves inline styles into the stylesheet (`css/site.v3.css`). The colours, type and hero art have since moved to the estate theme (§3.3), which supersedes the canvas on those points.
 
 ### 3.2 Structure
+
 One `index.html`, semantic landmarks, one `<h1>`:
 
 | Section | Element | Content |
@@ -69,6 +71,7 @@ One `index.html`, semantic landmarks, one `<h1>`:
 | Contact | `<footer id="contact">` | Email, GitHub, footer note |
 
 ### 3.3 Visual system
+
 Estate, the theme shared across vixygrey's repositories, from `theme/palette.json` in `vixygrey/hallow` ([BRAND.md](../.assets/BRAND.md)):
 
 | Token | Hex | Use |
@@ -93,16 +96,18 @@ Type: Liberation Serif (headline, section titles, card titles, brand; regular an
 Hero art: `img/hero.svg`, a full moon behind a blossoming branch, drawn in the estate colours. It is decorative, so it is a CSS background and carries no text.
 
 ### 3.4 Responsive behaviour
+
 Content max width 1120 px. Card rows use flex-wrap with sensible minimum widths so they stack at phone width. Headline uses `clamp(40px, 6vw, 68px)`. No `100vh` traps, no horizontal scroll at 390 px.
 
 ### 3.5 Head metadata
+
 `<title>`, meta description, canonical URL, Open Graph title/description/url/image (a static 1200×630 PNG in the palette), `theme-color #14060b`, and an SVG favicon of the sakura mark. (QUALITY-5)
 
 ## 4. Security headers
 
 Attached by a CloudFront response headers policy, so they apply to every object including the PDF (SECURITY-4 to SECURITY-6):
 
-```
+```text
 Content-Security-Policy: default-src 'none'; style-src 'self'; font-src 'self'; img-src 'self'; base-uri 'none'; form-action 'none'; frame-ancestors 'none'
 Strict-Transport-Security: max-age=31536000; includeSubDomains
 X-Content-Type-Options: nosniff
@@ -140,6 +145,7 @@ Expected cost: Route 53 hosted zone $0.50/month, .com registration about $15/yea
 ## 6. Domain, email and the server boundary
 
 ### 6.1 Email
+
 VixenTec mail stays on Google Workspace (Gmail). The vixentec.com zone holds only Google's mail records, so nothing in it points at the self-hosted server. (HOSTING-5)
 
 Records to carry over from Namecheap exactly as they are today:
@@ -156,6 +162,7 @@ Records to carry over from Namecheap exactly as they are today:
 The mail records live in the CDK stack alongside the site records, so the whole zone is in code.
 
 ### 6.2 Moving the domain from Namecheap to Route 53
+
 Order matters: move DNS first, then the registration, so mail never stops.
 
 1. **Snapshot** every record in Namecheap's Advanced DNS (export or screenshot). List every subdomain and drop any HTTP-only one (§4, HSTS and subdomains).
@@ -168,6 +175,7 @@ Order matters: move DNS first, then the registration, so mail never stops.
 8. **After it completes:** enable privacy protection, auto-renew and transfer lock in Route 53; add DNSSEC later (T5.3).
 
 ### 6.3 Later: leaving Google Workspace
+
 Grey plans to move off Google Workspace eventually. VixenTec stays separate from the personal cloud, so VixenTec mail will not run on the personal server. Two paths:
 
 | Option | Fits when | Trade-off |
@@ -185,7 +193,7 @@ The ACM certificate validates by DNS against the Route 53 zone, so the site can 
 
 GitHub Actions, three workflows. (DELIVERY-1 to DELIVERY-8)
 
-```
+```text
 pull request ──► check.yml:  gitleaks (full history) → privacy denylist → pre-commit hooks
                              → site checks (Prettier, html-validate, stylelint) → local links and assets
                              → markup the CSP allows
@@ -197,12 +205,14 @@ merge to main ─► deploy.yml: same checks → assume role via OIDC → cdk de
 ```
 
 **AWS side (in the VixenTec account, defined in CDK):**
+
 - `iam.OpenIdConnectProvider` for `token.actions.githubusercontent.com`.
 - A `GitHubDeployRole` whose trust policy accepts only the subject `repo:vixygrey/vixentec-site:environment:production` with audience `sts.amazonaws.com`. When a job runs in a GitHub environment, the token's `sub` names the environment, not the branch, so a `ref:refs/heads/main` condition would never match the deploy job. The branch limit comes from the environment's deployment rule, which allows only `main` (below). Together they mean only `main` can get credentials.
 - The role may only assume the CDK bootstrap roles (`cdk-hnb659fds-*`) in this account and region. CDK's own roles do the actual deployment, so the GitHub role itself holds almost no permissions.
 - The OIDC provider and deploy role live in a small separate stack, `VixentecCiCd`, deployed once by hand from Grey's terminal. Everything after that ships through CI.
 
 **GitHub side:**
+
 - A `production` environment whose deployment branch rule allows only `main` (selected branches, not "all branches"), holding the role ARN as a variable (not a secret, and not a key).
 - Branch protection on `main`: pull request required, every `check.yml` job must pass.
 - A `PRIVACY_DENYLIST` repository secret holds the self-hosted server's hostnames, domains and IPs, one per line. Until the secret exists (the server's domain hasn't been bought yet) and on pull requests from forks, which get no secrets, the job skips with a warning annotation on every run. Once set, it enforces.
@@ -212,6 +222,7 @@ merge to main ─► deploy.yml: same checks → assume role via OIDC → cdk de
 **Day-to-day:** edit `site/` (or swap `resume.pdf`), open a pull request, merge. That works from GitHub on the iPad or phone too, with no AWS credentials needed on any device.
 
 **Public repository.** The repo is public, which works with this pipeline unchanged. GitHub OIDC, environments and deployment branch rules are all available to public repos at no cost. What follows from it:
+
 - Workflow logs are public. Never echo secrets, environment variables or AWS identifiers; the denylist check prints only file and line, never the matched term.
 - Pull requests from forks run `check.yml` with read-only tokens and no secrets. They cannot assume the deploy role: the role trusts only the `production` environment, which only `main` can use. `pull_request_target` is never used.
 - Repository setting: require approval before running workflows for all outside contributors.
