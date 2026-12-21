@@ -245,6 +245,7 @@ scripts/check-links.py                       # every local link and asset in sit
 scripts/check-markup.py                      # nothing the CSP blocks, and one stylesheet version
 scripts/check-links.py --external            # every external link answers without a redirect (needs the network)
 scripts/check-security-txt.py                # security.txt follows RFC 9116 and isn't about to expire
+hedgewitch tend                              # decision records and requirement areas, with the Hedgewitch release check.yml pins
 ```
 
 Run them before every pull request; `check.yml` runs the same checks on every pull request, every push to `main`, and every Monday (design §7):
@@ -256,6 +257,7 @@ Run them before every pull request; `check.yml` runs the same checks on every pu
 - **Markup:** `scripts/check-markup.py` fails on anything in `site/`'s HTML or SVG that the CSP would block: a `<script>` or `<style>` element, an `on…=` event handler, a `style=` attribute, or a `javascript:` URL. It also fails unless every page links exactly one stylesheet, the same `/css/site.vN.css`.
 - **External links:** `external-links.yml` runs `scripts/check-links.py --external` every Monday and by hand. It requests every external link without following redirects, since a redirect usually means the page moved, and opens an issue titled "External links are broken or redirected" (or comments on the open one) when any fails, closing it once every link resolves. GitHub turns off a public repository's scheduled workflows after 60 days without activity; turn the schedule back on in the Actions tab if that happens.
 - **security.txt:** `scripts/check-security-txt.py` checks `site/.well-known/security.txt` against RFC 9116, and fails when `Expires` is less than 30 days or more than a year away. `check.yml` also runs every Monday, so it fails before the file expires even when nothing changes. GitHub turns off a public repository's scheduled workflows after 60 days without activity; turn the schedule back on in the Actions tab if that happens.
+- **Decision records and requirement areas:** `hedgewitch tend` checks them against Muniment's formats, with the Hedgewitch release `check.yml` pins (Muniment's [ci](https://github.com/vixygrey/muniment/blob/main/docs/decisions/ci.md)); on pull requests it also checks the change against `main`.
 - **Infra** (added with `infra/`, T3.3): `npm ci`, `tsc`, Jest CDK assertion tests, `cdk synth`, HTML validation and a link check.
 
 Workflows stay clean under `actionlint` and shell scripts under `shellcheck`; both run as pre-commit hooks, so the `pre-commit hooks` job enforces them.
