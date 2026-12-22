@@ -1,6 +1,5 @@
 ---
 status: accepted
-date: 2026-12-14
 area: hosting
 scope: repo
 ---
@@ -28,5 +27,5 @@ A domain registered or transferred in the last 60 days can't move yet.
 
 ## History
 
-- 2026-12-14: decided as ADR-0002; [its last text](https://github.com/vixygrey/vixentec-site/blob/652ca2443520d02c9c971563a8c406d3a1ff34b0/docs/decisions/0002-route53-domain.md).
+- 2026-12-14: first recorded, from [ADR-0002](https://github.com/vixygrey/vixentec-site/blob/652ca2443520d02c9c971563a8c406d3a1ff34b0/docs/decisions/0002-route53-domain.md) (#36).
 - 2026-12-19: moved from ADR-0002 to this topic file.

@@ -7,7 +7,8 @@ People should start with the [README](README.md), [CONTRIBUTING.md](CONTRIBUTING
 
 The source and infrastructure for [vixentec.com](https://vixentec.com): a single static page for Grey and VixenTec LLC, with its web and PDF résumé, hosted on S3 and CloudFront in a VixenTec-only AWS account.
 
-**Current status: Phase 1 done, Phase 2 under way, nothing deployed.**
+**Current status: early development.**
+Phase 1 is done, Phase 2 is under way, and nothing is deployed.
 The page and the résumé are in `site/`; the AWS infrastructure in `infra/` comes in Phase 3 ([docs/tasks.md](docs/tasks.md)).
 
 ## Read before you change anything

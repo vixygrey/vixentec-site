@@ -49,3 +49,7 @@ The site is served only over HTTPS, with strict headers, from an origin no one c
 ## Related decisions
 
 - [Domain registration and DNS](../decisions/route53-domain.md)
+
+## History
+
+- 2026-12-18: first recorded (#66).

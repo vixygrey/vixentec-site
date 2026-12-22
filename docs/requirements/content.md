@@ -55,3 +55,7 @@ It says who Grey is, offers a hiring path and a VixenTec path, and shows selecte
 
 - [Headline wording](../decisions/headline-wording.md)
 - [Theme on the site](../decisions/theme-on-the-site.md)
+
+## History
+
+- 2026-12-18: first recorded (#66).

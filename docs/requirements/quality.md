@@ -32,3 +32,7 @@ The page is accessible, fast, and previews cleanly when its link is shared.
 ## Related decisions
 
 - [Theme on the site](../decisions/theme-on-the-site.md)
+
+## History
+
+- 2026-12-18: first recorded (#66).
