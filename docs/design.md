@@ -1,3 +1,9 @@
+---
+status: partly-built
+decisions: [access-logs, cdk-typescript, ci-cd-with-oidc, headline-wording, mail-on-google-workspace, route53-domain, theme-on-the-site]
+areas: [content, delivery, hosting, privacy, quality, resume, security]
+---
+
 # Design
 
 How vixentec.com is built. Requirement IDs, such as `CONTENT-1`, refer to the areas in [`requirements/`](requirements/README.md).
