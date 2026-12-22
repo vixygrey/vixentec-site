@@ -25,15 +25,15 @@ It says who Grey is, offers a hiring path and a VixenTec path, and shows selecte
   Check: `scripts/check-links.py` resolves both links, and review shows their targets.
 - **CONTENT-5:** The page MUST feature Malefica, Briarcrypt, Wychhollow, and Hexward, each with one sentence on what it shows and a link to GitHub.
   Check: review of the Selected work section, and the weekly external link check resolves each link.
-- **CONTENT-6:** Each project card's description MUST match the repository's current state, for example labelling a project still in design as design stage.
+- **CONTENT-6:** The description on each project card MUST match the repository's current state, for example labelling a project still in design as design stage.
   Check: review against each repository when the card or the repository changes.
-- **CONTENT-7:** No project card MAY name or link a hostname of the self-hosted server.
+- **CONTENT-7:** The project cards MUST NOT name or link a hostname of the self-hosted server.
   Check: the privacy denylist job (`scripts/check-denylist.sh --all`).
 - **CONTENT-8:** The page MUST list VixenTec's services for healthcare and other regulated industries (Fractional CIO/CTO, Platform modernization, Moving to AWS, and AI transformation), with a callout that Grey takes adjacent work.
   Check: review of the Services section.
 - **CONTENT-9:** The page MUST summarize VixenTec LLC (2026 to now) and US Monitoring (2015 to 2026, ending as CIO).
   Check: review of the Experience section.
-- **CONTENT-10:** Every figure on the page MUST also appear on Grey's résumé.
+- **CONTENT-10:** The figures on the page MUST each also appear on Grey's résumé.
   Check: review against `site/resume.html` when either changes.
 - **CONTENT-11:** The copy MUST describe AWS as recent work, never as long-standing expertise.
   Check: review of copy changes against the copy-integrity rules in AGENTS.md.
@@ -41,9 +41,9 @@ It says who Grey is, offers a hiring path and a VixenTec path, and shows selecte
   Check: review of copy changes against the copy-integrity rules in AGENTS.md.
 - **CONTENT-13:** The page MUST NOT carry invented metrics, testimonials, or client logos.
   Check: review of copy changes against the copy-integrity rules in AGENTS.md.
-- **CONTENT-14:** Experience copy MUST stick to roles, scope, and dates.
+- **CONTENT-14:** The experience copy MUST stick to roles, scope, and dates.
   Check: review of copy changes against the copy-integrity rules in AGENTS.md.
-- **CONTENT-15:** Contact MUST be by email at a vixentec.com address, plus GitHub, with no LinkedIn, social links, or contact form.
+- **CONTENT-15:** The page MUST offer contact by email at a vixentec.com address and by GitHub, with no LinkedIn, social links, or contact form.
   Check: review of the Contact section, and `scripts/check-markup.py` refuses any script a form would need.
 
 ## Non-goals
@@ -59,3 +59,4 @@ It says who Grey is, offers a hiring path and a VixenTec path, and shows selecte
 ## History
 
 - 2026-12-18: first recorded (#66).
+- 2026-12-22: CONTENT-6, CONTENT-7, CONTENT-10, CONTENT-14, and CONTENT-15 open in the EARS form, because Muniment's requirement-areas asks for it (#80); [the old text](https://github.com/vixygrey/vixentec-site/blob/68fa3c92a74a755833d5b25e02c6887cb50874ff/docs/requirements/content.md).

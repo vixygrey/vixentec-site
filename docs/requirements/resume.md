@@ -19,7 +19,7 @@ It must not publish more about Grey than a hiring manager needs.
   Check: `scripts/check-links.py` resolves both files from the page.
 - **RESUME-2:** The PDF MUST NOT contain a phone number or street address.
   Check: review of the PDF's text before it is committed.
-- **RESUME-3:** The PDF's document metadata (author, edit history, and file paths) MUST be stripped.
+- **RESUME-3:** The résumé PDF MUST carry no document metadata: no author, edit history, or file paths.
   Check: `exiftool site/resume.pdf` shows no such metadata before it is committed.
 - **RESUME-4:** The résumé MUST be reviewed against the content area's honest-framing requirements, and MUST name past ventures only where they are approved for publication.
   Check: review before each change to the résumé merges.
@@ -35,3 +35,4 @@ It must not publish more about Grey than a hiring manager needs.
 ## History
 
 - 2026-12-18: first recorded (#66).
+- 2026-12-22: RESUME-3 opens in the EARS form, because Muniment's requirement-areas asks for it (#80); [the old text](https://github.com/vixygrey/vixentec-site/blob/68fa3c92a74a755833d5b25e02c6887cb50874ff/docs/requirements/resume.md).
