@@ -1,6 +1,5 @@
 ---
 status: accepted
-date: 2026-12-14
 area: privacy
 scope: repo
 ---
@@ -30,5 +29,5 @@ The bucket costs a little to keep.
 
 ## History
 
-- 2026-12-14: decided as ADR-0006; [its last text](https://github.com/vixygrey/vixentec-site/blob/652ca2443520d02c9c971563a8c406d3a1ff34b0/docs/decisions/0006-access-logs.md).
+- 2026-12-14: first recorded, from [ADR-0006](https://github.com/vixygrey/vixentec-site/blob/652ca2443520d02c9c971563a8c406d3a1ff34b0/docs/decisions/0006-access-logs.md) (#36).
 - 2026-12-19: moved from ADR-0006 to this topic file.

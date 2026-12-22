@@ -31,3 +31,7 @@ It must not publish more about Grey than a hiring manager needs.
 ## Related decisions
 
 - [Theme on the site](../decisions/theme-on-the-site.md)
+
+## History
+
+- 2026-12-18: first recorded (#66).

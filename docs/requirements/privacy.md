@@ -36,3 +36,7 @@ Visitors are not tracked, their requests go only to vixentec.com, and what the l
 ## Related decisions
 
 - [Access logs](../decisions/access-logs.md)
+
+## History
+
+- 2026-12-18: first recorded (#66).

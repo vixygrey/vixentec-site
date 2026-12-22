@@ -1,6 +1,5 @@
 ---
 status: accepted
-date: 2026-12-14
 area: delivery
 scope: repo
 ---
@@ -28,5 +27,5 @@ Nothing deploys from a laptop except the one-time `VixentecCiCd` stack.
 
 ## History
 
-- 2026-12-14: decided as ADR-0005; [its last text](https://github.com/vixygrey/vixentec-site/blob/652ca2443520d02c9c971563a8c406d3a1ff34b0/docs/decisions/0005-ci-cd-with-oidc.md).
+- 2026-12-14: first recorded, from [ADR-0005](https://github.com/vixygrey/vixentec-site/blob/652ca2443520d02c9c971563a8c406d3a1ff34b0/docs/decisions/0005-ci-cd-with-oidc.md) (#36).
 - 2026-12-19: moved from ADR-0005 to this topic file.

@@ -1,6 +1,5 @@
 ---
 status: accepted
-date: 2026-12-14
 area: content
 scope: repo
 ---
@@ -26,5 +25,5 @@ The headline keeps the estate's theme while making a claim the page can back up.
 
 ## History
 
-- 2026-12-14: decided as ADR-0007; [its last text](https://github.com/vixygrey/vixentec-site/blob/652ca2443520d02c9c971563a8c406d3a1ff34b0/docs/decisions/0007-headline-wording.md).
+- 2026-12-14: first recorded, from [ADR-0007](https://github.com/vixygrey/vixentec-site/blob/652ca2443520d02c9c971563a8c406d3a1ff34b0/docs/decisions/0007-headline-wording.md) (#36).
 - 2026-12-19: moved from ADR-0007 to this topic file.

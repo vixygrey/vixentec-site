@@ -38,3 +38,7 @@ Every change is checked on its pull request and deployed by its merge, with no l
 ## Related decisions
 
 - [CI/CD](../decisions/ci-cd-with-oidc.md)
+
+## History
+
+- 2026-12-18: first recorded (#66).

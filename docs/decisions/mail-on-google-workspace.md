@@ -1,6 +1,5 @@
 ---
 status: accepted
-date: 2026-12-14
 area: hosting
 scope: repo
 ---
@@ -29,5 +28,5 @@ Leaving Google later follows the cut-over steps in design §6.3.
 
 ## History
 
-- 2026-12-14: decided as ADR-0003; [its last text](https://github.com/vixygrey/vixentec-site/blob/652ca2443520d02c9c971563a8c406d3a1ff34b0/docs/decisions/0003-mail-on-google-workspace.md).
+- 2026-12-14: first recorded, from [ADR-0003](https://github.com/vixygrey/vixentec-site/blob/652ca2443520d02c9c971563a8c406d3a1ff34b0/docs/decisions/0003-mail-on-google-workspace.md) (#36).
 - 2026-12-19: moved from ADR-0003 to this topic file.

@@ -49,3 +49,7 @@ The site is static, hosted on AWS with CDK, kept apart from Grey's self-hosted s
 - [Domain registration and DNS](../decisions/route53-domain.md)
 - [Mail](../decisions/mail-on-google-workspace.md)
 - [Infrastructure as code](../decisions/cdk-typescript.md)
+
+## History
+
+- 2026-12-18: first recorded (#66).
