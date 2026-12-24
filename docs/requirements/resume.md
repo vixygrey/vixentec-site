@@ -17,12 +17,15 @@ It must not publish more about Grey than a hiring manager needs.
 
 - **RESUME-1:** The site MUST serve a web edition of the résumé at `/resume.html` and a PDF at `/resume.pdf`.
   Check: `scripts/check-links.py` resolves both files from the page.
-- **RESUME-2:** The PDF MUST NOT contain a phone number or street address.
-  Check: review of the PDF's text before it is committed.
-- **RESUME-3:** The résumé PDF MUST carry no document metadata: no author, edit history, or file paths.
-  Check: `exiftool site/resume.pdf` shows no such metadata before it is committed.
-- **RESUME-4:** The résumé MUST be reviewed against the content area's honest-framing requirements, and MUST name past ventures only where they are approved for publication.
+- **RESUME-2:** The PDF and `site/resume.html` MUST NOT contain a phone number or street address.
+  Check: review of both before a change to either is committed.
+- **RESUME-3:** The résumé PDF's metadata MUST NOT name an author, hold an edit history (XMP history), or hold a file path.
+  Example: the Author and XMP `dc:creator` fields are forbidden; the Producer and Creator tool names are allowed.
+  Check: `exiftool site/resume.pdf` shows none of these before it is committed.
+- **RESUME-4:** The résumé's copy MUST meet CONTENT-11 to CONTENT-14 and CONTENT-18, as the page's copy does.
   Check: review before each change to the résumé merges.
+- **RESUME-5:** The résumé MUST name a past venture only if the pull request that adds it records Grey's approval to publish it.
+  Check: review of that pull request.
 
 ## Non-goals
 
@@ -36,3 +39,4 @@ It must not publish more about Grey than a hiring manager needs.
 
 - 2026-12-18: first recorded (#66).
 - 2026-12-22: RESUME-3 opens in the EARS form, because Muniment's requirement-areas asks for it (#80); [the old text](https://github.com/vixygrey/vixentec-site/blob/68fa3c92a74a755833d5b25e02c6887cb50874ff/docs/requirements/resume.md).
+- 2026-12-24: RESUME-4 splits off RESUME-5; RESUME-2 to RESUME-5 name what they cover, because each requirement should hold one testable behaviour (#81); [the old text](https://github.com/vixygrey/vixentec-site/blob/e9518e558d7e80b6f0a1b8586871f0dc99a73ed2/docs/requirements/resume.md).

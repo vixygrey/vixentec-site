@@ -67,9 +67,9 @@ The palette, the tokens, and the voice are in [.assets/BRAND.md](.assets/BRAND.m
 
 This repository is **public**. Nothing committed to Git, written in a commit message or put in a pull request may compromise VixenTec's AWS account, Grey's privacy, or the separate self-hosted cloud:
 
-- **Zero secrets or keys.** Never commit AWS access keys, tokens, DKIM private material, auth/EPP codes or any credential. GitHub Actions authenticates through OIDC; no long-lived AWS keys exist anywhere, GitHub secrets included (DELIVERY-3).
+- **Zero secrets or keys.** Never commit AWS access keys, tokens, DKIM private material, auth/EPP codes or any credential. GitHub Actions authenticates through OIDC; no long-lived AWS keys exist anywhere, GitHub secrets included (DELIVERY-3, DELIVERY-11).
 - **Zero account-identifying data.** Never commit real AWS account IDs, Route 53 hosted zone IDs, role ARNs, distribution IDs or bucket names. Account-specific values come from the deploy environment (the role ARN is a GitHub `production` environment variable) or are resolved at synth/deploy time. Examples, docs and tests use placeholders such as `123456789012`, `Z00000000000000000000` and `E0000000000000`.
-- **The server boundary is absolute (HOSTING-3 to HOSTING-5).** Never name, link or reference the self-hosted server's hostnames, IPs or domains anywhere in this repo: page copy, DNS records, docs, tests, commits or PRs. No record in the vixentec.com zone may point at the personal cloud. The two share no hosts, accounts or credentials.
+- **The server boundary is absolute (HOSTING-3 to HOSTING-5, HOSTING-13).** Never name, link or reference the self-hosted server's hostnames, IPs or domains anywhere in this repo: page copy, DNS records, docs, tests, commits or PRs. No record in the vixentec.com zone may point at the personal cloud. The two share no hosts, accounts or credentials.
 - **Personal data.** The only contact details that may appear are the public ones on the page: the vixentec.com address in its contact section, and `github.com/vixygrey`. The page writes that address as HTML character references, so it is never written in plain text anywhere else in the repository, other than inside `resume.pdf` and in `site/.well-known/security.txt`, which must give a real address. Never commit a phone number, street address or personal email address, including inside `resume.pdf` or its metadata (RESUME-1 to RESUME-4).
 - **The server denylist.** The server's hostnames live only in the local `.git/info/privacy-denylist` and the `PRIVACY_DENYLIST` repository secret. Never write them into a tracked file, a test fixture, a commit message or a log, not even to test the check.
 - **Public logs.** Workflow logs are public. Never echo secrets, environment variables or AWS identifiers in a workflow. Never use `pull_request_target`. The budget alert address comes from the `BUDGET_ALERT_EMAIL` environment variable, never the repo.
@@ -95,7 +95,7 @@ Plain HTML and CSS: no client-side JavaScript, no framework, no build step for `
 
 ## Copy integrity
 
-Every word on the page is something Grey can defend in an interview (CONTENT-11 to CONTENT-14):
+Every word on the page is something Grey can defend in an interview (CONTENT-11 to CONTENT-14, CONTENT-18):
 
 - AWS is recent work, never long-standing expertise.
 - No unexplained acronyms, invented metrics, testimonials or client logos.
