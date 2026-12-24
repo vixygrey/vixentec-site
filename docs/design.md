@@ -111,7 +111,7 @@ Content max width 1120 px. Card rows use flex-wrap with sensible minimum widths 
 
 ## 4. Security headers
 
-Attached by a CloudFront response headers policy, so they apply to every object including the PDF (SECURITY-4 to SECURITY-6):
+Attached by a CloudFront response headers policy, so they apply to every object including the PDF (SECURITY-4 to SECURITY-6, SECURITY-15 to SECURITY-16):
 
 ```text
 Content-Security-Policy: default-src 'none'; style-src 'self'; font-src 'self'; img-src 'self'; base-uri 'none'; form-action 'none'; frame-ancestors 'none'
@@ -161,7 +161,7 @@ Records to carry over from Namecheap exactly as they are today:
 | MX | Google Workspace MX (`smtp.google.com`, or the older five `aspmx` hosts if that's what's set) |
 | TXT (apex) | SPF: `v=spf1 include:_spf.google.com ~all` |
 | TXT `google._domainkey` | DKIM public key from the Workspace admin console |
-| TXT `_dmarc` | DMARC, starting at `p=none` with reports, then `p=quarantine` (SECURITY-9 to SECURITY-11) |
+| TXT `_dmarc` | DMARC, starting at `p=none` with reports, then `p=quarantine` (SECURITY-9 to SECURITY-11, SECURITY-17). The report address comes from a `production` environment variable, as the budget's does, never from the repo (DELIVERY-7) |
 | TXT (apex) | `google-site-verification=…` and any other verification strings |
 | Anything else | Every other record in Namecheap's Advanced DNS (CNAMEs for Workspace, etc.) |
 
@@ -197,7 +197,7 @@ The ACM certificate validates by DNS against the Route 53 zone, so the site can 
 
 ## 7. Deployment (CI/CD)
 
-GitHub Actions, three workflows. (DELIVERY-1 to DELIVERY-8)
+GitHub Actions, three workflows. (DELIVERY-1 to DELIVERY-15)
 
 ```text
 pull request ──► check.yml:  gitleaks (full history) → privacy denylist → pre-commit hooks
@@ -243,15 +243,15 @@ merge to main ─► deploy.yml: same checks → assume role via OIDC → cdk de
 
 | Check | Tool | Requirement |
 |---|---|---|
-| CDK assertions: bucket private, OAC set, TLS policy, headers policy attached, log bucket expiry 7 days, deploy role trust limited to the `production` environment subject | `infra/test` (Jest), run in CI | SECURITY-1 to SECURITY-3, S2, S3, P3, H4 |
+| CDK assertions: bucket private, OAC set, TLS policy, headers policy attached, log bucket expiry 7 days, deploy role trust limited to the `production` environment subject | `infra/test` (Jest), run in CI | SECURITY-1, SECURITY-4, SECURITY-7, SECURITY-14 to SECURITY-16, PRIVACY-5 to PRIVACY-6, DELIVERY-4, DELIVERY-13 |
 | Only same-origin requests | Browser network panel | PRIVACY-3 to PRIVACY-4 |
-| Headers grade | securityheaders.com | SECURITY-4 to SECURITY-6 |
+| Headers grade | securityheaders.com | SECURITY-4 to SECURITY-6, SECURITY-15 to SECURITY-16 |
 | Direct S3 request is 403 | `curl` the bucket endpoint | SECURITY-7 to SECURITY-8 |
 | www redirect | `curl -I https://www.vixentec.com/` | HOSTING-6 |
-| Accessibility and performance | Lighthouse mobile, axe | QUALITY-1 to QUALITY-2, Q2 |
+| Accessibility and performance | Lighthouse mobile, axe | QUALITY-1 to QUALITY-4 |
 | PDF metadata clean | `exiftool resume.pdf` | RESUME-1 to RESUME-4 |
 | No markup the CSP blocks, and one stylesheet version on every page | `scripts/check-markup.py` (hook and CI) | SECURITY-4 to SECURITY-6 |
-| Every external link answers 2xx without a redirect | `scripts/check-links.py --external` (weekly, `external-links.yml`) | DELIVERY-8 |
-| Every local link, asset and `#fragment` in `site/` resolves | `scripts/check-links.py` (hook and CI) | DELIVERY-1 to DELIVERY-8 |
+| Every external link answers 2xx without a redirect | `scripts/check-links.py --external` (weekly, `external-links.yml`) | DELIVERY-8, DELIVERY-14 to DELIVERY-15 |
+| Every local link, asset and `#fragment` in `site/` resolves | `scripts/check-links.py` (hook and CI) | DELIVERY-1 |
 | `security.txt` follows RFC 9116 and expires between 30 days and a year from now | `scripts/check-security-txt.py` (hook, CI and weekly) | SECURITY-12 to SECURITY-13 |
-| No secrets, AWS identifiers or server hostnames in the repo | `gitleaks`, privacy denylist (hooks and CI) | HOSTING-3 to HOSTING-5, DELIVERY-1 to DELIVERY-8 |
+| No secrets, AWS identifiers or server hostnames in the repo | `gitleaks`, privacy denylist (hooks and CI) | HOSTING-3 to HOSTING-5, DELIVERY-1, DELIVERY-7 |
