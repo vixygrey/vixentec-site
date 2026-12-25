@@ -12,6 +12,7 @@ Requirements for page content on vixentec.com, in the format Muniment's [require
 
 The page is the professional link for job applications and the front door for VixenTec's consulting work.
 It says who Grey is, offers a hiring path and a VixenTec path, and shows selected work, services, and experience, in copy Grey can defend in an interview.
+The rules for that copy are in [copy-integrity](copy-integrity.md).
 
 ## Requirements
 
@@ -35,26 +36,12 @@ It says who Grey is, offers a hiring path and a VixenTec path, and shows selecte
   Check: review of the Services section.
 - **CONTENT-9:** The page MUST summarize VixenTec LLC (2026 to now) and US Monitoring (2015 to 2026, ending as CIO).
   Check: review of the Experience section.
-- **CONTENT-10:** The page's visible text MUST NOT hold a number, in digits or words and years included, that `site/resume.html` lacks.
-  Check: review against `site/resume.html` when either changes.
-- **CONTENT-11:** The copy MUST describe AWS as recent work, never as long-standing expertise.
-  Example: "Moving to AWS" and "fresh blooms in Rust and AWS" pass; "years of AWS experience" and "AWS expert" fail.
-  Check: review of copy changes against CONTENT-11 to CONTENT-14 and CONTENT-18.
-- **CONTENT-12:** The copy MUST spell out or explain each acronym, such as IONM or EEG, in the sentence where it first appears in each document, except those CONTENT-18 lists.
-  Check: review of copy changes against CONTENT-11 to CONTENT-14 and CONTENT-18.
-- **CONTENT-13:** The page MUST NOT carry testimonials, client logos, or invented metrics.
-  Check: review of copy changes against CONTENT-11 to CONTENT-14 and CONTENT-18.
-- **CONTENT-14:** The Experience section MUST state only roles, scope, and dates.
-  Example: "CIO, responsible for IT and compliance, 2015 to 2026" passes; "cut costs by a third" fails.
-  Check: review of copy changes against CONTENT-11 to CONTENT-14 and CONTENT-18.
 - **CONTENT-15:** The contact section MUST offer a `mailto:` link to a vixentec.com address and a link to `https://github.com/vixygrey`.
   Check: review of the Contact section.
 - **CONTENT-16:** While the viewport is 1280×720 or 390×844, the page MUST show Grey's name, the VixenTec name, and the headline wholly inside the viewport before any scrolling.
   Check: manual review at both viewport sizes before a change to the hero merges.
 - **CONTENT-17:** The two path cards MUST sit side by side at 1280 px wide, and stack at 390 px wide; widths between are unconstrained.
   Check: manual review at 1280 and 390 px wide.
-- **CONTENT-18:** The copy MAY leave ADR, AI, AWS, CDK, CIO, CTO, DNS, HIPAA, HTML, IT, KPI, LLC, MCP, PDF, S3, and SOC unexpanded, because their readers know them.
-  Check: review of copy changes against CONTENT-11 to CONTENT-14 and CONTENT-18.
 - **CONTENT-19:** The page MUST NOT link LinkedIn or a social site other than GitHub, or carry a contact form.
   Example: X, Mastodon, Bluesky, Facebook, Instagram, YouTube, and Threads are social sites.
   Check: review of the page for a `<form>` element or a social link.
@@ -74,3 +61,10 @@ It says who Grey is, offers a hiring path and a VixenTec path, and shows selecte
 - 2026-12-18: first recorded (#66).
 - 2026-12-22: CONTENT-6, CONTENT-7, CONTENT-10, CONTENT-14, and CONTENT-15 open in the EARS form, because Muniment's requirement-areas asks for it (#80); [the old text](https://github.com/vixygrey/vixentec-site/blob/68fa3c92a74a755833d5b25e02c6887cb50874ff/docs/requirements/content.md).
 - 2026-12-24: CONTENT-1 splits off CONTENT-16, CONTENT-3 splits off CONTENT-17, CONTENT-12 splits off CONTENT-18, and CONTENT-15 splits off CONTENT-19; CONTENT-1, CONTENT-3 to CONTENT-8, CONTENT-10 to CONTENT-14, and CONTENT-18 name their values, terms, or examples, and their Checks name what they check, because each requirement should hold one testable behaviour (#81); [the old text](https://github.com/vixygrey/vixentec-site/blob/e9518e558d7e80b6f0a1b8586871f0dc99a73ed2/docs/requirements/content.md).
+- 2026-12-25: retired CONTENT-10, now COPY-1, because the copy-integrity requirements split into [copy-integrity](copy-integrity.md) (#85); [the old text](https://github.com/vixygrey/vixentec-site/blob/379e14bb480a2aa035efea78b514eb2ead6b4723/docs/requirements/content.md).
+- 2026-12-25: retired CONTENT-11, now COPY-2, because the copy-integrity requirements split into [copy-integrity](copy-integrity.md) (#85); [the old text](https://github.com/vixygrey/vixentec-site/blob/379e14bb480a2aa035efea78b514eb2ead6b4723/docs/requirements/content.md).
+- 2026-12-25: retired CONTENT-12, now COPY-3, because the copy-integrity requirements split into [copy-integrity](copy-integrity.md) (#85); [the old text](https://github.com/vixygrey/vixentec-site/blob/379e14bb480a2aa035efea78b514eb2ead6b4723/docs/requirements/content.md).
+- 2026-12-25: retired CONTENT-13, now COPY-4, because the copy-integrity requirements split into [copy-integrity](copy-integrity.md) (#85); [the old text](https://github.com/vixygrey/vixentec-site/blob/379e14bb480a2aa035efea78b514eb2ead6b4723/docs/requirements/content.md).
+- 2026-12-25: retired CONTENT-14, now COPY-5, because the copy-integrity requirements split into [copy-integrity](copy-integrity.md) (#85); [the old text](https://github.com/vixygrey/vixentec-site/blob/379e14bb480a2aa035efea78b514eb2ead6b4723/docs/requirements/content.md).
+- 2026-12-25: retired CONTENT-18, now COPY-6, because the copy-integrity requirements split into [copy-integrity](copy-integrity.md) (#85); [the old text](https://github.com/vixygrey/vixentec-site/blob/379e14bb480a2aa035efea78b514eb2ead6b4723/docs/requirements/content.md).
+- 2026-12-25: the Purpose points to [copy-integrity](copy-integrity.md) for the copy rules (#85); [the old text](https://github.com/vixygrey/vixentec-site/blob/379e14bb480a2aa035efea78b514eb2ead6b4723/docs/requirements/content.md).

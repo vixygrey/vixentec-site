@@ -8,10 +8,12 @@ The site has no test runner outside the CDK assertion tests in `infra/`, so ever
 
 | Area | Prefix | Requirements | Decisions |
 | :--- | :--- | ---: | :--- |
-| [Page content](content.md) | `CONTENT` | 19 | [headline-wording](../decisions/headline-wording.md), [theme-on-the-site](../decisions/theme-on-the-site.md) |
+| [Page content](content.md) | `CONTENT` | 13 | [headline-wording](../decisions/headline-wording.md), [theme-on-the-site](../decisions/theme-on-the-site.md) |
+| [Copy integrity](copy-integrity.md) | `COPY` | 6 | [headline-wording](../decisions/headline-wording.md) |
 | [Résumé](resume.md) | `RESUME` | 5 | [theme-on-the-site](../decisions/theme-on-the-site.md) |
 | [Privacy](privacy.md) | `PRIVACY` | 7 | [access-logs](../decisions/access-logs.md) |
-| [Security](security.md) | `SECURITY` | 17 | [route53-domain](../decisions/route53-domain.md) |
+| [Security](security.md) | `SECURITY` | 12 | [route53-domain](../decisions/route53-domain.md) |
+| [DNS and mail](dns.md) | `DNS` | 5 | [route53-domain](../decisions/route53-domain.md), [mail-on-google-workspace](../decisions/mail-on-google-workspace.md) |
 | [Hosting](hosting.md) | `HOSTING` | 13 | [route53-domain](../decisions/route53-domain.md), [mail-on-google-workspace](../decisions/mail-on-google-workspace.md), [cdk-typescript](../decisions/cdk-typescript.md) |
 | [Delivery](delivery.md) | `DELIVERY` | 15 | [ci-cd-with-oidc](../decisions/ci-cd-with-oidc.md) |
 | [Quality](quality.md) | `QUALITY` | 5 | [theme-on-the-site](../decisions/theme-on-the-site.md) |
@@ -42,13 +44,13 @@ A requirement's own statement joined its first criterion where they said the sam
 | REQ-C3 AC1 | CONTENT-6 |
 | REQ-C3 AC2 | CONTENT-7 |
 | REQ-C4 | CONTENT-8 |
-| REQ-C5 | CONTENT-9 to CONTENT-10 |
-| REQ-C5 AC1 | CONTENT-10 |
-| REQ-C6 | CONTENT-11 to CONTENT-14, CONTENT-18 |
-| REQ-C6 AC1 | CONTENT-11 |
-| REQ-C6 AC2 | CONTENT-12, CONTENT-18 |
-| REQ-C6 AC3 | CONTENT-13 |
-| REQ-C6 AC4 | CONTENT-14 |
+| REQ-C5 | CONTENT-9, COPY-1 |
+| REQ-C5 AC1 | COPY-1 |
+| REQ-C6 | COPY-2 to COPY-6 |
+| REQ-C6 AC1 | COPY-2 |
+| REQ-C6 AC2 | COPY-3, COPY-6 |
+| REQ-C6 AC3 | COPY-4 |
+| REQ-C6 AC4 | COPY-5 |
 | REQ-C7 | CONTENT-15, CONTENT-19 |
 | REQ-C8 | RESUME-1 to RESUME-5 |
 | REQ-C8 AC1 | RESUME-2 |
@@ -64,20 +66,20 @@ A requirement's own statement joined its first criterion where they said the sam
 | REQ-P3 AC1 | PRIVACY-5 |
 | REQ-P3 AC2 | PRIVACY-6 |
 | REQ-P3 AC3 | PRIVACY-7 |
-| REQ-S1 | SECURITY-1 to SECURITY-3, SECURITY-14 |
+| REQ-S1 | SECURITY-1 to SECURITY-2, SECURITY-14, DNS-1 |
 | REQ-S1 AC1 | SECURITY-1, SECURITY-14 |
 | REQ-S1 AC2 | SECURITY-2 |
-| REQ-S1 AC3 | SECURITY-3 |
+| REQ-S1 AC3 | DNS-1 |
 | REQ-S2 | SECURITY-4 to SECURITY-6, SECURITY-15 to SECURITY-16 |
 | REQ-S2 AC1 | SECURITY-5 |
 | REQ-S2 AC2 | SECURITY-6 |
 | REQ-S3 | SECURITY-7 to SECURITY-8 |
 | REQ-S3 AC1 | SECURITY-7 |
 | REQ-S3 AC2 | SECURITY-8 |
-| REQ-S4 | SECURITY-9 to SECURITY-11, SECURITY-17 |
-| REQ-S4 AC1 | SECURITY-9 |
-| REQ-S4 AC2 | SECURITY-10, SECURITY-17 |
-| REQ-S4 C | SECURITY-11 |
+| REQ-S4 | DNS-2 to DNS-5 |
+| REQ-S4 AC1 | DNS-2 |
+| REQ-S4 AC2 | DNS-3, DNS-5 |
+| REQ-S4 C | DNS-4 |
 | REQ-S5 | SECURITY-12 to SECURITY-13 |
 | REQ-S5 AC1 | SECURITY-12 |
 | REQ-S5 AC2 | SECURITY-13 |
