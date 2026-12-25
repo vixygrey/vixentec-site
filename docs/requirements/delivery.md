@@ -25,8 +25,8 @@ Every change is checked on its pull request and deployed by its merge, with no l
   Check: a CDK assertion test on the `VixentecCiCd` stack's trust policy.
 - **DELIVERY-5:** When the deploy workflow deploys, the site's bucket deployment MUST create a CloudFront invalidation for `/*`.
   Check: a CDK assertion test on the bucket deployment's distribution paths.
-- **DELIVERY-6:** The workflows MUST pin each `uses:` reference outside this repository to a 40-character commit SHA.
-  Check: review of each workflow change.
+- **DELIVERY-6:** The workflows MUST pin each `uses:` reference outside this repository to a 40-character commit SHA, and each `docker://` image to its `sha256` digest.
+  Check: the "actions pinned to commit SHAs" pre-commit hook runs `scripts/check-action-pins.py`, and the `pre-commit hooks` job runs it on every pull request.
 - **DELIVERY-7:** The repository's workflow logs and the files and messages of each commit in its history MUST NOT contain a secret, a real AWS identifier, a phone number, a street address, an email address other than the page's contact address, an `example.com` placeholder, or a `noreply` address in a commit trailer, or a hostname of the self-hosted server.
   Example: a secret is anything `gitleaks` flags with `.gitleaks.toml`; AWS identifiers are account IDs, hosted zone IDs, role ARNs, distribution IDs, and bucket names; `123456789012`, `Z00000000000000000000`, and `E0000000000000` are placeholders.
   Check: the secret scan and privacy denylist jobs, and the pre-commit and pre-push hooks.
@@ -61,3 +61,4 @@ Every change is checked on its pull request and deployed by its merge, with no l
 - 2026-12-18: first recorded (#66).
 - 2026-12-22: DELIVERY-1, DELIVERY-2, DELIVERY-3, DELIVERY-5, DELIVERY-6, DELIVERY-7, and DELIVERY-8 open in the EARS form, because Muniment's requirement-areas asks for it (#80); [the old text](https://github.com/vixygrey/vixentec-site/blob/68fa3c92a74a755833d5b25e02c6887cb50874ff/docs/requirements/delivery.md).
 - 2026-12-24: DELIVERY-1 splits off DELIVERY-9 and DELIVERY-10, DELIVERY-3 splits off DELIVERY-11, DELIVERY-4 splits off DELIVERY-12 and DELIVERY-13, and DELIVERY-8 splits off DELIVERY-14 and DELIVERY-15; DELIVERY-1 to DELIVERY-8, DELIVERY-13, and DELIVERY-14 name their values and terms, DELIVERY-6's Check is review, since no hook checks pinning, and the Non-goals add `cdk bootstrap`, because each requirement should hold one testable behaviour (#81); [the old text](https://github.com/vixygrey/vixentec-site/blob/e9518e558d7e80b6f0a1b8586871f0dc99a73ed2/docs/requirements/delivery.md).
+- 2026-12-25: DELIVERY-6 names how a `docker://` image is pinned, since a Docker image has no commit SHA, and its Check is `scripts/check-action-pins.py`, because a review can miss one reference (#86); [the old text](https://github.com/vixygrey/vixentec-site/blob/e89f8ec273e24710b47366f5a885c12d2a93e5ab/docs/requirements/delivery.md).

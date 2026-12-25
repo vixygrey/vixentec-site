@@ -105,6 +105,14 @@ repos:
         language: script
         files: ^site/\.well-known/security\.txt$
         pass_filenames: false
+      # Every `uses:` in the workflows is pinned: a full commit SHA, a docker:// digest, or
+      # a local ./ path (DELIVERY-6). It reads the files only, so it needs no network.
+      - id: check-action-pins
+        name: actions pinned to commit SHAs
+        entry: scripts/check-action-pins.py
+        language: script
+        files: ^\.github/workflows/.*\.ya?ml$
+        pass_filenames: false
       # At push time: each outgoing commit's files, as that commit has them, and its
       # message (a commit made with --no-verify skips the commit-msg hook).
       - id: check-commits
