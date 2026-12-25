@@ -235,7 +235,7 @@ merge to main ─► deploy.yml: same checks → assume role via OIDC → cdk de
 - Repository setting: require approval before running workflows for all outside contributors.
 - `cdk synth` in `check.yml` needs no AWS credentials (no context lookups; `cdk.context.json` is gitignored).
 
-**Local guards.** `scripts/install-hooks.sh` installs the pre-commit framework hooks from `.pre-commit-config.yaml` (revisions pinned to SHAs) and creates the local denylist at `.git/info/privacy-denylist`, outside the tree. Hooks on commit: file hygiene, `gitleaks` with the repo's `.gitleaks.toml` (default rules plus AWS account, hosted zone and distribution IDs, with the placeholders allowed), `editorconfig-checker`, `shellcheck` on the shell scripts, `actionlint` on the workflows, the denylist, and a Conventional Commits check on the message.
+**Local guards.** `scripts/install-hooks.sh` installs the pre-commit framework hooks from `.pre-commit-config.yaml` (revisions pinned to SHAs) and creates the local denylist at `.git/info/privacy-denylist`, outside the tree. Hooks on commit: file hygiene, `gitleaks` with the repo's `.gitleaks.toml` (default rules plus AWS account, hosted zone and distribution IDs, with the placeholders allowed), `editorconfig-checker`, `shellcheck` on the shell scripts, `actionlint` on the workflows, `scripts/check-action-pins.py` on the workflows' `uses:` pins, the denylist, and a Conventional Commits check on the message.
 
 **Rollback:** revert the commit and merge; the bucket is versioned as a backstop.
 
@@ -254,4 +254,5 @@ merge to main ─► deploy.yml: same checks → assume role via OIDC → cdk de
 | Every external link answers 2xx without a redirect | `scripts/check-links.py --external` (weekly, `external-links.yml`) | DELIVERY-8, DELIVERY-14 to DELIVERY-15 |
 | Every local link, asset and `#fragment` in `site/` resolves | `scripts/check-links.py` (hook and CI) | DELIVERY-1 |
 | `security.txt` follows RFC 9116 and expires between 30 days and a year from now | `scripts/check-security-txt.py` (hook, CI and weekly) | SECURITY-12 to SECURITY-13 |
+| Every `uses:` in the workflows pinned to a commit SHA, or a `docker://` image to its digest | `scripts/check-action-pins.py` (hook, so the `pre-commit hooks` job) | DELIVERY-6 |
 | No secrets, AWS identifiers or server hostnames in the repo | `gitleaks`, privacy denylist (hooks and CI) | HOSTING-3 to HOSTING-5, DELIVERY-1, DELIVERY-7 |

@@ -74,7 +74,7 @@ This repository is **public**. Nothing committed to Git, written in a commit mes
 - **The server denylist.** The server's hostnames live only in the local `.git/info/privacy-denylist` and the `PRIVACY_DENYLIST` repository secret. Never write them into a tracked file, a test fixture, a commit message or a log, not even to test the check.
 - **Public logs.** Workflow logs are public. Never echo secrets, environment variables or AWS identifiers in a workflow. Never use `pull_request_target`. The budget alert address comes from the `BUDGET_ALERT_EMAIL` environment variable, never the repo.
 - **Gitignore enforcement.** `cdk.out/`, `cdk.context.json`, `node_modules/`, `.env*`, local AWS profiles and OS cruft (`.DS_Store`) stay gitignored. Check `git status` before staging.
-- **Pre-commit and CI guards.** Run `scripts/install-hooks.sh` once per clone before committing. It installs the hooks (`.pre-commit-config.yaml`: file hygiene, `gitleaks` with `.gitleaks.toml`, `editorconfig-checker`, `shellcheck` on the shell scripts, `actionlint` on the workflows, the privacy denylist, and a Conventional Commits check) and creates the local denylist. They run before each git commit and again on every commit being pushed, where each commit's files and message are checked as that commit has them. Never bypass hooks with `--no-verify`. Every PR must pass the `check.yml` jobs: full-history `gitleaks`, the denylist, the pre-commit hooks, the Markdown lint, and the infra checks (see [Checks](#checks)).
+- **Pre-commit and CI guards.** Run `scripts/install-hooks.sh` once per clone before committing. It installs the hooks (`.pre-commit-config.yaml`: file hygiene, `gitleaks` with `.gitleaks.toml`, `editorconfig-checker`, `shellcheck` on the shell scripts, `actionlint` on the workflows, a check that every action is pinned to a commit SHA, the privacy denylist, and a Conventional Commits check) and creates the local denylist. They run before each git commit and again on every commit being pushed, where each commit's files and message are checked as that commit has them. Never bypass hooks with `--no-verify`. Every PR must pass the `check.yml` jobs: full-history `gitleaks`, the denylist, the pre-commit hooks, the Markdown lint, and the infra checks (see [Checks](#checks)).
 
 ## The page stays static
 
@@ -246,6 +246,7 @@ scripts/check-links.py                       # every local link and asset in sit
 scripts/check-markup.py                      # nothing the CSP blocks, and one stylesheet version
 scripts/check-links.py --external            # every external link answers without a redirect (needs the network)
 scripts/check-security-txt.py                # security.txt follows RFC 9116 and isn't about to expire
+scripts/check-action-pins.py                 # every `uses:` in the workflows is pinned to a commit SHA
 hedgewitch tend                              # decision records and requirement areas, with the Hedgewitch release check.yml pins
 ```
 
@@ -261,7 +262,7 @@ Run them before every pull request; `check.yml` runs the same checks on every pu
 - **Decision records and requirement areas:** `hedgewitch tend` checks them against Muniment's formats, with the Hedgewitch release `check.yml` pins (Muniment's [ci](https://github.com/vixygrey/muniment/blob/main/docs/decisions/ci.md)); on pull requests it also checks the change against `main`.
 - **Infra** (added with `infra/`, T3.3): `npm ci`, `tsc`, Jest CDK assertion tests, `cdk synth`, HTML validation and a link check.
 
-Workflows stay clean under `actionlint` and shell scripts under `shellcheck`; both run as pre-commit hooks, so the `pre-commit hooks` job enforces them.
+Workflows stay clean under `actionlint`, with every `uses:` pinned under `scripts/check-action-pins.py`, and shell scripts under `shellcheck`; all three run as pre-commit hooks, so the `pre-commit hooks` job enforces them.
 Once `infra/` exists, also run `npm ci && npm test && npx cdk synth` from it.
 Never deploy from a laptop except the one-time `VixentecCiCd` bootstrap.
 

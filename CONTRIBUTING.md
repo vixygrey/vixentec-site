@@ -10,7 +10,7 @@ AGENTS.md's "Public repository privacy and the server boundary" lists every rule
 
 Set up once per clone, before your first commit:
 
-1. `scripts/install-hooks.sh`, which installs the hooks and creates the local privacy denylist. They run file hygiene, gitleaks, shellcheck, actionlint, the denylist, and the commit-message check before each commit and on every commit you push.
+1. `scripts/install-hooks.sh`, which installs the hooks and creates the local privacy denylist. They run file hygiene, gitleaks, shellcheck, actionlint, the action-pin check, the denylist, and the commit-message check before each commit and on every commit you push.
 2. `mise trust && mise install && pnpm install`, for the site checks.
 
 ## Before you start
