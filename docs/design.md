@@ -1,7 +1,7 @@
 ---
 status: partly-built
 decisions: [access-logs, cdk-typescript, ci-cd-with-oidc, headline-wording, mail-on-google-workspace, route53-domain, theme-on-the-site]
-areas: [content, delivery, hosting, privacy, quality, resume, security]
+areas: [content, copy-integrity, delivery, dns, hosting, privacy, quality, resume, security]
 ---
 
 # Design
@@ -161,7 +161,7 @@ Records to carry over from Namecheap exactly as they are today:
 | MX | Google Workspace MX (`smtp.google.com`, or the older five `aspmx` hosts if that's what's set) |
 | TXT (apex) | SPF: `v=spf1 include:_spf.google.com ~all` |
 | TXT `google._domainkey` | DKIM public key from the Workspace admin console |
-| TXT `_dmarc` | DMARC, starting at `p=none` with reports, then `p=quarantine` (SECURITY-9 to SECURITY-11, SECURITY-17). The report address comes from a `production` environment variable, as the budget's does, never from the repo (DELIVERY-7) |
+| TXT `_dmarc` | DMARC, starting at `p=none` with reports, then `p=quarantine` (DNS-2 to DNS-5). The report address comes from a `production` environment variable, as the budget's does, never from the repo (DELIVERY-7) |
 | TXT (apex) | `google-site-verification=…` and any other verification strings |
 | Anything else | Every other record in Namecheap's Advanced DNS (CNAMEs for Workspace, etc.) |
 

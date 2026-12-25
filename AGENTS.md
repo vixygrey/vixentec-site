@@ -95,11 +95,11 @@ Plain HTML and CSS: no client-side JavaScript, no framework, no build step for `
 
 ## Copy integrity
 
-Every word on the page is something Grey can defend in an interview (CONTENT-11 to CONTENT-14, CONTENT-18):
+Every word on the page is something Grey can defend in an interview (COPY-2 to COPY-6):
 
 - AWS is recent work, never long-standing expertise.
 - No unexplained acronyms, invented metrics, testimonials or client logos.
-- Every figure on the page also appears on the résumé (CONTENT-9 to CONTENT-10).
+- Every figure on the page also appears on the résumé (CONTENT-9, COPY-1).
 - Experience copy sticks to roles, scope and dates.
 - Repo cards match each repo's current state (CONTENT-5 to CONTENT-7). Do not change copy without being asked; flag it instead.
 

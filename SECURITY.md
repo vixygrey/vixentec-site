@@ -30,9 +30,9 @@ The site promises to be static, private, and separate from everything else Grey 
 In scope is anything that breaks those promises:
 
 - the page tracking visitors, setting cookies or storage, or making a request to a third party (PRIVACY-1 to PRIVACY-2, PRIVACY-3 to PRIVACY-4);
-- missing or weakened HTTPS, security headers, or Content Security Policy (SECURITY-1 to SECURITY-3, SECURITY-4 to SECURITY-6);
+- missing or weakened HTTPS, security headers, or Content Security Policy (SECURITY-1 to SECURITY-2, SECURITY-4 to SECURITY-6, DNS-1);
 - reaching the S3 bucket directly, or changing what the site serves, without going through the deploy pipeline (SECURITY-7 to SECURITY-8);
-- the vixentec.com zone letting a certificate authority other than Amazon issue for the domain, or letting mail be spoofed as it (SECURITY-9 to SECURITY-11), or holding a name someone else can take over;
+- the vixentec.com zone letting a certificate authority other than Amazon issue for the domain, or letting mail be spoofed as it (DNS-2 to DNS-4), or holding a name someone else can take over;
 - the deploy pipeline: a GitHub Actions workflow that a pull request can abuse, a deploy role that trusts more than the `production` environment, or a way to put a commit on `main` without a pull request that passes every required check (DELIVERY-1 to DELIVERY-8);
 - a secret, an AWS account identifier, or personal contact details in the repository, its history, or its public workflow logs (DELIVERY-1 to DELIVERY-8).
 
