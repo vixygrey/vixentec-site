@@ -125,7 +125,7 @@ jobs:
         with:
           persist-credentials: false
       - name: Install rumdl
-        uses: rvben/rumdl@237760b9734bb27a55594226f9a5aa91eeb33d90 # v0.4.2
+        uses: rvben/rumdl@205caedb219a954402c061503bf9402bf0d90d8b # v0.4.3
         with:
           # The release the action's tag names. Dependabot moves only the SHA, so
           # move this with it in Dependabot's pull request.
@@ -144,7 +144,7 @@ jobs:
         with:
           persist-credentials: false
       - name: Install Node and pnpm at the versions mise.toml names
-        uses: jdx/mise-action@138657d3802327733c2c415677eb495ff96a46ca # v5.6.0
+        uses: jdx/mise-action@409a78585f16b1cb5a75497118d8054c35839b01 # v5.6.2
       - run: pnpm install --frozen-lockfile
       - run: pnpm check
 
