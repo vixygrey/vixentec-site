@@ -8,25 +8,34 @@ Each project has its own glyph, room, and motif, and all of them share one palet
 | | |
 | --- | --- |
 | **Name** | VixenTec |
-| **Room** | *the study* |
+| **Room** | *the parlour* |
 | **Glyph** | 🦊 |
 | **Hook** | Blooded in healthcare IT. Fresh blooms in Rust and AWS. |
 
-**Motif.** A full moon behind a blossoming branch, the same art as the hero on vixentec.com (`site/img/hero.svg`).
+**Motif.** A full moon behind a blossoming branch that grows from a trunk on the ground, after the hero art on vixentec.com (`site/img/hero.svg`).
 
-**Why.** The study is where the estate does its business. VixenTec is Grey's consulting practice, so it gets the quietest room and the plainest voice.
+**Why.** The parlour is where the estate receives its guests and does its business. VixenTec is Grey's consulting practice, so it gets the quietest room and the plainest voice.
 
 ## Assets
 
 The artwork lives in `.assets/`.
+[Gildframe](https://github.com/vixygrey/gildframe) draws it with `gildframe frame --motif vixentec-site`.
 
 | File | Size | Use |
 | --- | --- | --- |
 | `vixentec-masthead.png` | 2400×600 (4:1, 2× density) | Top of the README |
 | `vixentec-social-preview.png` | 1280×640 (2:1) | Repository settings, social preview |
-| `vixentec-masthead.svg`, `vixentec-social-preview.svg` | Sources | Editable artwork |
+| `vixentec-masthead.svg`, `vixentec-social-preview.svg` | Sources | What `frame` draws |
 
-Render the sources with `rsvg-convert -w 2400 -h 600 .assets/vixentec-masthead.svg -o .assets/vixentec-masthead.png` and `rsvg-convert -w 1280 -h 640 .assets/vixentec-social-preview.svg -o .assets/vixentec-social-preview.png`, with Liberation Serif and Liberation Sans installed.
+Redraw them, from the repository's root, with:
+
+```sh
+gildframe frame --motif vixentec-site --name VixenTec --room "the parlour" --tagline "Blooded in healthcare IT. Fresh blooms in Rust and AWS." > .assets/vixentec-masthead.svg
+gildframe frame --motif vixentec-site --name VixenTec --room "the parlour" --tagline "Blooded in healthcare IT. Fresh blooms in Rust and AWS." --png > .assets/vixentec-masthead.png
+gildframe frame --size social --motif vixentec-site --name VixenTec --room "the parlour" --tagline "Blooded in healthcare IT. Fresh blooms in Rust and AWS." > .assets/vixentec-social-preview.svg
+gildframe frame --size social --motif vixentec-site --name VixenTec --room "the parlour" --tagline "Blooded in healthcare IT. Fresh blooms in Rust and AWS." --png > .assets/vixentec-social-preview.png
+```
+
 Use the PNGs, not the SVGs, in READMEs, because SVG text depends on the viewer's installed fonts.
 
 ## Voice
