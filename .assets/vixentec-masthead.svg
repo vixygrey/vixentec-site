@@ -1,37 +1,55 @@
-<svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" viewBox="0 0 1200 300" width="1200" height="300">
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 300" width="1200" height="300" role="img" aria-labelledby="title">
+<!-- Drawn by gildframe frame with the `vixentec-site` motif, the `estate` palette and seed 1112148516429100369. -->
+<title id="title">VixenTec, the parlour</title>
 <defs>
-<linearGradient id="sky" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#14060b"/><stop offset="1" stop-color="#3d0716"/></linearGradient>
-<radialGradient id="moon" cx=".5" cy=".5" r=".5"><stop offset="0" stop-color="#f6ece4"/><stop offset=".7" stop-color="#f1d9de"/><stop offset="1" stop-color="#f1d9de" stop-opacity="0"/></radialGradient>
-<radialGradient id="glow" cx=".5" cy=".5" r=".5"><stop offset="0" stop-color="#c2185b" stop-opacity=".55"/><stop offset="1" stop-color="#c2185b" stop-opacity="0"/></radialGradient>
-<path id="petal" d="M0,-9 C6,-9 9,-3 0,9 C-9,-3 -6,-9 0,-9 Z" fill="#f4b6c2"/>
+<linearGradient id="sky" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#1F2423"/><stop offset="1" stop-color="#41504A"/></linearGradient>
+<radialGradient id="moon" cx=".5" cy=".5" r=".5"><stop offset="0" stop-color="#F8F8F2"/><stop offset=".7" stop-color="#F8F8F2"/><stop offset="1" stop-color="#F8F8F2" stop-opacity="0"/></radialGradient>
+<path id="petal" d="M0 -10 C7 -10 10 -3 0 10 C-10 -3 -7 -10 0 -10 Z" fill="#FFC2EC"/>
+<filter id="glow" x="-1" y="-1" width="3" height="3"><feGaussianBlur stdDeviation="4"/></filter>
+<filter id="mist" x="0" y="0" width="1" height="1"><feTurbulence type="fractalNoise" baseFrequency="0.004 0.03" numOctaves="3" seed="1353"/><feColorMatrix type="matrix" values="0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 1.6 -0.75" result="wisps"/><feFlood flood-color="#D5ECDC"/><feComposite in2="wisps" operator="in"/></filter>
+<filter id="grain" x="0" y="0" width="1" height="1"><feTurbulence type="fractalNoise" baseFrequency=".85" numOctaves="2" seed="920"/><feColorMatrix type="matrix" values="0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 -2.2 1.25" result="noise"/><feComponentTransfer in="noise" result="specks"><feFuncA type="discrete" tableValues="0 .5 1"/></feComponentTransfer><feFlood flood-color="#F8F8F2"/><feComposite in2="specks" operator="in"/></filter>
+<linearGradient id="mist-down" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#F8F8F2" stop-opacity="0"/><stop offset="1" stop-color="#F8F8F2"/></linearGradient>
+<linearGradient id="mist-across" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#F8F8F2" stop-opacity="0"/><stop offset=".3" stop-color="#F8F8F2"/></linearGradient>
+<mask id="mist-fade"><rect x="590.8" y="178" width="609.2" height="90" fill="url(#mist-down)"/></mask>
+<mask id="mist-edge"><rect x="590.8" y="178" width="609.2" height="90" fill="url(#mist-across)"/></mask>
 </defs>
 <rect width="1200" height="300" fill="url(#sky)"/>
-<g transform="translate(540 4) scale(0.475)"><g transform="translate(700 70) scale(1.25)">
-
-<defs>
-<radialGradient id="vm" cx=".5" cy=".5" r=".5"><stop offset="0" stop-color="#f6ece4"/><stop offset=".7" stop-color="#f1d9de"/><stop offset="1" stop-color="#f1d9de" stop-opacity="0"/></radialGradient>
-<path id="vp" d="M0,-9 C6,-9 9,-3 0,9 C-9,-3 -6,-9 0,-9 Z" fill="#f4b6c2"/>
-</defs>
-<circle cx="315" cy="150" r="115" fill="url(#vm)" opacity=".9"/>
-<g stroke="#0b0306" fill="none" stroke-linecap="round">
-<path d="M440,30 C360,60 300,50 230,100 C190,128 170,160 150,200" stroke-width="10"/>
-<path d="M330,52 C310,20 280,14 255,20" stroke-width="6"/>
-<path d="M215,112 C200,90 180,84 160,88" stroke-width="5"/>
+<path d="M0 268 L0 204.8 L24 199.2 L48 192.3 L72 194.9 L96 203.2 L120 206.6 L144 202.5 L168 202 L192 209.7 L216 223.6 L240 225.1 L264 231.7 L288 221.5 L312 209.9 L336 206.8 L360 198.6 L384 207.2 L408 204 L432 196.2 L456 195 L480 193.1 L504 202.8 L528 215 L552 221 L576 225.6 L600 217.6 L624 212.5 L648 212.3 L672 209.8 L696 212.8 L720 201.8 L744 193.3 L768 184.7 L792 194.9 L816 205.4 L840 216.6 L864 220.3 L888 212.5 L912 219.9 L936 222.2 L960 226 L984 225.5 L1008 208.5 L1032 202.6 L1056 190.6 L1080 194.8 L1104 197.9 L1128 208.3 L1152 210.6 L1176 203.1 L1200 212.9 L1200 268 Z" fill="#161A19" opacity=".28"/>
+<path d="M0 268 L0 236.6 L16 243.1 L32 241.1 L48 238.7 L64 237.8 L80 238.2 L96 244.4 L112 245 L128 248 L144 247.8 L160 253.7 L176 252.4 L192 256.2 L208 250 L224 250.3 L240 246.6 L256 242.4 L272 242.1 L288 240.6 L304 241 L320 238.9 L336 243.1 L352 237 L368 238.6 L384 239 L400 240 L416 236 L432 235.2 L448 233.5 L464 236.1 L480 237.3 L496 240.8 L512 245.8 L528 250.2 L544 249.3 L560 256 L576 253.1 L592 251.3 L608 245.3 L624 246.7 L640 248.2 L656 246.8 L672 243.5 L688 248.8 L704 247.9 L720 241 L736 240 L752 242.3 L768 236.3 L784 236.9 L800 232.7 L816 231.6 L832 237.6 L848 234.4 L864 240.3 L880 241.7 L896 246.7 L912 245.9 L928 249.6 L944 249.8 L960 245.4 L976 250.5 L992 249 L1008 247.4 L1024 252.4 L1040 249.9 L1056 252.2 L1072 250.7 L1088 247.7 L1104 243.1 L1120 242.6 L1136 234.8 L1152 238.2 L1168 235.1 L1184 232.3 L1200 231.6 L1200 268 Z" fill="#161A19" opacity=".55"/>
+<rect y="268" width="1200" height="32" fill="#161A19"/>
+<g id="motif-vixentec-site" transform="translate(1000 268) scale(1)">
+<circle cx="20" cy="-126" r="85" fill="url(#moon)"/>
+<path d="M-94 0 C-87 -3 -85 -9 -85 -16 H-75 C-75 -9 -73 -3 -66 0 Z" fill="#161A19"/>
+<path d="M-80 0 C-80 -24 -70 -46 -46 -67" stroke="#161A19" stroke-width="9" fill="none" stroke-linecap="round"/>
+<path d="M100 -206 C80 -190 56 -196 26 -170 C6 -152 -8 -128 -24 -96 C-34 -78 -48 -66 -70 -58" stroke="#161A19" stroke-width="7" fill="none" stroke-linecap="round"/>
+<path d="M58 -192 C52 -210 40 -216 26 -216" stroke="#161A19" stroke-width="3.5" fill="none" stroke-linecap="round"/>
+<path d="M14 -158 C0 -170 -16 -174 -32 -170" stroke="#161A19" stroke-width="3" fill="none" stroke-linecap="round"/>
+<path d="M-20 -104 C-6 -96 2 -82 2 -68" stroke="#161A19" stroke-width="3" fill="none" stroke-linecap="round"/>
+<g fill="#FFC2EC"><circle cx="26" cy="-220.1" r="3.6"/><circle cx="29.9" cy="-217.3" r="3.6"/><circle cx="28.4" cy="-212.7" r="3.6"/><circle cx="23.6" cy="-212.7" r="3.6"/><circle cx="22.1" cy="-217.3" r="3.6"/></g>
+<circle cx="26" cy="-216" r="1.6" fill="#F8F8F2"/>
+<g fill="#FFC2EC"><circle cx="-32" cy="-173.7" r="3.3"/><circle cx="-28.4" cy="-171.2" r="3.3"/><circle cx="-29.8" cy="-167" r="3.3"/><circle cx="-34.2" cy="-167" r="3.3"/><circle cx="-35.6" cy="-171.2" r="3.3"/></g>
+<circle cx="-32" cy="-170" r="1.4" fill="#F8F8F2"/>
+<g fill="#FFC2EC"><circle cx="2" cy="-71.7" r="3.3"/><circle cx="5.6" cy="-69.2" r="3.3"/><circle cx="4.2" cy="-65" r="3.3"/><circle cx="-0.2" cy="-65" r="3.3"/><circle cx="-1.6" cy="-69.2" r="3.3"/></g>
+<circle cx="2" cy="-68" r="1.4" fill="#F8F8F2"/>
+<g fill="#FFC2EC"><circle cx="-70" cy="-62.1" r="3.6"/><circle cx="-66.1" cy="-59.3" r="3.6"/><circle cx="-67.6" cy="-54.7" r="3.6"/><circle cx="-72.4" cy="-54.7" r="3.6"/><circle cx="-73.9" cy="-59.3" r="3.6"/></g>
+<circle cx="-70" cy="-58" r="1.6" fill="#F8F8F2"/>
+<g fill="#FFC2EC"><circle cx="84" cy="-201.4" r="3"/><circle cx="87.2" cy="-199.1" r="3"/><circle cx="86" cy="-195.2" r="3"/><circle cx="82" cy="-195.2" r="3"/><circle cx="80.8" cy="-199.1" r="3"/></g>
+<circle cx="84" cy="-198" r="1.3" fill="#F8F8F2"/>
+<g fill="#FFC2EC"><circle cx="40" cy="-183.1" r="2.7"/><circle cx="42.9" cy="-180.9" r="2.7"/><circle cx="41.8" cy="-177.5" r="2.7"/><circle cx="38.2" cy="-177.5" r="2.7"/><circle cx="37.1" cy="-180.9" r="2.7"/></g>
+<circle cx="40" cy="-180" r="1.2" fill="#F8F8F2"/>
+<g fill="#FFC2EC"><circle cx="-24" cy="-99.4" r="3"/><circle cx="-20.8" cy="-97.1" r="3"/><circle cx="-22" cy="-93.2" r="3"/><circle cx="-26" cy="-93.2" r="3"/><circle cx="-27.2" cy="-97.1" r="3"/></g>
+<circle cx="-24" cy="-96" r="1.3" fill="#F8F8F2"/>
 </g>
-<use xlink:href="#vp" transform="translate(150 200) rotate(20) scale(1.6)"/>
-<use xlink:href="#vp" transform="translate(258 20) rotate(-30) scale(1.6)"/>
-<use xlink:href="#vp" transform="translate(160 88) rotate(-60) scale(1.5)"/>
-<use xlink:href="#vp" transform="translate(335 55) rotate(60) scale(1.5)"/>
-<use xlink:href="#vp" transform="translate(232 100) rotate(10) scale(1.4)"/>
-<use xlink:href="#vp" transform="translate(110 290) rotate(40) scale(1.3)" opacity=".8"/>
-<use xlink:href="#vp" transform="translate(360 300) rotate(-50) scale(1.2)" opacity=".7"/>
-</g></g><rect x="0" y="284" width="1200" height="16" fill="#0b0306"/><g opacity=".8">
-<use xlink:href="#petal" transform="translate(620 60) rotate(35)"/>
-<use xlink:href="#petal" transform="translate(560 235) rotate(-50)"/>
-<use xlink:href="#petal" transform="translate(1180 230) rotate(80)"/>
-<use xlink:href="#petal" transform="translate(470 40) rotate(50)"/>
-<use xlink:href="#petal" transform="translate(720 250) rotate(-15)"/>
-</g><text x="70" y="135" font-family="Liberation Serif, serif" font-size="76" fill="#f6ece4" letter-spacing="2">VixenTec</text>
-<text x="74" y="178" font-family="Liberation Serif, serif" font-size="24" font-style="italic" fill="#f4b6c2" letter-spacing="3">the study</text>
-<line x1="74" y1="198" x2="440" y2="198" stroke="#c2185b" stroke-width="2"/>
-<text x="74" y="232" font-family="Liberation Sans, sans-serif" font-size="19" fill="#d9c3c8">Fractional CIO/CTO for regulated industries</text></svg>
+<g mask="url(#mist-edge)"><rect x="590.8" y="178" width="609.2" height="90" filter="url(#mist)" mask="url(#mist-fade)" opacity=".35"/></g>
+<use href="#petal" transform="translate(767.4 193.2) rotate(33) scale(1.6)" opacity="0.9"/>
+<use href="#petal" transform="translate(854.5 114.3) rotate(97.2) scale(1.6)"/>
+<use href="#petal" transform="translate(794.6 164.8) rotate(103.2) scale(1.4)" opacity="0.9"/>
+<use href="#petal" transform="translate(674.3 239.2) rotate(122.9) scale(1.4)" opacity="0.8"/>
+<use href="#petal" transform="translate(694.2 120.6) rotate(272.9) scale(1.6)" opacity="0.9"/>
+<use href="#petal" transform="translate(728.5 223.9) rotate(210.7) scale(1.3)" opacity="0.9"/>
+<rect width="1200" height="300" filter="url(#grain)" opacity=".08"/>
+<text x="70" y="135" font-family="Liberation Serif, serif" font-size="76" letter-spacing="2" fill="#F8F8F2">VixenTec</text>
+<text x="74" y="178" font-family="Liberation Serif, serif" font-size="24" font-style="italic" letter-spacing="3" fill="#FFC2EC">the parlour</text>
+<line x1="74" y1="198" x2="560.8" y2="198" stroke="#A8E88F" stroke-width="2"/>
+<text x="74" y="232" font-family="Liberation Sans, sans-serif" font-size="19" fill="#D5ECDC">Blooded in healthcare IT. Fresh blooms in Rust and AWS.</text>
+</svg>
