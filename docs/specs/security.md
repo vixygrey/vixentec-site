@@ -1,12 +1,12 @@
 ---
-area: security
+spec: security
 paths: [site/.well-known/, scripts/check-markup.py, scripts/check-security-txt.py, infra/]
 anchored: false
 ---
 
 # Security
 
-Requirements for security on vixentec.com, in the format Muniment's [requirement-areas](https://github.com/vixygrey/muniment/blob/main/docs/decisions/requirement-areas.md) sets out.
+Requirements for security on vixentec.com, in the format Muniment's [specs](https://github.com/vixygrey/muniment/blob/main/docs/decisions/specs.md) sets out.
 
 ## Purpose
 

@@ -1,12 +1,12 @@
 ---
 status: partly-built
 decisions: [access-logs, cdk-typescript, ci-cd-with-oidc, headline-wording, mail-on-google-workspace, route53-domain, theme-on-the-site]
-areas: [content, copy-integrity, delivery, dns, hosting, privacy, quality, resume, security]
+specs: [content, copy-integrity, delivery, dns, hosting, privacy, quality, resume, security]
 ---
 
 # Design
 
-How vixentec.com is built. Requirement IDs, such as `CONTENT-1`, refer to the areas in [`requirements/`](requirements/README.md).
+How vixentec.com is built. Requirement IDs, such as `CONTENT-1`, refer to the specs in [`specs/`](specs/README.md).
 
 ## 1. Architecture
 
@@ -37,7 +37,7 @@ No compute. The CloudFront Function is the only code that runs, and it runs at t
 ```text
 vixentec-site/
 ├── README.md
-├── docs/             overview.md, design.md, tasks.md, requirements/, decisions/
+├── docs/             overview.md, design.md, tasks.md, specs/, decisions/
 ├── site/             deployable content (the bucket's contents)
 │   ├── index.html
 │   ├── 404.html

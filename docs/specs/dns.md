@@ -1,12 +1,12 @@
 ---
-area: dns
+spec: dns
 paths: [infra/]
 anchored: false
 ---
 
 # DNS and mail
 
-Requirements for the vixentec.com zone and the records its mail relies on, in the format Muniment's [requirement-areas](https://github.com/vixygrey/muniment/blob/main/docs/decisions/requirement-areas.md) sets out.
+Requirements for the vixentec.com zone and the records its mail relies on, in the format Muniment's [specs](https://github.com/vixygrey/muniment/blob/main/docs/decisions/specs.md) sets out.
 
 ## Purpose
 

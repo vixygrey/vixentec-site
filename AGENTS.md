@@ -18,7 +18,7 @@ The page and the résumé are in `site/`; the AWS infrastructure in `infra/` com
 | Anything | The index in [docs/decisions/](docs/decisions/), and the estate-wide rules in [Muniment's decision records](https://github.com/vixygrey/muniment/tree/main/docs/decisions) |
 | A design choice | The relevant record in [docs/decisions/](docs/decisions/) |
 | Implementation: architecture, CDK constructs, security headers, caching, DNS and domain-move steps, the deploy pipeline | [docs/design.md](docs/design.md), which is normative for it |
-| What the site and its hosting must do | The area in [docs/requirements/](docs/requirements/README.md) (IDs such as `CONTENT-1`), normative, in the format Muniment's [requirement-areas](https://github.com/vixygrey/muniment/blob/main/docs/decisions/requirement-areas.md) sets out |
+| What the site and its hosting must do | The spec in [docs/specs/](docs/specs/README.md) (IDs such as `CONTENT-1`), normative, in the format Muniment's [specs](https://github.com/vixygrey/muniment/blob/main/docs/decisions/specs.md) sets out |
 | Any page copy, user-facing text, or wording a model reads | [Copy integrity](#copy-integrity), the [Theme rules](#theme-rules), and [.assets/BRAND.md](.assets/BRAND.md) |
 | Layout, copy, or visual detail | The approved canvas design, subject to the security, privacy, and copy rules here |
 | Anything that could reveal the account or the server | [Public repository privacy](#public-repository-privacy-and-the-server-boundary) |
@@ -31,7 +31,7 @@ Documents are layered; derived documents must never contradict their sources.
 
 1. `docs/decisions/<topic>.md`, and the estate-wide records in Muniment: design decisions, recorded only above the threshold in Muniment's [decision-records](https://github.com/vixygrey/muniment/blob/main/docs/decisions/decision-records.md).
    **A changed decision is rewritten in place**, after the maintainer approves its decision paragraph in the issue, with a dated History line that links the last commit holding the old text.
-2. [docs/requirements/](docs/requirements/README.md) (the requirement areas, each requirement with its `Check:`) and [docs/design.md](docs/design.md) (implementation), both normative.
+2. [docs/specs/](docs/specs/README.md) (the specs, each requirement with its `Check:`) and [docs/design.md](docs/design.md) (implementation), both normative.
 3. [docs/tasks.md](docs/tasks.md): the phased build order. Check a box only when its acceptance criteria pass.
 4. [docs/overview.md](docs/overview.md): high-level narrative context. Do not copy low-level paths, construct settings, or versions into it.
 
@@ -247,7 +247,7 @@ scripts/check-markup.py                      # nothing the CSP blocks, and one s
 scripts/check-links.py --external            # every external link answers without a redirect (needs the network)
 scripts/check-security-txt.py                # security.txt follows RFC 9116 and isn't about to expire
 scripts/check-action-pins.py                 # every `uses:` in the workflows is pinned to a commit SHA
-hedgewitch tend                              # decision records and requirement areas, with the Hedgewitch release check.yml pins
+hedgewitch tend                              # decision records and specs, with the Hedgewitch release check.yml pins
 ```
 
 Run them before every pull request; `check.yml` runs the same checks on every pull request, every push to `main`, and every Monday (design §7):
@@ -259,7 +259,7 @@ Run them before every pull request; `check.yml` runs the same checks on every pu
 - **Markup:** `scripts/check-markup.py` fails on anything in `site/`'s HTML or SVG that the CSP would block: a `<script>` or `<style>` element, an `on…=` event handler, a `style=` attribute, or a `javascript:` URL. It also fails unless every page links exactly one stylesheet, the same `/css/site.vN.css`.
 - **External links:** `external-links.yml` runs `scripts/check-links.py --external` every Monday and by hand. It requests every external link without following redirects, since a redirect usually means the page moved, and opens an issue titled "External links are broken or redirected" (or comments on the open one) when any fails, closing it once every link resolves. GitHub turns off a public repository's scheduled workflows after 60 days without activity; turn the schedule back on in the Actions tab if that happens.
 - **security.txt:** `scripts/check-security-txt.py` checks `site/.well-known/security.txt` against RFC 9116, and fails when `Expires` is less than 30 days or more than a year away. `check.yml` also runs every Monday, so it fails before the file expires even when nothing changes. GitHub turns off a public repository's scheduled workflows after 60 days without activity; turn the schedule back on in the Actions tab if that happens.
-- **Decision records and requirement areas:** `hedgewitch tend` checks them against Muniment's formats, with the Hedgewitch release `check.yml` pins (Muniment's [ci](https://github.com/vixygrey/muniment/blob/main/docs/decisions/ci.md)); on pull requests it also checks the change against `main`.
+- **Decision records and specs:** `hedgewitch tend` checks them against Muniment's formats, with the Hedgewitch release `check.yml` pins (Muniment's [ci](https://github.com/vixygrey/muniment/blob/main/docs/decisions/ci.md)); on pull requests it also checks the change against `main`.
 - **Infra** (added with `infra/`, T3.3): `npm ci`, `tsc`, Jest CDK assertion tests, `cdk synth`, HTML validation and a link check.
 
 Workflows stay clean under `actionlint`, with every `uses:` pinned under `scripts/check-action-pins.py`, and shell scripts under `shellcheck`; all three run as pre-commit hooks, so the `pre-commit hooks` job enforces them.

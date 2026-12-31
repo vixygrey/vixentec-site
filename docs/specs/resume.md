@@ -1,12 +1,12 @@
 ---
-area: resume
+spec: resume
 paths: [site/resume.html, site/resume.pdf]
 anchored: false
 ---
 
 # Résumé
 
-Requirements for résumé on vixentec.com, in the format Muniment's [requirement-areas](https://github.com/vixygrey/muniment/blob/main/docs/decisions/requirement-areas.md) sets out.
+Requirements for résumé on vixentec.com, in the format Muniment's [specs](https://github.com/vixygrey/muniment/blob/main/docs/decisions/specs.md) sets out.
 
 ## Purpose
 

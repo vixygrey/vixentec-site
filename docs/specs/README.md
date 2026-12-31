@@ -1,12 +1,12 @@
-# Requirements
+# Specs
 
-The site's requirements, one file per area, in the format Muniment's [requirement-areas](https://github.com/vixygrey/muniment/blob/main/docs/decisions/requirement-areas.md) sets out.
+The site's requirements, one spec per file, in the format Muniment's [specs](https://github.com/vixygrey/muniment/blob/main/docs/decisions/specs.md) sets out.
 Each requirement has an ID such as `CONTENT-1`, says MUST, SHOULD, or MAY, and names the `Check:` that proves it.
-The site has no test runner outside the CDK assertion tests in `infra/`, so every requirement is proved by a check script, a CI job, a CDK assertion test once `infra/` exists, or a manual review, and no area is anchored.
+The site has no test runner outside the CDK assertion tests in `infra/`, so every requirement is proved by a check script, a CI job, a CDK assertion test once `infra/` exists, or a manual review, and no spec is anchored.
 
-## Areas
+## Specs
 
-| Area | Prefix | Requirements | Decisions |
+| Spec | Prefix | Requirements | Decisions |
 | :--- | :--- | ---: | :--- |
 | [Page content](content.md) | `CONTENT` | 13 | [headline-wording](../decisions/headline-wording.md), [theme-on-the-site](../decisions/theme-on-the-site.md) |
 | [Copy integrity](copy-integrity.md) | `COPY` | 6 | [headline-wording](../decisions/headline-wording.md) |
@@ -18,7 +18,7 @@ The site has no test runner outside the CDK assertion tests in `infra/`, so ever
 | [Delivery](delivery.md) | `DELIVERY` | 15 | [ci-cd-with-oidc](../decisions/ci-cd-with-oidc.md) |
 | [Quality](quality.md) | `QUALITY` | 5 | [theme-on-the-site](../decisions/theme-on-the-site.md) |
 
-The site serves no blog, contact form, newsletter, analytics, comments, CMS, client-side framework, or server-side code, and no pages beyond the home page, the résumé, and the 404; each area's Non-goals say which of these it rules out.
+The site serves no blog, contact form, newsletter, analytics, comments, CMS, client-side framework, or server-side code, and no pages beyond the home page, the résumé, and the 404; each spec's Non-goals say which of these it rules out.
 
 ## Terms
 
