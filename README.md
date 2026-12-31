@@ -13,7 +13,7 @@ The page does two jobs:
 - It is the professional link for full-time applications (director, principal and architect roles).
 - It is the front door for VixenTec's fractional CIO/CTO work in healthcare and other regulated industries, plus AI transformation and other work in Grey's wheelhouse.
 
-> **Status: early development.** Phase 1 (repo and content) is done, apart from the step that waits on a domain purchase: the page is built in `site/` and the repo guards and privacy checks run on every pull request. Nothing is deployed yet. Next come the web résumé (Phase 2) and the AWS infrastructure (Phase 3). See `docs/tasks.md`.
+> **Status: early development.** Phase 1 (repo and content) is done, apart from the step that waits on a domain purchase: the page is built in `site/` and the repo guards and privacy checks run on every pull request. The web résumé (Phase 2) is under way: `site/resume.html` and `site/resume.pdf` are in place. Nothing is deployed yet; the AWS infrastructure in `infra/` comes in Phase 3. See `docs/tasks.md`.
 
 ## What's here
 
