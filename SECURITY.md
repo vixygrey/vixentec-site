@@ -26,7 +26,7 @@ If you hear nothing after 7 days, follow up on the advisory.
 
 ## Scope
 
-The site promises to be static, private, and separate from everything else Grey runs ([docs/requirements/](docs/requirements/README.md)).
+The site promises to be static, private, and separate from everything else Grey runs ([docs/specs/](docs/specs/README.md)).
 In scope is anything that breaks those promises:
 
 - the page tracking visitors, setting cookies or storage, or making a request to a third party (PRIVACY-1 to PRIVACY-2, PRIVACY-3 to PRIVACY-4);

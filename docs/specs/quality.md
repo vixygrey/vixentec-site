@@ -1,12 +1,12 @@
 ---
-area: quality
+spec: quality
 paths: [site/css/, site/]
 anchored: false
 ---
 
 # Quality
 
-Requirements for quality on vixentec.com, in the format Muniment's [requirement-areas](https://github.com/vixygrey/muniment/blob/main/docs/decisions/requirement-areas.md) sets out.
+Requirements for quality on vixentec.com, in the format Muniment's [specs](https://github.com/vixygrey/muniment/blob/main/docs/decisions/specs.md) sets out.
 
 ## Purpose
 

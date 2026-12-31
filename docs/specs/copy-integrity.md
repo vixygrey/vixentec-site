@@ -1,12 +1,12 @@
 ---
-area: copy-integrity
+spec: copy-integrity
 paths: [site/index.html, site/404.html, site/resume.html]
 anchored: false
 ---
 
 # Copy integrity
 
-Requirements for the honesty of the copy on vixentec.com, in the format Muniment's [requirement-areas](https://github.com/vixygrey/muniment/blob/main/docs/decisions/requirement-areas.md) sets out.
+Requirements for the honesty of the copy on vixentec.com, in the format Muniment's [specs](https://github.com/vixygrey/muniment/blob/main/docs/decisions/specs.md) sets out.
 
 ## Purpose
 
