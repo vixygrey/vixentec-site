@@ -8,8 +8,7 @@ People should start with the [README](README.md), [CONTRIBUTING.md](CONTRIBUTING
 The source and infrastructure for [vixentec.com](https://vixentec.com): a single static page for Grey and VixenTec LLC, with its web and PDF résumé, hosted on S3 and CloudFront in a VixenTec-only AWS account.
 
 **Current status: early development.**
-Phase 1 is done, Phase 2 is under way, and nothing is deployed.
-The page and the résumé are in `site/`; the AWS infrastructure in `infra/` comes in Phase 3 ([docs/tasks.md](docs/tasks.md)).
+The [README](README.md) says what is done and what is still to come.
 
 ## Read before you change anything
 
@@ -209,7 +208,9 @@ Subjects stay under 100 characters; `scripts/check-commit-msg.sh` checks the for
 ### Pull requests
 
 - **Title:** a Conventional Commit summary.
-- **Body:** `Closes #N`; what changed and why; the decision records affected; how it was verified (tests, lint, manual checks); any follow-up issues opened; and confirmation that no secrets, account identifiers, or server hostnames are included. The pull request template has a heading for each, and a Privacy checkbox.
+- **Body:** `Closes #N`; what changed and why; the decision records affected; the requirements affected; how it was verified (tests, lint, manual checks); any follow-up issues opened; and confirmation that no secrets, account identifiers, or server hostnames are included.
+  The pull request template has a heading for each, and a Privacy checkbox.
+  Write "None." under a heading that does not apply, rather than deleting it.
 - **Size:** small enough to review in one sitting.
 - **Land** with GitHub's **Create a merge commit** button, the only merge method the repository allows:
   1. Rebase the branch on the current `main`, so the merge commit holds the same files CI tested.
