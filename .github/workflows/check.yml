@@ -1,7 +1,7 @@
 # Pull request and main-branch checks (design §7, DELIVERY-1).
 # This file has the privacy checks, the Markdown lint, and the site checks (Prettier,
 # html-validate, stylelint); the infra jobs (tsc, jest, cdk synth, link check) are added with
-# infra/ (T3.3).
+# infra/ (#113).
 #
 # Public repo rules: no AWS credentials here, no pull_request_target,
 # and never echo a secret or environment value; logs are public.

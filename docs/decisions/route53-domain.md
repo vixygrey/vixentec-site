@@ -13,7 +13,7 @@ The cost is carrying every record over exactly without interrupting mail, and a 
 ## Decision
 
 - The hosted zone is managed by CDK with `removalPolicy: RETAIN` (HOSTING-10 to HOSTING-12).
-- The move follows [design §6.2](../design.md): DNS first, then the registration, so mail never stops; DNSSEC is off for the move and added later (T5.3).
+- The move follows [design §6.2](../design.md): DNS first, then the registration, so mail never stops; DNSSEC is off for the move and added later ([#129](https://github.com/vixygrey/vixentec-site/issues/129)).
 
 ## Options considered
 

@@ -2,7 +2,7 @@
 
 ## Status and supported versions
 
-vixentec.com is not deployed yet: the page is built in `site/`, and the AWS infrastructure arrives in Phase 3 ([docs/tasks.md](docs/tasks.md)).
+vixentec.com is not deployed yet: the page is built in `site/`, and the AWS infrastructure arrives with the [Infrastructure milestone](https://github.com/vixygrey/vixentec-site/milestone/2).
 Until then, reports are about the code, configuration, and design in this repository.
 Only `main` is supported, because a merge to `main` is what will deploy the site.
 

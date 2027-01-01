@@ -37,7 +37,7 @@ No compute. The CloudFront Function is the only code that runs, and it runs at t
 ```text
 vixentec-site/
 ├── README.md
-├── docs/             overview.md, design.md, tasks.md, specs/, decisions/
+├── docs/             overview.md, design.md, specs/, decisions/
 ├── site/             deployable content (the bucket's contents)
 │   ├── index.html
 │   ├── 404.html
@@ -178,20 +178,7 @@ Order matters: move DNS first, then the registration, so mail never stops.
 5. **Switch nameservers** at Namecheap to the four Route 53 nameservers. Wait 24–48 h; send test mail.
 6. **Prepare the transfer** at Namecheap: confirm DNSSEC is still off, unlock the domain, make sure the registrant email is reachable, get the EPP/auth code. (A domain registered or transferred in the last 60 days can't move yet.)
 7. **Start the transfer** in Route 53 Domains, choosing "use the existing hosted zone". Approve the confirmation email. The transfer adds a year of registration (about $15 for .com).
-8. **After it completes:** enable privacy protection, auto-renew and transfer lock in Route 53; add DNSSEC later (T5.3).
-
-### 6.3 Later: leaving Google Workspace
-
-Grey plans to move off Google Workspace eventually. VixenTec stays separate from the personal cloud, so VixenTec mail will not run on the personal server. Two paths:
-
-| Option | Fits when | Trade-off |
-|---|---|---|
-| **A. Privacy-focused hosted provider** (custom-domain mail with IMAP and no ad scanning) | Business mail has to be reliable and Grey doesn't want to be on call for it | Not self-hosted; a small monthly fee |
-| **B. Self-hosted mail in a VixenTec-only AWS account** (its own small instance and Elastic IP, outbound relayed through Amazon SES) | Grey wants to own the whole stack and can carry the operations | A second server to patch and watch; deliverability and uptime are on Grey, and missed mail here means missed clients |
-
-Recommendation: **A**. Business mail is where downtime and spam-folder problems cost the most, and it keeps the personal cloud as the place for experiments.
-
-Either way, the cut-over is the same: set up mailboxes and import Gmail; add the new DKIM key alongside Google's; publish SPF covering both; lower the MX TTL; switch MX; watch DMARC reports for a week; then remove Google's records.
+8. **After it completes:** enable privacy protection, auto-renew and transfer lock in Route 53; add DNSSEC later (#129).
 
 The ACM certificate validates by DNS against the Route 53 zone, so the site can be deployed as soon as §6.2 step 5 has propagated, before the registration transfer finishes.
 
