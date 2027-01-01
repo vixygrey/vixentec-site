@@ -1,7 +1,7 @@
 ---
 status: partly-built
-decisions: [access-logs, cdk-typescript, ci-cd-with-oidc, headline-wording, mail-on-google-workspace, route53-domain, theme-on-the-site]
-specs: [content, copy-integrity, delivery, dns, hosting, privacy, quality, resume, security]
+decisions: [access-logs, cdk-typescript, ci-cd-with-oidc, headline-wording, mail-on-google-workspace, route53-domain, static-hosting, theme-on-the-site]
+specs: [caching, content, copy-integrity, delivery, dns, hosting, privacy, quality, resume, security, workflows]
 ---
 
 # Design
@@ -132,19 +132,19 @@ One stack, `VixentecSite`, deployed to `us-east-1` so the ACM certificate and th
 
 | Construct | Key settings |
 |---|---|
-| `route53.PublicHostedZone` | vixentec.com; `removalPolicy: RETAIN` (a recreated zone gets new nameservers, which would break DNS and mail until the registrar is updated); CAA record `0 issue "amazon.com"`; Google Workspace MX, SPF, DKIM, DMARC and verification records (§6.1) |
+| `route53.PublicHostedZone` | vixentec.com; `removalPolicy: RETAIN` (HOSTING-14; a recreated zone gets new nameservers, which would break DNS and mail until the registrar is updated); CAA record `0 issue "amazon.com"`; Google Workspace MX, SPF, DKIM, DMARC and verification records (§6.1) |
 | `acm.Certificate` | apex + www, DNS validation |
-| `s3.Bucket` | `blockPublicAccess: BLOCK_ALL`, `enforceSSL`, `versioned`, `encryption: S3_MANAGED`, `removalPolicy: RETAIN` |
+| `s3.Bucket` | `blockPublicAccess: BLOCK_ALL` (SECURITY-7), `enforceSSL` (SECURITY-19), `versioned` (HOSTING-15), `encryption: S3_MANAGED` (SECURITY-18), `removalPolicy: RETAIN` (HOSTING-14) |
 | `cloudfront.Distribution` | S3 origin with OAC; `enableLogging: true` to the log bucket with prefix `cf/`; `viewerProtocolPolicy: REDIRECT_TO_HTTPS`; `minimumProtocolVersion: TLS_V1_2_2021`; `defaultRootObject: index.html`; `priceClass: PRICE_CLASS_100`; HTTP/2 and HTTP/3 |
 | Log bucket | `blockPublicAccess: BLOCK_ALL`, `enforceSSL`, `encryption: S3_MANAGED`, ACLs enabled for CloudFront log delivery (`objectOwnership: OBJECT_WRITER`), lifecycle rule expiring objects after 7 days (PRIVACY-5 to PRIVACY-7) |
 | `cloudfront.Function` | viewer-request www → apex 301 |
 | `cloudfront.ResponseHeadersPolicy` | §4 |
 | Error responses | 403 and 404 → `/404.html` with status 404 |
-| `s3deploy.BucketDeployment` | source `../site`, `distribution` + `distributionPaths: ['/*']` for invalidation; `resume.pdf` gets `Content-Type: application/pdf` and `Content-Disposition: inline; filename="Grey-Vixfen-Resume.pdf"` |
+| `s3deploy.BucketDeployment` | source `../site`, `distribution` + `distributionPaths: ['/*']` for invalidation; `resume.pdf` gets `Content-Type: application/pdf` and `Content-Disposition: inline; filename="Grey-Vixfen-Resume.pdf"` (RESUME-6) |
 | `route53.ARecord` / `AaaaRecord` | apex and www → distribution |
 | `budgets.CfnBudget` | $5/month, email alert at 80% and 100% (HOSTING-7 to HOSTING-8). The address comes from the `BUDGET_ALERT_EMAIL` variable on the GitHub `production` environment, never from the repo; PR synth uses `alerts@example.com` |
 
-Caching: HTML and PDF use a short TTL (5 minutes) so updates show quickly even without invalidation; CSS and fonts use a long TTL (one year, `immutable`). Fonts never change in place. The stylesheet carries a hand-bumped version in its name (`site.v1.css`, then `site.v2.css`): any CSS change renames the file and updates the `<link>` in `index.html` and `404.html` in the same pull request. There is no build step, so the rename is manual, and the CI link and markup checks catch a missed reference. The `/*` invalidation refreshes CloudFront's edge caches but not visitors' browsers, which is why the name changes.
+Caching: HTML and PDF use a short TTL (5 minutes, CACHE-5) so updates show quickly even without invalidation; CSS and fonts use a long TTL (one year, `immutable`, CACHE-4). Fonts never change in place. The stylesheet carries a hand-bumped version in its name (`site.v1.css`, then `site.v2.css`; CACHE-1), so a CSS change renames the file and updates every page's `<link>` in the same pull request (CACHE-2, CACHE-3). There is no build step, so the rename is manual, and the CI link and markup checks catch a missed reference. The `/*` invalidation refreshes CloudFront's edge caches but not visitors' browsers, which is why the name changes.
 
 Expected cost: Route 53 hosted zone $0.50/month, .com registration about $15/year, plus pennies of S3 and CloudFront within the free tier. (HOSTING-7 to HOSTING-8)
 
@@ -211,17 +211,17 @@ merge to main ─► deploy.yml: same checks → assume role via OIDC → cdk de
 - Branch protection on `main`: a pull request, with every `check.yml` job passing (DELIVERY-9).
 - A `PRIVACY_DENYLIST` repository secret holds the self-hosted server's hostnames, domains and IPs, one per line. Until the secret exists (the server's domain hasn't been bought yet) and on pull requests from forks, which get no secrets, the job skips with a warning annotation on every run. Once set, it enforces.
 - All third-party actions pinned to commit SHAs (DELIVERY-6); Dependabot keeps them and npm packages current.
-- `permissions: id-token: write, contents: read` on the deploy job only.
+- `permissions: id-token: write, contents: read` on the deploy job, the only job with `id-token: write` (WORKFLOW-2).
 
 **Day-to-day:** edit `site/` (or swap `resume.pdf`), open a pull request, merge. That works from GitHub on the iPad or phone too, with no AWS credentials needed on any device.
 
 **Public repository.** The repo is public, which works with this pipeline unchanged. GitHub OIDC, environments and deployment branch rules are all available to public repos at no cost. What follows from it:
 
 - Workflow logs are public, so no step echoes secrets, environment variables or AWS identifiers (DELIVERY-7), and the denylist check prints only file and line, never the matched term.
-- Pull requests from forks run `check.yml` with read-only tokens and no secrets. They cannot assume the deploy role: the role trusts only the `production` environment, which only `main` can use. `pull_request_target` is never used.
-- Repository setting: require approval before running workflows for all outside contributors.
+- Pull requests from forks run `check.yml` with read-only tokens and no secrets. They cannot assume the deploy role: the role trusts only the `production` environment, which only `main` can use. No workflow uses `pull_request_target` (WORKFLOW-1).
+- The repository requires approval before workflows run for outside contributors (WORKFLOW-3).
 - `cdk synth` in `check.yml` needs no AWS credentials (no context lookups; `cdk.context.json` is gitignored).
 
-**Local guards.** `scripts/install-hooks.sh` installs the pre-commit framework hooks from `.pre-commit-config.yaml` (revisions pinned to SHAs) and creates the local denylist at `.git/info/privacy-denylist`, outside the tree. Hooks on commit: file hygiene, `gitleaks` with the repo's `.gitleaks.toml` (default rules plus AWS account, hosted zone and distribution IDs, with the placeholders allowed), `editorconfig-checker`, `shellcheck` on the shell scripts, `actionlint` on the workflows, `scripts/check-action-pins.py` on the workflows' `uses:` pins, the denylist, and a Conventional Commits check on the message.
+**Local guards.** `scripts/install-hooks.sh` installs the pre-commit framework hooks from `.pre-commit-config.yaml` (revisions pinned to SHAs, WORKFLOW-4) and creates the local denylist at `.git/info/privacy-denylist`, outside the tree. Hooks on commit: file hygiene, `gitleaks` with the repo's `.gitleaks.toml` (default rules plus AWS account, hosted zone and distribution IDs, with the placeholders allowed), `editorconfig-checker`, `shellcheck` on the shell scripts, `actionlint` on the workflows, `scripts/check-action-pins.py` on the workflows' `uses:` pins, the denylist, and a Conventional Commits check on the message.
 
-**Rollback:** revert the commit and merge; the bucket is versioned as a backstop.
+**Rollback:** revert the commit and merge; the bucket's earlier versions are a backstop (HOSTING-15).
