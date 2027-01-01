@@ -12,7 +12,7 @@ The cost is that leaving Google later is its own project.
 
 ## Decision
 
-- A later move off Google never runs on the personal cloud. [Design §6.3](../design.md) weighs a privacy-focused hosted provider against self-hosted mail in a VixenTec-only AWS account, and recommends the hosted provider.
+- A later move off Google never runs on the personal cloud. [#130](https://github.com/vixygrey/vixentec-site/issues/130) weighs a privacy-focused hosted provider against self-hosted mail in a VixenTec-only AWS account, and recommends the hosted provider.
 - No record in the vixentec.com zone points at the personal cloud, now or after the move (HOSTING-5).
 
 ## Options considered
@@ -24,7 +24,7 @@ The cost is that leaving Google later is its own project.
 ## Consequences
 
 Launch needs no mail work beyond carrying the Workspace records into Route 53 ([route53-domain](route53-domain.md)).
-Leaving Google later follows the cut-over steps in design §6.3.
+Leaving Google later follows the cut-over steps in [#130](https://github.com/vixygrey/vixentec-site/issues/130).
 
 ## History
 
