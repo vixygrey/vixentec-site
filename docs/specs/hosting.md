@@ -22,7 +22,7 @@ The site is static, hosted on AWS with CDK, kept apart from Grey's self-hosted s
 - **HOSTING-3:** The site MUST have its own CDK app and stack, sharing no resources with the self-hosted server's stacks.
   Check: review of `infra/`.
 - **HOSTING-4:** The files under `site/` MUST NOT name a hostname of the self-hosted server.
-  Check: the privacy denylist job (`scripts/check-denylist.sh --all`), which skips with a warning until task T1.12 sets the denylist.
+  Check: the privacy denylist job (`scripts/check-denylist.sh --all`), which skips with a warning until issue #8 sets the denylist.
 - **HOSTING-5:** The vixentec.com zone MUST NOT hold a DNS record that points at the self-hosted server, whichever provider hosts its mail.
   Check: review of the zone when a record changes.
 - **HOSTING-6:** `https://www.vixentec.com/*` MUST redirect (301) to the same path on `https://vixentec.com`.
