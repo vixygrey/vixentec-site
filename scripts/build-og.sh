@@ -1,5 +1,5 @@
 #!/usr/bin/env bash
-# Render scripts/og/og.html to site/og.png (1200×630, tasks T1.4) with
+# Render scripts/og/og.html to site/og.png (1200×630, QUALITY-5) with
 # headless Chrome. Re-run after changing the headline or the palette.
 set -euo pipefail
 

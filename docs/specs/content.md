@@ -30,7 +30,7 @@ The rules for that copy are in [copy-integrity](copy-integrity.md).
   Example: a project whose README says it is in design is labelled design stage.
   Check: review against each repository's README when the card or the README changes.
 - **CONTENT-7:** The project cards MUST NOT name or link a hostname of the self-hosted server.
-  Check: the privacy denylist job (`scripts/check-denylist.sh --all`), which skips with a warning until task T1.12 sets the denylist.
+  Check: the privacy denylist job (`scripts/check-denylist.sh --all`), which skips with a warning until issue #8 sets the denylist.
 - **CONTENT-8:** The page MUST list VixenTec's services for healthcare and other regulated industries (Fractional CIO/CTO, Platform modernization, Moving to AWS, and AI transformation), with a callout that Grey takes adjacent work.
   Example: "Outside healthcare, too. I take on other work in my wheelhouse, especially AI transformation, platform architecture and developer tooling."
   Check: review of the Services section.
