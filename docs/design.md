@@ -238,21 +238,3 @@ merge to main ─► deploy.yml: same checks → assume role via OIDC → cdk de
 **Local guards.** `scripts/install-hooks.sh` installs the pre-commit framework hooks from `.pre-commit-config.yaml` (revisions pinned to SHAs) and creates the local denylist at `.git/info/privacy-denylist`, outside the tree. Hooks on commit: file hygiene, `gitleaks` with the repo's `.gitleaks.toml` (default rules plus AWS account, hosted zone and distribution IDs, with the placeholders allowed), `editorconfig-checker`, `shellcheck` on the shell scripts, `actionlint` on the workflows, `scripts/check-action-pins.py` on the workflows' `uses:` pins, the denylist, and a Conventional Commits check on the message.
 
 **Rollback:** revert the commit and merge; the bucket is versioned as a backstop.
-
-## 8. Verification
-
-| Check | Tool | Requirement |
-|---|---|---|
-| CDK assertions: bucket private, OAC set, TLS policy, headers policy attached, log bucket expiry 7 days, deploy role trust limited to the `production` environment subject | `infra/test` (Jest), run in CI | SECURITY-1, SECURITY-4, SECURITY-7, SECURITY-14 to SECURITY-16, PRIVACY-5 to PRIVACY-6, DELIVERY-4, DELIVERY-13 |
-| Only same-origin requests | Browser network panel | PRIVACY-3 to PRIVACY-4 |
-| Headers grade | securityheaders.com | SECURITY-4 to SECURITY-6, SECURITY-15 to SECURITY-16 |
-| Direct S3 request is 403 | `curl` the bucket endpoint | SECURITY-7 to SECURITY-8 |
-| www redirect | `curl -I https://www.vixentec.com/` | HOSTING-6 |
-| Accessibility and performance | Lighthouse mobile, axe | QUALITY-1 to QUALITY-4 |
-| PDF metadata clean | `exiftool resume.pdf` | RESUME-1 to RESUME-4 |
-| No markup the CSP blocks, and one stylesheet version on every page | `scripts/check-markup.py` (hook and CI) | SECURITY-4 to SECURITY-6 |
-| Every external link answers 2xx without a redirect | `scripts/check-links.py --external` (weekly, `external-links.yml`) | DELIVERY-8, DELIVERY-14 to DELIVERY-15 |
-| Every local link, asset and `#fragment` in `site/` resolves | `scripts/check-links.py` (hook and CI) | DELIVERY-1 |
-| `security.txt` follows RFC 9116 and expires between 30 days and a year from now | `scripts/check-security-txt.py` (hook, CI and weekly) | SECURITY-12 to SECURITY-13 |
-| Every `uses:` in the workflows pinned to a commit SHA, or a `docker://` image to its digest | `scripts/check-action-pins.py` (hook, so the `pre-commit hooks` job) | DELIVERY-6 |
-| No secrets, AWS identifiers or server hostnames in the repo | `gitleaks`, privacy denylist (hooks and CI) | HOSTING-3 to HOSTING-5, DELIVERY-1, DELIVERY-7 |
