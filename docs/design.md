@@ -10,6 +10,8 @@ How vixentec.com is built. Requirement IDs, such as `CONTENT-1`, refer to the sp
 
 ## 1. Architecture
 
+> **Target design, not built:** #111.
+
 ```text
 Browser
   │  HTTPS (TLS 1.2+, HSTS)
@@ -49,7 +51,13 @@ vixentec-site/
 │   ├── resume.pdf
 │   ├── robots.txt
 │   └── .well-known/security.txt
-├── scripts/          hooks, denylist, build-fonts.py, build-og.sh
+└── scripts/          hooks, denylist, build-fonts.py, build-og.sh
+```
+
+> **Target design, not built:** #111.
+
+```text
+vixentec-site/
 └── infra/            CDK app (TypeScript)
     ├── bin/site.ts
     ├── lib/site-stack.ts
@@ -111,6 +119,8 @@ Content max width 1120 px. Card rows use flex-wrap with sensible minimum widths 
 
 ## 4. Security headers
 
+> **Target design, not built:** #120.
+
 Attached by a CloudFront response headers policy, so they apply to every object including the PDF (SECURITY-4 to SECURITY-6, SECURITY-15 to SECURITY-16):
 
 ```text
@@ -128,6 +138,8 @@ Permissions-Policy: camera=(), microphone=(), geolocation=(), payment=(), usb=()
 
 ## 5. CDK stack
 
+> **Target design, not built:** #111.
+
 One stack, `VixentecSite`, deployed to `us-east-1` so the ACM certificate and the distribution live in the same region.
 
 | Construct | Key settings |
@@ -144,6 +156,8 @@ One stack, `VixentecSite`, deployed to `us-east-1` so the ACM certificate and th
 | `route53.ARecord` / `AaaaRecord` | apex and www → distribution |
 | `budgets.CfnBudget` | $5/month, email alert at 80% and 100% (HOSTING-7 to HOSTING-8). The address comes from the `BUDGET_ALERT_EMAIL` variable on the GitHub `production` environment, never from the repo; PR synth uses `alerts@example.com` |
 
+> **Target design, not built:** #10.
+
 Caching: HTML and PDF use a short TTL (5 minutes, CACHE-5) so updates show quickly even without invalidation; CSS and fonts use a long TTL (one year, `immutable`, CACHE-4). Fonts never change in place. The stylesheet carries a hand-bumped version in its name (`site.v1.css`, then `site.v2.css`; CACHE-1), so a CSS change renames the file and updates every page's `<link>` in the same pull request (CACHE-2, CACHE-3). There is no build step, so the rename is manual, and the CI link and markup checks catch a missed reference. The `/*` invalidation refreshes CloudFront's edge caches but not visitors' browsers, which is why the name changes.
 
 Expected cost: Route 53 hosted zone $0.50/month, .com registration about $15/year, plus pennies of S3 and CloudFront within the free tier. (HOSTING-7 to HOSTING-8)
@@ -151,6 +165,8 @@ Expected cost: Route 53 hosted zone $0.50/month, .com registration about $15/yea
 ## 6. Domain, email and the server boundary
 
 ### 6.1 Email
+
+> **Target design, not built:** #115.
 
 VixenTec mail stays on Google Workspace (Gmail). The vixentec.com zone holds only Google's mail records, so nothing in it points at the self-hosted server. (HOSTING-5)
 
@@ -168,6 +184,8 @@ Records to carry over from Namecheap exactly as they are today:
 The mail records live in the CDK stack alongside the site records, so the whole zone is in code.
 
 ### 6.2 Moving the domain from Namecheap to Route 53
+
+> **Target design, not built:** #124.
 
 Order matters: move DNS first, then the registration, so mail never stops.
 
@@ -198,12 +216,16 @@ merge to main ─► deploy.yml: same checks → assume role via OIDC → cdk de
                              └─ BucketDeployment uploads site/ and invalidates CloudFront
 ```
 
+> **Target design, not built:** #112.
+
 **AWS side (in the VixenTec account, defined in CDK):**
 
 - `iam.OpenIdConnectProvider` for `token.actions.githubusercontent.com`.
 - A `GitHubDeployRole` whose trust policy accepts only the subject `repo:vixygrey/vixentec-site:environment:production` with audience `sts.amazonaws.com` (DELIVERY-4). When a job runs in a GitHub environment, the token's `sub` names the environment, not the branch, so a `ref:refs/heads/main` condition would never match the deploy job. The branch limit comes from the environment's deployment rule, which allows only `main` (below). Together they mean only `main` can get credentials.
 - The role may only assume the CDK bootstrap roles (`cdk-hnb659fds-*`) in this account and region (DELIVERY-13). CDK's own roles do the actual deployment, so the GitHub role itself holds almost no permissions.
 - The OIDC provider and deploy role live in a small separate stack, `VixentecCiCd`, deployed once by hand from Grey's terminal. Everything after that ships through CI.
+
+> **Target design, not built:** #114.
 
 **GitHub side:**
 
