@@ -13,7 +13,7 @@ The page does two jobs:
 - It is the professional link for full-time applications (director, principal and architect roles).
 - It is the front door for VixenTec's fractional CIO/CTO work in healthcare and other regulated industries, plus AI transformation and other work in Grey's wheelhouse.
 
-> **Status: early development.** Phase 1 (repo and content) is done, apart from the step that waits on a domain purchase: the page is built in `site/` and the repo guards and privacy checks run on every pull request. The web résumé (Phase 2) is under way: `site/resume.html` and `site/resume.pdf` are in place. Nothing is deployed yet; the AWS infrastructure in `infra/` comes in Phase 3. See `docs/tasks.md`.
+> **Status: early development.** The page is built in `site/`, and the repo guards and privacy checks run on every pull request; the privacy denylist waits on a domain purchase (#8). The web résumé is in place as `site/resume.html` and `site/resume.pdf`, and the [Résumé](https://github.com/vixygrey/vixentec-site/milestone/1) milestone takes off what must not be public. Nothing is deployed yet: the AWS infrastructure in `infra/` comes with the [Infrastructure](https://github.com/vixygrey/vixentec-site/milestone/2) milestone, then the [Launch](https://github.com/vixygrey/vixentec-site/milestone/3) checks, and [After launch](https://github.com/vixygrey/vixentec-site/milestone/4) holds the hardening that follows.
 
 ## What's here
 
@@ -31,7 +31,6 @@ The page does two jobs:
 - [docs/overview.md](docs/overview.md): why the site exists, who it's for, and what it deliberately isn't.
 - [docs/specs/](docs/specs/README.md): what the site and its hosting must do, one spec per file, each requirement with the check that proves it.
 - [docs/design.md](docs/design.md): how it's built: page structure, AWS architecture, security headers, and deploy flow.
-- [docs/tasks.md](docs/tasks.md): the build plan, in order, traced to requirements.
 - [.assets/BRAND.md](.assets/BRAND.md): VixenTec's room, palette tokens, and voice on the estate.
 
 ## Principles
@@ -44,7 +43,7 @@ The page does two jobs:
 
 ## Deploying
 
-*Planned: this arrives with the AWS infrastructure in `infra/` (Phase 3). Nothing is deployed yet.*
+*Planned: this arrives with the AWS infrastructure in `infra/` (the [Infrastructure](https://github.com/vixygrey/vixentec-site/milestone/2) milestone). Nothing is deployed yet.*
 
 Merges to `main` will deploy automatically through GitHub Actions, which signs in to AWS with OIDC (no stored keys). Pull requests run the checks first. To change the page or swap the résumé: edit `site/`, open a pull request, merge.
 
