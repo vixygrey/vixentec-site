@@ -61,7 +61,7 @@ vixentec-site/
 
 ### 3.1 From canvas to production
 
-The approved design lives on the design canvas. Production is a hand port to plain HTML and CSS: the canvas markup uses an editor runtime that must not ship. The port keeps the canvas's structure and copy, and moves inline styles into the stylesheet (`css/site.v3.css`). The colours, type and hero art have since moved to the estate theme (§3.3), which supersedes the canvas on those points.
+The approved design lives on the design canvas. Production is a hand port to plain HTML and CSS: the canvas markup uses an editor runtime, a script that SECURITY-6's markup check refuses. The port keeps the canvas's structure and copy, and moves inline styles into the stylesheet (`css/site.v3.css`). The colours, type and hero art have since moved to the estate theme (§3.3), which supersedes the canvas on those points.
 
 ### 3.2 Structure
 
@@ -95,7 +95,7 @@ Estate, the theme shared across vixygrey's repositories, from `theme/palette.jso
 
 The palette also defines `selection`, `comment`, `red` and `yellow`; the page doesn't use them.
 
-All text colours above pass 4.5:1 on `bg` and `panel`; the lowest is `dim` on `panel` at 6.06:1. Don't put `dim` on anything lighter than `panel` (QUALITY-1 to QUALITY-2).
+All text colours above pass 4.5:1 on `bg` and `panel`; the lowest is `dim` on `panel` at 6.06:1. Nothing lighter than `panel` sits behind `dim` text, which keeps every pair above QUALITY-1's 4.5:1.
 
 Type: Liberation Serif (headline, section titles, card titles, brand; regular and italic, weight 400 only), Inter (body and path-card titles), JetBrains Mono (labels, tags). Self-hosted as Latin-subset `woff2` with `font-display: swap`, built by `scripts/build-fonts.py`. All three are SIL OFL. (PRIVACY-3 to PRIVACY-4)
 
@@ -103,7 +103,7 @@ Hero art: `img/hero.svg`, a full moon behind a blossoming branch, drawn in the e
 
 ### 3.4 Responsive behaviour
 
-Content max width 1120 px. Card rows use flex-wrap with sensible minimum widths so they stack at phone width. Headline uses `clamp(40px, 6vw, 68px)`. No `100vh` traps, no horizontal scroll at 390 px.
+Content max width 1120 px. Card rows use flex-wrap with sensible minimum widths so they stack at phone width. Headline uses `clamp(40px, 6vw, 68px)`. Nothing uses `100vh`, and nothing scrolls sideways at 390 px (QUALITY-2).
 
 ### 3.5 Head metadata
 
@@ -122,9 +122,9 @@ Referrer-Policy: no-referrer
 Permissions-Policy: camera=(), microphone=(), geolocation=(), payment=(), usb=()
 ```
 
-`script-src` is absent, so `default-src 'none'` blocks all scripts. Inline styles are not allowed; everything lives in the stylesheet. `scripts/check-markup.py` fails CI on any markup the policy would block, so a browser never drops it silently.
+`script-src` is absent, so `default-src 'none'` blocks all scripts. Every style lives in the stylesheet, since the policy blocks inline styles. `scripts/check-markup.py` fails CI on any markup the policy would block, so a browser never drops it silently (SECURITY-6).
 
-**HSTS and subdomains.** `includeSubDomains` makes browsers use HTTPS on every `*.vixentec.com` name, so no subdomain may serve plain HTTP only. Google Workspace custom URLs (for example a `mail` CNAME to `ghs.googlehosted.com`) are HTTP-only and would break. The record snapshot (§6.2 step 1) must list every subdomain. Any HTTP-only one is dropped from the zone; they are shortcuts, not mail delivery. MX, SPF, DKIM and DMARC records are unaffected because HSTS applies only to browsers.
+**HSTS and subdomains.** `includeSubDomains` makes browsers use HTTPS on every `*.vixentec.com` name, so a subdomain that serves plain HTTP only breaks, and DNS-1 holds every web name in the zone to HTTPS. Google Workspace custom URLs (for example a `mail` CNAME to `ghs.googlehosted.com`) are HTTP-only and would break. The record snapshot (§6.2 step 1) lists every subdomain, and any HTTP-only one is dropped from the zone; they are shortcuts, not mail delivery. MX, SPF, DKIM and DMARC records are unaffected because HSTS applies only to browsers.
 
 ## 5. CDK stack
 
@@ -161,7 +161,7 @@ Records to carry over from Namecheap exactly as they are today:
 | MX | Google Workspace MX (`smtp.google.com`, or the older five `aspmx` hosts if that's what's set) |
 | TXT (apex) | SPF: `v=spf1 include:_spf.google.com ~all` |
 | TXT `google._domainkey` | DKIM public key from the Workspace admin console |
-| TXT `_dmarc` | DMARC, starting at `p=none` with reports, then `p=quarantine` (DNS-2 to DNS-5). The report address comes from a `production` environment variable, as the budget's does, never from the repo (DELIVERY-7) |
+| TXT `_dmarc` | DMARC, starting at `p=none` with reports, then `p=quarantine` (DNS-2 to DNS-5). The report address comes from a `production` environment variable, as the budget's does, so the repository holds no email address (DELIVERY-7) |
 | TXT (apex) | `google-site-verification=…` and any other verification strings |
 | Anything else | Every other record in Namecheap's Advanced DNS (CNAMEs for Workspace, etc.) |
 
@@ -214,23 +214,23 @@ merge to main ─► deploy.yml: same checks → assume role via OIDC → cdk de
 **AWS side (in the VixenTec account, defined in CDK):**
 
 - `iam.OpenIdConnectProvider` for `token.actions.githubusercontent.com`.
-- A `GitHubDeployRole` whose trust policy accepts only the subject `repo:vixygrey/vixentec-site:environment:production` with audience `sts.amazonaws.com`. When a job runs in a GitHub environment, the token's `sub` names the environment, not the branch, so a `ref:refs/heads/main` condition would never match the deploy job. The branch limit comes from the environment's deployment rule, which allows only `main` (below). Together they mean only `main` can get credentials.
-- The role may only assume the CDK bootstrap roles (`cdk-hnb659fds-*`) in this account and region. CDK's own roles do the actual deployment, so the GitHub role itself holds almost no permissions.
+- A `GitHubDeployRole` whose trust policy accepts only the subject `repo:vixygrey/vixentec-site:environment:production` with audience `sts.amazonaws.com` (DELIVERY-4). When a job runs in a GitHub environment, the token's `sub` names the environment, not the branch, so a `ref:refs/heads/main` condition would never match the deploy job. The branch limit comes from the environment's deployment rule, which allows only `main` (below). Together they mean only `main` can get credentials.
+- The role may only assume the CDK bootstrap roles (`cdk-hnb659fds-*`) in this account and region (DELIVERY-13). CDK's own roles do the actual deployment, so the GitHub role itself holds almost no permissions.
 - The OIDC provider and deploy role live in a small separate stack, `VixentecCiCd`, deployed once by hand from Grey's terminal. Everything after that ships through CI.
 
 **GitHub side:**
 
-- A `production` environment whose deployment branch rule allows only `main` (selected branches, not "all branches"), holding the role ARN as a variable (not a secret, and not a key).
-- Branch protection on `main`: pull request required, every `check.yml` job must pass.
+- A `production` environment whose deployment branch rule allows only `main` (selected branches, not "all branches"; DELIVERY-12), holding the role ARN as a variable (not a secret, and not a key).
+- Branch protection on `main`: a pull request, with every `check.yml` job passing (DELIVERY-9).
 - A `PRIVACY_DENYLIST` repository secret holds the self-hosted server's hostnames, domains and IPs, one per line. Until the secret exists (the server's domain hasn't been bought yet) and on pull requests from forks, which get no secrets, the job skips with a warning annotation on every run. Once set, it enforces.
-- All third-party actions pinned to commit SHAs; Dependabot keeps them and npm packages current.
+- All third-party actions pinned to commit SHAs (DELIVERY-6); Dependabot keeps them and npm packages current.
 - `permissions: id-token: write, contents: read` on the deploy job only.
 
 **Day-to-day:** edit `site/` (or swap `resume.pdf`), open a pull request, merge. That works from GitHub on the iPad or phone too, with no AWS credentials needed on any device.
 
 **Public repository.** The repo is public, which works with this pipeline unchanged. GitHub OIDC, environments and deployment branch rules are all available to public repos at no cost. What follows from it:
 
-- Workflow logs are public. Never echo secrets, environment variables or AWS identifiers; the denylist check prints only file and line, never the matched term.
+- Workflow logs are public, so no step echoes secrets, environment variables or AWS identifiers (DELIVERY-7), and the denylist check prints only file and line, never the matched term.
 - Pull requests from forks run `check.yml` with read-only tokens and no secrets. They cannot assume the deploy role: the role trusts only the `production` environment, which only `main` can use. `pull_request_target` is never used.
 - Repository setting: require approval before running workflows for all outside contributors.
 - `cdk synth` in `check.yml` needs no AWS credentials (no context lookups; `cdk.context.json` is gitignored).
@@ -238,21 +238,3 @@ merge to main ─► deploy.yml: same checks → assume role via OIDC → cdk de
 **Local guards.** `scripts/install-hooks.sh` installs the pre-commit framework hooks from `.pre-commit-config.yaml` (revisions pinned to SHAs) and creates the local denylist at `.git/info/privacy-denylist`, outside the tree. Hooks on commit: file hygiene, `gitleaks` with the repo's `.gitleaks.toml` (default rules plus AWS account, hosted zone and distribution IDs, with the placeholders allowed), `editorconfig-checker`, `shellcheck` on the shell scripts, `actionlint` on the workflows, `scripts/check-action-pins.py` on the workflows' `uses:` pins, the denylist, and a Conventional Commits check on the message.
 
 **Rollback:** revert the commit and merge; the bucket is versioned as a backstop.
-
-## 8. Verification
-
-| Check | Tool | Requirement |
-|---|---|---|
-| CDK assertions: bucket private, OAC set, TLS policy, headers policy attached, log bucket expiry 7 days, deploy role trust limited to the `production` environment subject | `infra/test` (Jest), run in CI | SECURITY-1, SECURITY-4, SECURITY-7, SECURITY-14 to SECURITY-16, PRIVACY-5 to PRIVACY-6, DELIVERY-4, DELIVERY-13 |
-| Only same-origin requests | Browser network panel | PRIVACY-3 to PRIVACY-4 |
-| Headers grade | securityheaders.com | SECURITY-4 to SECURITY-6, SECURITY-15 to SECURITY-16 |
-| Direct S3 request is 403 | `curl` the bucket endpoint | SECURITY-7 to SECURITY-8 |
-| www redirect | `curl -I https://www.vixentec.com/` | HOSTING-6 |
-| Accessibility and performance | Lighthouse mobile, axe | QUALITY-1 to QUALITY-4 |
-| PDF metadata clean | `exiftool resume.pdf` | RESUME-1 to RESUME-4 |
-| No markup the CSP blocks, and one stylesheet version on every page | `scripts/check-markup.py` (hook and CI) | SECURITY-4 to SECURITY-6 |
-| Every external link answers 2xx without a redirect | `scripts/check-links.py --external` (weekly, `external-links.yml`) | DELIVERY-8, DELIVERY-14 to DELIVERY-15 |
-| Every local link, asset and `#fragment` in `site/` resolves | `scripts/check-links.py` (hook and CI) | DELIVERY-1 |
-| `security.txt` follows RFC 9116 and expires between 30 days and a year from now | `scripts/check-security-txt.py` (hook, CI and weekly) | SECURITY-12 to SECURITY-13 |
-| Every `uses:` in the workflows pinned to a commit SHA, or a `docker://` image to its digest | `scripts/check-action-pins.py` (hook, so the `pre-commit hooks` job) | DELIVERY-6 |
-| No secrets, AWS identifiers or server hostnames in the repo | `gitleaks`, privacy denylist (hooks and CI) | HOSTING-3 to HOSTING-5, DELIVERY-1, DELIVERY-7 |
