@@ -1,5 +1,5 @@
 ---
-status: proposed
+status: accepted
 area: hosting
 scope: repo
 ---
