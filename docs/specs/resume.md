@@ -26,6 +26,9 @@ It must not publish more about Grey than a hiring manager needs.
   Check: review before each change to the résumé merges.
 - **RESUME-5:** The résumé MUST name a past venture only if the pull request that adds it records Grey's approval to publish it.
   Check: review of that pull request.
+- **RESUME-6:** When a browser requests `/resume.pdf`, the site MUST answer with `Content-Type: application/pdf` and `Content-Disposition: inline; filename="Grey-Vixfen-Resume.pdf"`.
+  Why: [static-hosting](../decisions/static-hosting.md)
+  Check: analysis of the synthesized template by a CDK assertion test in `infra/`, and a demonstration with `curl -I` on `/resume.pdf` after deploy.
 
 ## Non-goals
 
@@ -41,3 +44,4 @@ It must not publish more about Grey than a hiring manager needs.
 - 2026-12-22: RESUME-3 opens in the EARS form, because Muniment's requirement-areas asks for it (#80); [the old text](https://github.com/vixygrey/vixentec-site/blob/68fa3c92a74a755833d5b25e02c6887cb50874ff/docs/requirements/resume.md).
 - 2026-12-24: RESUME-4 splits off RESUME-5; RESUME-2 to RESUME-5 name what they cover, because each requirement should hold one testable behaviour (#81); [the old text](https://github.com/vixygrey/vixentec-site/blob/e9518e558d7e80b6f0a1b8586871f0dc99a73ed2/docs/requirements/resume.md).
 - 2026-12-25: RESUME-4 cites COPY-2 to COPY-4 and COPY-6, the new IDs of CONTENT-11 to CONTENT-13 and CONTENT-18, and no longer holds the résumé to the page's Experience rule, now COPY-5, because the résumé's Experience section gives scope and results (#85); [the old text](https://github.com/vixygrey/vixentec-site/blob/379e14bb480a2aa035efea78b514eb2ead6b4723/docs/requirements/resume.md).
+- 2027-01-01: added RESUME-6, because the design set the PDF's headers and no requirement did (#74); [the old text](https://github.com/vixygrey/vixentec-site/blob/d27eeb20c4ae30dcfad4965f46b86534d9e5d2e6/docs/specs/resume.md).

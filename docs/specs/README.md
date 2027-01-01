@@ -10,12 +10,14 @@ The site has no test runner outside the CDK assertion tests in `infra/`, so ever
 | :--- | :--- | ---: | :--- |
 | [Page content](content.md) | `CONTENT` | 13 | [headline-wording](../decisions/headline-wording.md), [theme-on-the-site](../decisions/theme-on-the-site.md) |
 | [Copy integrity](copy-integrity.md) | `COPY` | 6 | [headline-wording](../decisions/headline-wording.md) |
-| [Résumé](resume.md) | `RESUME` | 5 | [theme-on-the-site](../decisions/theme-on-the-site.md) |
+| [Résumé](resume.md) | `RESUME` | 6 | [theme-on-the-site](../decisions/theme-on-the-site.md), [static-hosting](../decisions/static-hosting.md) |
 | [Privacy](privacy.md) | `PRIVACY` | 7 | [access-logs](../decisions/access-logs.md) |
-| [Security](security.md) | `SECURITY` | 12 | [route53-domain](../decisions/route53-domain.md) |
+| [Security](security.md) | `SECURITY` | 14 | [route53-domain](../decisions/route53-domain.md), [static-hosting](../decisions/static-hosting.md) |
 | [DNS and mail](dns.md) | `DNS` | 5 | [route53-domain](../decisions/route53-domain.md), [mail-on-google-workspace](../decisions/mail-on-google-workspace.md) |
-| [Hosting](hosting.md) | `HOSTING` | 13 | [route53-domain](../decisions/route53-domain.md), [mail-on-google-workspace](../decisions/mail-on-google-workspace.md), [cdk-typescript](../decisions/cdk-typescript.md) |
+| [Hosting](hosting.md) | `HOSTING` | 15 | [route53-domain](../decisions/route53-domain.md), [mail-on-google-workspace](../decisions/mail-on-google-workspace.md), [cdk-typescript](../decisions/cdk-typescript.md), [static-hosting](../decisions/static-hosting.md) |
+| [Caching](caching.md) | `CACHE` | 5 | [static-hosting](../decisions/static-hosting.md) |
 | [Delivery](delivery.md) | `DELIVERY` | 15 | [ci-cd-with-oidc](../decisions/ci-cd-with-oidc.md) |
+| [Workflows](workflows.md) | `WORKFLOW` | 4 | [ci-cd-with-oidc](../decisions/ci-cd-with-oidc.md) |
 | [Quality](quality.md) | `QUALITY` | 5 | [theme-on-the-site](../decisions/theme-on-the-site.md) |
 
 The site serves no blog, contact form, newsletter, analytics, comments, CMS, client-side framework, or server-side code, and no pages beyond the home page, the résumé, and the 404; each spec's Non-goals say which of these it rules out.

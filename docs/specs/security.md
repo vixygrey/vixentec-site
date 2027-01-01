@@ -40,6 +40,13 @@ The vixentec.com zone and its mail records are in [dns](dns.md).
   Check: a CDK assertion test in `infra/`, and the deployed response headers.
 - **SECURITY-16:** The distribution's responses from the bucket and its error pages MUST each carry a `Permissions-Policy` that sets at least `camera`, `microphone`, `geolocation`, `payment`, and `usb` to `()`.
   Check: a CDK assertion test in `infra/`, and the deployed response headers.
+- **SECURITY-18:** The site bucket MUST encrypt every object at rest with S3-managed keys (SSE-S3).
+  Why: [static-hosting](../decisions/static-hosting.md)
+  Check: analysis of the synthesized template, by a CDK assertion test in `infra/`, of the bucket's encryption.
+- **SECURITY-19:** If a request to the site bucket does not use TLS, the bucket policy MUST deny it.
+  Example: a statement denying `s3:*` where `aws:SecureTransport` is `false`, as CDK's `enforceSSL` writes.
+  Why: [static-hosting](../decisions/static-hosting.md)
+  Check: analysis of the synthesized template, by a CDK assertion test in `infra/`, of the bucket policy.
 
 ## Non-goals
 
@@ -60,3 +67,4 @@ The vixentec.com zone and its mail records are in [dns](dns.md).
 - 2026-12-25: retired SECURITY-11, now DNS-4, because the DNS and mail requirements split into [dns](dns.md) (#85); [the old text](https://github.com/vixygrey/vixentec-site/blob/379e14bb480a2aa035efea78b514eb2ead6b4723/docs/requirements/security.md).
 - 2026-12-25: retired SECURITY-17, now DNS-5, because the DNS and mail requirements split into [dns](dns.md) (#85); [the old text](https://github.com/vixygrey/vixentec-site/blob/379e14bb480a2aa035efea78b514eb2ead6b4723/docs/requirements/security.md).
 - 2026-12-25: the Purpose points to [dns](dns.md) for the zone, and the DNSSEC non-goal moves there with DNS-4 (#85); [the old text](https://github.com/vixygrey/vixentec-site/blob/379e14bb480a2aa035efea78b514eb2ead6b4723/docs/requirements/security.md).
+- 2027-01-01: added SECURITY-18 and SECURITY-19, because the design required the bucket's encryption and TLS and no requirement did (#74); [the old text](https://github.com/vixygrey/vixentec-site/blob/d27eeb20c4ae30dcfad4965f46b86534d9e5d2e6/docs/specs/security.md).

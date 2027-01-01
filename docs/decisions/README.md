@@ -14,6 +14,7 @@ Write a record only for a decision above the threshold that record sets: copy [_
 | [Headline wording](headline-wording.md) | content | repo | Accepted |
 | [Mail](mail-on-google-workspace.md) | hosting | repo | Accepted |
 | [Domain registration and DNS](route53-domain.md) | hosting | repo | Accepted |
+| [Static hosting](static-hosting.md) | hosting | repo | Proposed |
 | [Theme on the site](theme-on-the-site.md) | content | repo | Accepted |
 
 <!-- /tend:topics -->

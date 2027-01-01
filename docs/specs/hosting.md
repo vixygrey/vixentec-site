@@ -42,6 +42,13 @@ The site is static, hosted on AWS with CDK, kept apart from Grey's self-hosted s
   Check: the Route 53 console after the transfer.
 - **HOSTING-13:** The VixenTec systems MUST NOT share a host, an IP address, an AWS account, or a credential with the self-hosted server.
   Check: review of the AWS accounts and hosts when one is added.
+- **HOSTING-14:** The CDK stacks MUST retain the vixentec.com hosted zone and the site bucket when either leaves its stack or its stack is deleted.
+  Example: `removalPolicy: RETAIN` on both.
+  Why: [route53-domain](../decisions/route53-domain.md), since a recreated zone gets new nameservers and mail stops until the registrar is updated.
+  Check: analysis of the synthesized template, by a CDK assertion test in `infra/`, showing both resources have the `Retain` deletion policy.
+- **HOSTING-15:** The site bucket MUST keep every earlier version of each object it replaces or deletes.
+  Why: [static-hosting](../decisions/static-hosting.md), so a bad deploy can be rolled back from the bucket as well as by a revert.
+  Check: analysis of the synthesized template, by a CDK assertion test in `infra/`, showing the bucket's versioning is enabled.
 
 ## Non-goals
 
@@ -59,3 +66,4 @@ The site is static, hosted on AWS with CDK, kept apart from Grey's self-hosted s
 - 2026-12-18: first recorded (#66).
 - 2026-12-22: HOSTING-4, HOSTING-5, HOSTING-7, HOSTING-8, HOSTING-9, HOSTING-10, HOSTING-11, and HOSTING-12 open in the EARS form, because Muniment's requirement-areas asks for it (#80); [the old text](https://github.com/vixygrey/vixentec-site/blob/68fa3c92a74a755833d5b25e02c6887cb50874ff/docs/requirements/hosting.md).
 - 2026-12-24: HOSTING-5 splits off HOSTING-13; HOSTING-2, HOSTING-4 to HOSTING-9, HOSTING-11, and HOSTING-12 name their values and terms, because each requirement should hold one testable behaviour (#81); [the old text](https://github.com/vixygrey/vixentec-site/blob/e9518e558d7e80b6f0a1b8586871f0dc99a73ed2/docs/requirements/hosting.md).
+- 2027-01-01: added HOSTING-14 and HOSTING-15, because the design required the zone's and bucket's retention and the bucket's versioning and no requirement did (#74); [the old text](https://github.com/vixygrey/vixentec-site/blob/d27eeb20c4ae30dcfad4965f46b86534d9e5d2e6/docs/specs/hosting.md).
